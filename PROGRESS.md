@@ -13,14 +13,16 @@
 
 Current official scored results use the accepted subset from managed CPU job `1fdde9b1-24d`:
 
-- `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336.
-- `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
-- `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000.
-- `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.529, Spearman 0.329, Kendall 0.225.
+- `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336, top-decile lift 1.198, bottom-decile ratio 0.577.
+- `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251, top-decile lift 1.528, bottom-decile ratio 1.086.
+- `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000, `oracle_hit` 1.000, selected rank percentile 1.000.
+- `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.529, Spearman 0.329, Kendall 0.225, top-decile lift 3.019, bottom-decile ratio 0.294.
 
 The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps paper-method target values for the proposed method; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
 Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
+
+Local update on 2026-06-06 08:40: the default evaluator now writes all official metrics declared in `reference.json`. `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` pass locally after installing the tracked `numpy` dependency through `environment/setup.sh`.
 
 Managed semantic extension:
 

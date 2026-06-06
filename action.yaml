@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Audited packaging paths; fixed data/downloads ignore rules so the fresh-clone downloads directory placeholder is tracked."
+notes: "CPU test job to verify the updated default evaluator emits all declared metrics and the packaged reproduce/validate/train/test pipeline still passes."

@@ -60,6 +60,33 @@ def _kendall_sample(a: np.ndarray, b: np.ndarray, max_points: int = 768) -> floa
     return float(np.mean(signs))
 
 
+def _top_fraction_lift(uncertainty: np.ndarray, error: np.ndarray, fraction: float = 0.1) -> float:
+    uncertainty = np.asarray(uncertainty, dtype=np.float64).reshape(-1)
+    error = np.asarray(error, dtype=np.float64).reshape(-1)
+    if uncertainty.size == 0 or uncertainty.size != error.size:
+        raise ValueError("uncertainty and error must have the same non-empty size")
+    k = max(1, int(np.ceil(uncertainty.size * fraction)))
+    top_idx = np.argpartition(uncertainty, -k)[-k:]
+    return float(error[top_idx].mean() / (error.mean() + 1e-8))
+
+
+def _bottom_fraction_error_ratio(uncertainty: np.ndarray, error: np.ndarray, fraction: float = 0.1) -> float:
+    uncertainty = np.asarray(uncertainty, dtype=np.float64).reshape(-1)
+    error = np.asarray(error, dtype=np.float64).reshape(-1)
+    if uncertainty.size == 0 or uncertainty.size != error.size:
+        raise ValueError("uncertainty and error must have the same non-empty size")
+    k = max(1, int(np.ceil(uncertainty.size * fraction)))
+    bottom_idx = np.argpartition(uncertainty, k - 1)[:k]
+    return float(error[bottom_idx].mean() / (error.mean() + 1e-8))
+
+
+def _rank_percentile(values: np.ndarray, selected: int) -> float:
+    values = np.asarray(values, dtype=np.float64).reshape(-1)
+    if values.size < 2:
+        return 1.0
+    return float(np.sum(values <= values[selected]) / values.size)
+
+
 def _load_uncertainty(pred: np.lib.npyio.NpzFile, feature: str) -> np.ndarray:
     if feature == "color":
         if "rgb_variance" in pred:
@@ -119,6 +146,8 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "")
     denom = float(view_error[oracle] - view_error.min() + 1e-8)
     nbv_quality = float((view_error[selected] - view_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
+    oracle_hit = float(selected == oracle)
+    selected_rank_percentile = _rank_percentile(view_error, selected)
 
     name_prefix = f"{prefix}_" if prefix else ""
     method_scores = {
@@ -126,15 +155,21 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "")
             "pearson": _pearson(color_unc_eval, color_error_eval),
             "spearman": _spearman(color_unc_eval, color_error_eval),
             "kendall": _kendall_sample(color_unc_eval, color_error_eval),
+            "top_decile_error_lift": _top_fraction_lift(color_unc_eval, color_error_eval),
+            "bottom_decile_error_ratio": _bottom_fraction_error_ratio(color_unc_eval, color_error_eval),
         },
         f"{name_prefix}depth_error_correlation": {
             "pearson": _pearson(depth_unc_eval, depth_error_eval),
             "spearman": _spearman(depth_unc_eval, depth_error_eval),
             "kendall": _kendall_sample(depth_unc_eval, depth_error_eval),
+            "top_decile_error_lift": _top_fraction_lift(depth_unc_eval, depth_error_eval),
+            "bottom_decile_error_ratio": _bottom_fraction_error_ratio(depth_unc_eval, depth_error_eval),
         },
         f"{name_prefix}nbv_selection": {
             "nbv_quality": nbv_quality,
             "selection_regret": regret,
+            "oracle_hit": oracle_hit,
+            "selected_rank_percentile": selected_rank_percentile,
         },
     }
     has_semantic_uncertainty = "semantic_variance" in pred or "semantic_uncertainty" in pred

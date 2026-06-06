@@ -5,17 +5,23 @@
         "ours_moments": {
           "pearson": 0.427143,
           "spearman": 0.430075,
-          "kendall": 0.335583
+          "kendall": 0.335583,
+          "top_decile_error_lift": 1.197534,
+          "bottom_decile_error_ratio": 0.577002
         },
         "_opacity_entropy": {
           "pearson": -0.58761,
           "spearman": -0.614251,
-          "kendall": -0.438324
+          "kendall": -0.438324,
+          "top_decile_error_lift": 0.464849,
+          "bottom_decile_error_ratio": 1.080882
         },
         "_random": {
           "pearson": 0.028755,
           "spearman": 0.030925,
-          "kendall": 0.022442
+          "kendall": 0.022442,
+          "top_decile_error_lift": 1.025319,
+          "bottom_decile_error_ratio": 1.118118
         }
       }
     },
@@ -24,17 +30,23 @@
         "ours_moments": {
           "pearson": 0.453677,
           "spearman": 0.365136,
-          "kendall": 0.251243
+          "kendall": 0.251243,
+          "top_decile_error_lift": 1.528096,
+          "bottom_decile_error_ratio": 1.085539
         },
         "_opacity_entropy": {
           "pearson": -0.015246,
           "spearman": -0.055238,
-          "kendall": -0.054828
+          "kendall": -0.054828,
+          "top_decile_error_lift": 0.88266,
+          "bottom_decile_error_ratio": 1.164154
         },
         "_random": {
           "pearson": -0.039739,
           "spearman": -0.034646,
-          "kendall": -0.022564
+          "kendall": -0.022564,
+          "top_decile_error_lift": 0.937547,
+          "bottom_decile_error_ratio": 1.023997
         }
       }
     },
@@ -42,15 +54,21 @@
       "results": {
         "ours_moments": {
           "nbv_quality": 1.0,
-          "selection_regret": 0.0
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
         },
         "_opacity_entropy": {
           "nbv_quality": 0.00599,
-          "selection_regret": 0.044625
+          "selection_regret": 0.044625,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.333333
         },
         "_random": {
           "nbv_quality": 0.00599,
-          "selection_regret": 0.044625
+          "selection_regret": 0.044625,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.333333
         }
       }
     },
@@ -59,7 +77,9 @@
         "ours_splat_moments": {
           "pearson": 0.52871,
           "spearman": 0.329493,
-          "kendall": 0.22495
+          "kendall": 0.22495,
+          "top_decile_error_lift": 3.019468,
+          "bottom_decile_error_ratio": 0.293739
         }
       }
     }

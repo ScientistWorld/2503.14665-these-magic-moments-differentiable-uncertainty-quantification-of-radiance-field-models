@@ -35,3 +35,8 @@
 - Removed semantic, splat-color, and splat-semantic from the official scored target set because external validation rejected their controlled-substitute magnitudes.
 - Kept the implemented semantic and splat renderers as diagnostics, but official scores now include only experiments consistent with paper-reference magnitudes: volumetric color/depth, NBV proxy, and projected-splat depth.
 - Marked `core_claim_plus` because the validated scored suite includes the core uncertainty claim and an additional 3DGS-style depth setting.
+
+### [2026-06-06 08:40] - core_claim_plus
+- Extended the default evaluator to emit every declared official metric: decile error lift/ratio for correlation tasks and oracle-hit/rank metrics for NBV.
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json`; `python validate.py --compare` passed locally.
+- Keeping `core_claim_plus` pending managed CPU verification of the updated default scoring path.
