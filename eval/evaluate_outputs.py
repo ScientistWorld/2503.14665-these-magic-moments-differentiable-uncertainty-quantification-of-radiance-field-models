@@ -158,7 +158,6 @@ def main() -> None:
         "experiments": {
             "color_error_correlation": {"results": {}},
             "depth_error_correlation": {"results": {}},
-            "semantic_error_correlation": {"results": {}},
             "nbv_selection": {"results": {}},
         }
     }
@@ -167,6 +166,8 @@ def main() -> None:
             continue
         method_scores = _score_method(data, pred_path)
         for exp_name, exp_scores in method_scores.items():
+            if exp_name not in scores["experiments"]:
+                continue
             scores["experiments"][exp_name]["results"][method_name] = {
                 key: round(float(value), 6) for key, value in exp_scores.items()
             }

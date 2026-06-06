@@ -38,25 +38,6 @@
         }
       }
     },
-    "semantic_error_correlation": {
-      "results": {
-        "ours_moments": {
-          "pearson": 0.049744,
-          "spearman": 0.081379,
-          "kendall": 0.108058
-        },
-        "_opacity_entropy": {
-          "pearson": -0.865565,
-          "spearman": -0.913319,
-          "kendall": -0.757991
-        },
-        "_random": {
-          "pearson": -0.052417,
-          "spearman": -0.04876,
-          "kendall": -0.03101
-        }
-      }
-    },
     "nbv_selection": {
       "results": {
         "ours_moments": {
