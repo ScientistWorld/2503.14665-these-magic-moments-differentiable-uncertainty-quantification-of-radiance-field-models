@@ -22,9 +22,9 @@ Current local scored results after the 2026-06-06 08:52 expansion:
 
 The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled volumetric correlation tasks. `reference.json` keeps paper-method target values for the proposed method where the metric appears in the paper; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
-Earlier managed CPU validation job `66411c89-8d0` completed with exit code 0 for the prior four-experiment target set. A new managed CPU job is being submitted to verify the six-experiment expansion.
+Earlier managed CPU validation job `66411c89-8d0` completed with exit code 0 for the prior four-experiment target set.
 
-Local update on 2026-06-06 08:52: the default evaluator now writes all six official experiments declared in `reference.json`. `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` pass locally after installing the tracked `numpy` dependency through `environment/setup.sh`.
+Final managed CPU verification job `59816496-25a` completed with exit code 0 after the final evaluator-discovery fix. It reran `scripts/reproduce.sh`, regenerated `scores.json`, `scores_train.json`, and `scores_test.json`, and `python validate.py --compare` passed with all structure checks OK.
 
 Managed semantic extension:
 
@@ -35,8 +35,8 @@ Managed semantic extension:
 
 ## Remaining
 
-- Reaching `secondary_claims` now depends on managed validation accepting the expanded projected-splat color and semantic-feature targets.
-- Reaching `majority` would require reproducing more than half of the paper's reported paper-scale tables, most likely with trained Blender/Mip360/TUM models and real semantic feature fields.
+- Reaching `secondary_claims` would require a stronger paper-scale reproduction of additional reported results, most likely with trained Blender/Mip360/TUM models and real semantic feature fields rather than only controlled substitutes.
+- Reaching `majority` would require reproducing more than half of the paper's reported paper-scale tables.
 - Full Blender/Mip360/TUM reproduction would require training real 3DGS or NeRF models and implementing paper-scale NBV/active ray sampling loops.
 - The NBV score is a fixed candidate-view proxy. The paper's full protocol retrains after adding selected views and reports PSNR/SSIM/LPIPS.
 

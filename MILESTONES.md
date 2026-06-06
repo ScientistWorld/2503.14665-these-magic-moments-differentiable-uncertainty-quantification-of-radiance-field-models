@@ -45,3 +45,8 @@
 - Re-added official projected-splat color and projected-splat semantic-feature correlation targets after switching the splat benchmark to full-image scoring, matching the paper's correlation protocol more closely.
 - Local reproduction now validates six official experiments: volumetric color/depth, NBV proxy, projected-splat color/depth, and projected-splat semantic features.
 - Keeping `core_claim_plus` until a managed CPU job verifies the expanded secondary-claim target set.
+
+### [2026-06-06 09:00] - core_claim_plus
+- Managed CPU verification job `59816496-25a` completed with exit code 0.
+- Verified `scripts/reproduce.sh`, official scoring, train/test scoring, and `python validate.py --compare` after the final evaluator-discovery fix.
+- Final verification keeps the milestone at `core_claim_plus` because the gym is validated on controlled synthetic settings, while full paper-scale Blender/Mip360/TUM reproduction remains out of scope.

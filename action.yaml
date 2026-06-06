@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU verification after final evaluator-discovery fix: rerun reproduction, scores, train/test evaluation, and validate.py --compare."
+notes: "Final verification passed after managed CPU job 59816496-25a; workspace is ready for gym use with controlled synthetic benchmark limitations."
