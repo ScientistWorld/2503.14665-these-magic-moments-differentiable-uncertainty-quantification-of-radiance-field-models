@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core moment-rendering method runs with positive controlled color/depth uncertainty correlations above baselines; split scores are populated and color reference now uses the controlled benchmark scale rather than the paper-scale Blender value."
+notes: "Audited packaging paths; fixed data/downloads ignore rules so the fresh-clone downloads directory placeholder is tracked."
