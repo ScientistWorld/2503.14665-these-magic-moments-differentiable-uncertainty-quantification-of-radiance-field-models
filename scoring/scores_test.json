@@ -1,0 +1,21 @@
+{
+  "slice": "test",
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "test",
+      "results": {}
+    },
+    "depth_error_correlation": {
+      "slice": "test",
+      "results": {}
+    },
+    "nbv_selection": {
+      "slice": "test",
+      "results": {}
+    },
+    "splat_depth_error_correlation": {
+      "slice": "test",
+      "results": {}
+    }
+  }
+}

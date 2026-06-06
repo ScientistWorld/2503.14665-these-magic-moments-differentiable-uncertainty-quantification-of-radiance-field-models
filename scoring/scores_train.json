@@ -1,0 +1,21 @@
+{
+  "slice": "train",
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "train",
+      "results": {}
+    },
+    "depth_error_correlation": {
+      "slice": "train",
+      "results": {}
+    },
+    "nbv_selection": {
+      "slice": "train",
+      "results": {}
+    },
+    "splat_depth_error_correlation": {
+      "slice": "train",
+      "results": {}
+    }
+  }
+}
