@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU validation job: regenerate volumetric and projected-splat benchmarks, run moment renderers and baselines, evaluate restored semantic/splat targets, and compare scores."
+action: done
+milestone: secondary_claims
+notes: "Managed job 1fdde9b1-24d verified all controlled color/depth/semantic, NBV proxy, and projected-splat experiments; environment is packaged and validated."

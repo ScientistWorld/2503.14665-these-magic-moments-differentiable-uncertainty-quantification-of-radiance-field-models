@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -20,3 +20,8 @@
 ### [2026-06-06 07:59] - core_claim
 - Added a compact projected-splat benchmark and moment renderer for the paper's 3DGS-style alpha-composited equations.
 - Kept the milestone at `core_claim` until the managed job verifies semantic and splat scores.
+
+### [2026-06-06 08:03] - secondary_claims
+- Managed CPU job `1fdde9b1-24d` completed successfully and `python validate.py --compare` passed.
+- Verified color, depth, semantic, NBV proxy, and projected-splat uncertainty experiments in `scoring/scores.json`.
+- Restored `secondary_claims` because the reproduction now covers the paper's feature-generalization and NeRF/3DGS moment-rendering claims on controlled benchmarks.

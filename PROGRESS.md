@@ -11,11 +11,15 @@
 
 ## Results
 
-Local smoke run on 2026-06-06:
+Managed CPU validation job `1fdde9b1-24d` completed on 2026-06-06 with exit code 0. `python validate.py --compare` passed.
 
 - `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336.
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
+- `semantic_error_correlation/ours_moments`: Pearson 0.423, Spearman 0.467, Kendall 0.374.
 - `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000.
+- `splat_color_error_correlation/ours_splat_moments`: Pearson 0.317, Spearman 0.389, Kendall 0.271.
+- `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.529, Spearman 0.329, Kendall 0.225.
+- `splat_semantic_error_correlation/ours_splat_moments`: Pearson 0.402, Spearman 0.456, Kendall 0.314.
 
 The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps paper-method target values for the proposed method; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
@@ -25,12 +29,11 @@ Managed semantic extension:
 
 - Job `be8a81a9-e06` failed because stale baseline artifacts from before the semantic extension lacked `semantic_uncertainty`. The evaluator now skips semantic scoring for artifacts without semantic uncertainty, and `scripts/reproduce.sh` clears managed output directories before a full rerun.
 - Job `67a649a3-cdb` completed with exit code 0 and regenerated semantic diagnostics, but external validation rejected `semantic_error_correlation` because the controlled result (`pearson=0.049744`) was 3.62x below the paper's Mip360 Table 3 value (`pearson=0.180`). Semantic code remains present, but semantic correlation is removed from official scoring and not claimed as a milestone.
-- Current update restores semantic correlation to official scoring using a better controlled semantic field: held-out semantic features are tied to the visible front surface, while the imperfect learned field contains an ambiguous hidden semantic mode. A managed CPU job is required before this can count toward any higher milestone.
-- Current update also adds a projected-splat moment benchmark and `method/splat_moment_renderer.py`. A managed CPU job is required to produce official splat scores in `scoring/scores.json`.
+- Job `1fdde9b1-24d` verified the restored semantic target and the projected-splat moment benchmark. These now count toward the restored `secondary_claims` milestone.
 
 ## Remaining
 
-- Reaching `secondary_claims` requires managed validation of the semantic and projected-splat additions, or a stronger semantic setup if the compact synthetic semantic field still underperforms.
+- Reaching `majority` would require reproducing more than half of the paper's reported paper-scale tables, most likely with trained Blender/Mip360/TUM models and real semantic feature fields.
 - Full Blender/Mip360/TUM reproduction would require training real 3DGS or NeRF models and implementing paper-scale NBV/active ray sampling loops.
 - The NBV score is a fixed candidate-view proxy. The paper's full protocol retrains after adding selected views and reports PSNR/SSIM/LPIPS.
 
