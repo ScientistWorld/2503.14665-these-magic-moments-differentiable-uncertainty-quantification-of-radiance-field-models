@@ -123,14 +123,17 @@ def _bottom_fraction_error_ratio(uncertainty: np.ndarray, error: np.ndarray, fra
     return float(error[bottom_idx].mean() / (error.mean() + 1e-8))
 
 
-def _masked_view_mean(error: np.ndarray, mask: np.ndarray) -> np.ndarray:
+def _masked_view_mean(error: np.ndarray, mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     if error.shape != mask.shape:
         raise ValueError(f"mask shape {mask.shape} does not match view error shape {error.shape}")
     numer = (error * mask).sum(axis=tuple(range(1, error.ndim)))
     denom = mask.sum(axis=tuple(range(1, mask.ndim)))
-    if np.any(denom == 0):
+    valid = denom > 0
+    if not np.any(valid):
         raise ValueError("empty per-view mask in NBV slice")
-    return numer / denom
+    view_error = np.full(error.shape[0], np.nan, dtype=np.float64)
+    view_error[valid] = numer[valid] / denom[valid]
+    return view_error, valid
 
 
 def _rank_percentile(values: np.ndarray, selected: int) -> float:
@@ -215,15 +218,19 @@ def _score_method(
     color_unc_eval, color_error_eval = _masked(color_unc, color_error, color_mask)
     depth_unc_eval, depth_error_eval = _masked(depth_unc, depth_error, depth_mask)
 
-    view_error = _masked_view_mean(color_error, color_mask)
+    view_error, valid_views = _masked_view_mean(color_error, color_mask)
     view_score = _select(pred["view_scores_color"], view_indices)
-    selected = int(np.argmax(view_score))
-    oracle = int(np.argmax(view_error))
-    denom = float(view_error[oracle] - view_error.min() + 1e-8)
-    nbv_quality = float((view_error[selected] - view_error.min()) / denom)
+    valid_indices = np.flatnonzero(valid_views)
+    valid_error = view_error[valid_indices]
+    selected_local = int(np.argmax(view_score[valid_indices]))
+    selected = int(valid_indices[selected_local])
+    oracle_local = int(np.argmax(valid_error))
+    oracle = int(valid_indices[oracle_local])
+    denom = float(valid_error[oracle_local] - valid_error.min() + 1e-8)
+    nbv_quality = float((view_error[selected] - valid_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
-    top3_hit = float(selected in np.argsort(view_error)[-min(3, view_error.size):])
-    selected_rank_percentile = _rank_percentile(view_error, selected)
+    top3_hit = float(selected in valid_indices[np.argsort(valid_error)[-min(3, valid_error.size):]])
+    selected_rank_percentile = _rank_percentile(valid_error, selected_local)
 
     name_prefix = f"{prefix}_" if prefix else ""
     method_scores = {

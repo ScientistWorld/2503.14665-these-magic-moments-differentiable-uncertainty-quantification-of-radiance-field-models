@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Diagnostic re-run after adding explicit skipped-method failure reporting to train evaluator."
+notes: "Re-run split evaluation after fixing NBV candidate masks for views without held-out rays."
