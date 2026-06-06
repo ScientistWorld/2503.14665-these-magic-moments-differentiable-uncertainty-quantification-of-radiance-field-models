@@ -161,7 +161,7 @@ The controlled reproduction may use a smaller synthetic volumetric benchmark tha
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Completed at milestone `core_claim_plus`.
