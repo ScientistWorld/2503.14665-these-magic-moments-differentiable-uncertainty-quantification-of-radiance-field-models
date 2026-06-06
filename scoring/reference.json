@@ -120,10 +120,10 @@
           "coefficient": -0.7,
           "description": "Oracle candidate value minus the value of the uncertainty-selected view."
         },
-        "top3_hit": {
+        "oracle_hit": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Whether the uncertainty-selected view lands in the top three candidates by held-out value."
+          "description": "Whether the uncertainty-selected view exactly matches the oracle candidate by held-out value."
         },
         "selected_rank_percentile": {
           "higher_is_better": true,

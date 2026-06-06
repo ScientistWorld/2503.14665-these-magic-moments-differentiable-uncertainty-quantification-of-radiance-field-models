@@ -229,7 +229,7 @@ def _score_method(
     denom = float(valid_error[oracle_local] - valid_error.min() + 1e-8)
     nbv_quality = float((view_error[selected] - valid_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
-    top3_hit = float(selected in valid_indices[np.argsort(valid_error)[-min(3, valid_error.size):]])
+    oracle_hit = float(selected == oracle)
     selected_rank_percentile = _rank_percentile(valid_error, selected_local)
 
     name_prefix = f"{prefix}_" if prefix else ""
@@ -251,7 +251,7 @@ def _score_method(
         f"{name_prefix}nbv_selection": {
             "nbv_quality": nbv_quality,
             "selection_regret": regret,
-            "top3_hit": top3_hit,
+            "oracle_hit": oracle_hit,
             "selected_rank_percentile": selected_rank_percentile,
         },
     }

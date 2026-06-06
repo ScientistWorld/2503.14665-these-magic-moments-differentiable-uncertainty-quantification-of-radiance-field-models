@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Re-run split evaluation after fixing NBV candidate masks for views without held-out rays."
+notes: "Re-run split evaluation after replacing saturated NBV top3_hit with oracle_hit."
