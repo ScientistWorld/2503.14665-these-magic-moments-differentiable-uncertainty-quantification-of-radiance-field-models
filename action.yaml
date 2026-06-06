@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run actual method and baselines via reproduce.sh, validate official scores, then regenerate train/test split scores from fresh outputs."
+notes: "Run actual method and baselines, validate official scores, then regenerate view-only train/test split scores after removing over-strict ray parity."

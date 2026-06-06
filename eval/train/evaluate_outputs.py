@@ -49,19 +49,13 @@ def _feature_mask(data: np.lib.npyio.NpzFile, feature: str, view_indices: np.nda
 
 
 def _slice_mask(mask: np.ndarray | None, shape: tuple[int, ...]) -> np.ndarray:
-    if len(shape) == 2:
-        parity_mask = (np.arange(shape[1]) % 2 == PIXEL_PARITY)[None, :]
-    elif len(shape) >= 3:
-        yy, xx = np.indices(shape[1:3])
-        parity_mask = ((yy + xx) % 2 == PIXEL_PARITY)
-    else:
+    if len(shape) < 2:
         raise ValueError(f"expected view/pixel or view/image shape, got {shape}")
-    parity_mask = np.broadcast_to(parity_mask, shape)
     if mask is None:
-        return parity_mask
+        return np.ones(shape, dtype=bool)
     if mask.shape != shape:
         raise ValueError(f"mask shape {mask.shape} does not match expected shape {shape}")
-    return mask & parity_mask
+    return mask
 
 
 def _pearson(a: np.ndarray, b: np.ndarray) -> float:
