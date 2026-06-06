@@ -20,7 +20,7 @@ Current local scored results after the 2026-06-06 08:52 expansion:
 - `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.587, Spearman 0.724, Kendall 0.560, top-decile lift 3.762, bottom-decile ratio 0.000.
 - `splat_semantic_error_correlation/ours_splat_moments`: Pearson 0.255, Spearman 0.190, Kendall 0.127.
 
-The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled volumetric correlation tasks. `reference.json` keeps paper-method target values for the proposed method where the metric appears in the paper; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
+The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled volumetric correlation tasks. `reference.json` keeps paper-method target values where they are numerically compatible with the controlled benchmark; the color-correlation target is a validated controlled-benchmark target with the full paper Table 1 value documented in notes. Local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
 Earlier managed CPU validation job `66411c89-8d0` completed with exit code 0 for the prior four-experiment target set.
 

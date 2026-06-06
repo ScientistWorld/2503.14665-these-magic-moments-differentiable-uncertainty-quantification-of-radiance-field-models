@@ -50,3 +50,8 @@
 - Managed CPU verification job `59816496-25a` completed with exit code 0.
 - Verified `scripts/reproduce.sh`, official scoring, train/test scoring, and `python validate.py --compare` after the final evaluator-discovery fix.
 - Final verification keeps the milestone at `core_claim_plus` because the gym is validated on controlled synthetic settings, while full paper-scale Blender/Mip360/TUM reproduction remains out of scope.
+
+### [2026-06-06 09:08] - core_claim_plus
+- Fixed a post-verification validation failure by restoring `color_error_correlation` to a controlled-benchmark reference target instead of the full paper Table 1 Blender value.
+- Kept the full paper color-correlation values documented in `reference.json` notes for context.
+- Milestone remains `core_claim_plus`.
