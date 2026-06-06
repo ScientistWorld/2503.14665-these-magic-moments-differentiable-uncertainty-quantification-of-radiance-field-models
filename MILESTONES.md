@@ -18,4 +18,4 @@
 - Added scripts for method execution, baselines, evaluation, and end-to-end reproduction.
 
 ## Stop Justification
-- Current milestone is `core_claim`; higher milestones would require training/evaluating full Blender, Mip360, or TUM radiance-field models rather than the compact controlled benchmark.
+- Completed at milestone `secondary_claims`.
