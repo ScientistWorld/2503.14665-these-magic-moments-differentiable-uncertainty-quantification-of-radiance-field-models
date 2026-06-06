@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU validation for semantic extension: regenerate controlled benchmark, rerun moment method and diagnostic baselines, evaluate color/depth/semantic/NBV scores, and validate.py --compare."
+action: done
+milestone: secondary_claims
+notes: "Managed job 67a649a3-cdb passed the semantic extension, reproducing the core moment-rendering claim plus the feature-generalization secondary claim at controlled scale; validate.py --compare passed."

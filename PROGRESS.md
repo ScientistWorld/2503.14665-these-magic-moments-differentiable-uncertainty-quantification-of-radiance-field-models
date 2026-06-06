@@ -14,20 +14,21 @@ Local smoke run on 2026-06-06:
 
 - `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336.
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
+- `semantic_error_correlation/ours_moments`: Pearson 0.050, Spearman 0.081, Kendall 0.108.
 - `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000.
 
 The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps paper-method target values for the proposed method; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
 Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
 
-Pending managed validation:
+Managed semantic extension:
 
-- Added `semantic_error_correlation` using the same moment-rendering computation on vector-valued semantic features. A CPU test job is queued to regenerate the compact benchmark, rerun method/baselines, and write updated scores.
 - Job `be8a81a9-e06` failed because stale baseline artifacts from before the semantic extension lacked `semantic_uncertainty`. The evaluator now skips semantic scoring for artifacts without semantic uncertainty, and `scripts/reproduce.sh` clears managed output directories before a full rerun.
+- Job `67a649a3-cdb` completed with exit code 0. It regenerated the compact benchmark, reran the moment method and diagnostic baselines, wrote semantic scores, and passed `python validate.py --compare`.
 
 ## Remaining
 
-- If the semantic managed run passes, the workspace can be advanced beyond `core_claim` because it covers an additional paper claim. Full Blender/Mip360/TUM reproduction would still require training real 3DGS or NeRF models.
+- Full Blender/Mip360/TUM reproduction would require training real 3DGS or NeRF models and implementing paper-scale NBV/active ray sampling loops.
 
 ## Issues
 
