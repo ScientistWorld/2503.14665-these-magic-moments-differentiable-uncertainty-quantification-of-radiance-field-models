@@ -276,6 +276,7 @@ def _discover_methods(outputs_dir: Path) -> dict[str, Path]:
 def _empty_scores() -> dict[str, object]:
     return {
         "slice": SLICE,
+        "notes": [],
         "experiments": {
             exp_name: {"slice": SLICE, "results": {}} for exp_name in EXPERIMENTS
         },
@@ -291,10 +292,16 @@ def _add_method_scores(
     view_indices = _view_indices(data)
     experiments = scores["experiments"]
     assert isinstance(experiments, dict)
+    notes = scores["notes"]
+    assert isinstance(notes, list)
     for method_name, pred_path in methods.items():
         try:
             method_scores = _score_method(data, pred_path, view_indices, prefix=prefix)
-        except (KeyError, ValueError, IndexError):
+        except (KeyError, ValueError, IndexError) as exc:
+            notes.append(
+                f"Skipped {method_name} on {prefix or 'radiance'} data: "
+                f"{type(exc).__name__}: {exc}"
+            )
             continue
         for exp_name, exp_scores in method_scores.items():
             if exp_name not in experiments:
@@ -319,8 +326,14 @@ def _verify_nonempty(scores: dict[str, object]) -> None:
         if not results:
             empty.append(exp_name)
     if empty:
+        notes = scores.get("notes", [])
+        detail = ""
+        if isinstance(notes, list) and notes:
+            detail = "; failures: " + " | ".join(str(note) for note in notes[:8])
         raise RuntimeError(
-            "train scoring produced no results for experiments: " + ", ".join(sorted(empty))
+            "train scoring produced no results for experiments: "
+            + ", ".join(sorted(empty))
+            + detail
         )
 
 
