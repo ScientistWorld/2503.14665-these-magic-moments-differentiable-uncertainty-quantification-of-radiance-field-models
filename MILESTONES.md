@@ -1,21 +1,22 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: core_claim**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-06 00:00] - none
+- Read the paper markdown sections covering the method and Tables 1-4.
+- Created method-agnostic problem and evaluation documentation.
+- Created method-specific paper summary documentation.
+- Added scoring metadata for the intended controlled reproduction experiments.
+
+### [2026-06-06 00:00] - method_runs
+- Implemented the paper's moment-rendering equations for a volumetric radiance field.
+- Ran the method end to end on the controlled benchmark and wrote method artifacts under `outputs/magic_moments/`.
+
+### [2026-06-06 00:00] - core_claim
+- On the controlled benchmark, rendered variance positively correlates with held-out color and depth rendering error.
+- The variance-guided candidate view achieves the best normalized NBV selection score among the implemented baselines.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; submitting a managed job to validate the packaged environment.

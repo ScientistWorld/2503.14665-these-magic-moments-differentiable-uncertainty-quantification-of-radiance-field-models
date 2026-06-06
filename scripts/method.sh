@@ -10,5 +10,14 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p data outputs/magic_moments
+
+if [ ! -f data/synthetic_radiance.npz ]; then
+  python -m data.synthetic_radiance --output data/synthetic_radiance.npz
+fi
+
+python -m method.moment_renderer \
+  --data data/synthetic_radiance.npz \
+  --output outputs/magic_moments/predictions.npz
+
+bash scripts/evaluate.sh

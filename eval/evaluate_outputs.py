@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Evaluate uncertainty artifacts without importing the paper method."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def _masked(a: np.ndarray, b: np.ndarray, mask: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
+    if mask is None:
+        return a, b
+    return a[mask], b[mask]
+
+
+def _pearson(a: np.ndarray, b: np.ndarray) -> float:
+    a = np.asarray(a, dtype=np.float64).reshape(-1)
+    b = np.asarray(b, dtype=np.float64).reshape(-1)
+    a = a - a.mean()
+    b = b - b.mean()
+    denom = np.linalg.norm(a) * np.linalg.norm(b)
+    return float(0.0 if denom == 0 else np.dot(a, b) / denom)
+
+
+def _rankdata(x: np.ndarray) -> np.ndarray:
+    flat = np.asarray(x).reshape(-1)
+    order = np.argsort(flat, kind="mergesort")
+    ranks = np.empty_like(order, dtype=np.float64)
+    ranks[order] = np.arange(len(flat), dtype=np.float64)
+    return ranks
+
+
+def _spearman(a: np.ndarray, b: np.ndarray) -> float:
+    return _pearson(_rankdata(a), _rankdata(b))
+
+
+def _kendall_sample(a: np.ndarray, b: np.ndarray, max_points: int = 768) -> float:
+    a = np.asarray(a).reshape(-1)
+    b = np.asarray(b).reshape(-1)
+    if a.size > max_points:
+        idx = np.linspace(0, a.size - 1, max_points).astype(int)
+        a = a[idx]
+        b = b[idx]
+    da = a[:, None] - a[None, :]
+    db = b[:, None] - b[None, :]
+    iu = np.triu_indices(a.size, 1)
+    signs = np.sign(da[iu] * db[iu])
+    return float(np.mean(signs))
+
+
+def _load_uncertainty(pred: np.lib.npyio.NpzFile, feature: str) -> np.ndarray:
+    if feature == "color":
+        if "rgb_variance" in pred:
+            return np.linalg.norm(pred["rgb_variance"], axis=-1)
+        return pred["color_uncertainty"]
+    if "depth_variance" in pred:
+        return pred["depth_variance"]
+    return pred["depth_uncertainty"]
+
+
+def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict[str, float]]:
+    pred = np.load(pred_path)
+    if "rgb_mean" in pred:
+        rgb_mean = pred["rgb_mean"]
+        depth_mean = pred["depth_mean"]
+    else:
+        # Heuristic baselines are uncertainty-only; evaluate correlation against
+        # the same model render produced by the moment method if available.
+        method_pred = np.load(pred_path.parent.parent / "magic_moments" / "predictions.npz")
+        rgb_mean = method_pred["rgb_mean"]
+        depth_mean = method_pred["depth_mean"]
+
+    color_error = np.linalg.norm(rgb_mean - data["gt_rgb"], axis=-1)
+    depth_error = np.abs(depth_mean - data["gt_depth"])
+    color_unc = _load_uncertainty(pred, "color")
+    depth_unc = _load_uncertainty(pred, "depth")
+    eval_mask = data["eval_mask"].astype(bool) if "eval_mask" in data else None
+    color_unc_eval, color_error_eval = _masked(color_unc, color_error, eval_mask)
+    depth_unc_eval, depth_error_eval = _masked(depth_unc, depth_error, eval_mask)
+
+    view_error = color_error.mean(axis=-1)
+    view_score = pred["view_scores_color"]
+    selected = int(np.argmax(view_score))
+    oracle = int(np.argmax(view_error))
+    denom = float(view_error[oracle] - view_error.min() + 1e-8)
+    nbv_quality = float((view_error[selected] - view_error.min()) / denom)
+    regret = float(view_error[oracle] - view_error[selected])
+
+    return {
+        "color_error_correlation": {
+            "pearson": _pearson(color_unc_eval, color_error_eval),
+            "spearman": _spearman(color_unc_eval, color_error_eval),
+            "kendall": _kendall_sample(color_unc_eval, color_error_eval),
+        },
+        "depth_error_correlation": {
+            "pearson": _pearson(depth_unc_eval, depth_error_eval),
+            "spearman": _spearman(depth_unc_eval, depth_error_eval),
+            "kendall": _kendall_sample(depth_unc_eval, depth_error_eval),
+        },
+        "nbv_selection": {
+            "nbv_quality": nbv_quality,
+            "selection_regret": regret,
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/synthetic_radiance.npz")
+    parser.add_argument("--outputs-dir", default="outputs")
+    parser.add_argument("--scores", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    data = np.load(args.data)
+    outputs_dir = Path(args.outputs_dir)
+    methods = {
+        "ours_moments": outputs_dir / "magic_moments" / "predictions.npz",
+        "opacity_entropy": outputs_dir / "opacity_entropy" / "predictions.npz",
+        "random": outputs_dir / "random" / "predictions.npz",
+    }
+
+    scores: dict[str, dict[str, dict[str, float]]] = {
+        "experiments": {
+            "color_error_correlation": {"results": {}},
+            "depth_error_correlation": {"results": {}},
+            "nbv_selection": {"results": {}},
+        }
+    }
+    for method_name, pred_path in methods.items():
+        if not pred_path.exists():
+            continue
+        method_scores = _score_method(data, pred_path)
+        for exp_name, exp_scores in method_scores.items():
+            scores["experiments"][exp_name]["results"][method_name] = {
+                key: round(float(value), 6) for key, value in exp_scores.items()
+            }
+
+    scores_path = Path(args.scores)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(scores, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

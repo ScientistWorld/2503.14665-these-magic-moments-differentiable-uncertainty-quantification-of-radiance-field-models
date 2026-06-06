@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python -m eval.evaluate_outputs \
+  --data data/synthetic_radiance.npz \
+  --outputs-dir outputs \
+  --scores scoring/scores.json

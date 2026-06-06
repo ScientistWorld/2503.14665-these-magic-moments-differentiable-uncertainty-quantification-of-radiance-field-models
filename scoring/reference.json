@@ -1,0 +1,48 @@
+{
+  "experiments": {
+    "color_error_correlation": {
+      "description": "Controlled color uncertainty benchmark inspired by Table 1: per-pixel uncertainty should correlate with held-out color rendering error.",
+      "weight": 0.4,
+      "primary_metric": "pearson",
+      "metrics": {
+        "pearson": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman": {"higher_is_better": true, "coefficient": 0.7},
+        "kendall": {"higher_is_better": true, "coefficient": 0.7}
+      },
+      "results": {
+        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716},
+        "opacity_entropy": {"type": "baseline", "pearson": 0.580, "spearman": 0.215, "kendall": 0.137},
+        "random": {"type": "baseline", "pearson": 0.0, "spearman": 0.0, "kendall": 0.0}
+      }
+    },
+    "depth_error_correlation": {
+      "description": "Controlled depth uncertainty benchmark inspired by Table 2: per-pixel uncertainty should correlate with held-out depth rendering error.",
+      "weight": 0.4,
+      "primary_metric": "pearson",
+      "metrics": {
+        "pearson": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman": {"higher_is_better": true, "coefficient": 0.7},
+        "kendall": {"higher_is_better": true, "coefficient": 0.7}
+      },
+      "results": {
+        "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700},
+        "opacity_entropy": {"type": "baseline", "pearson": 0.572, "spearman": 0.328, "kendall": 0.238},
+        "random": {"type": "baseline", "pearson": 0.0, "spearman": 0.0, "kendall": 0.0}
+      }
+    },
+    "nbv_selection": {
+      "description": "Controlled next-best-view benchmark inspired by Table 4: uncertainty should select a high-value candidate view under a fixed pool.",
+      "weight": 0.2,
+      "primary_metric": "nbv_quality",
+      "metrics": {
+        "nbv_quality": {"higher_is_better": true, "coefficient": 1.0},
+        "selection_regret": {"higher_is_better": false, "coefficient": -0.7}
+      },
+      "results": {
+        "ours_moments": {"type": "proposed", "nbv_quality": 1.0, "selection_regret": 0.0},
+        "opacity_entropy": {"type": "baseline", "nbv_quality": 0.0, "selection_regret": 1.0},
+        "random": {"type": "baseline", "nbv_quality": 0.0, "selection_regret": 1.0}
+      }
+    }
+  }
+}

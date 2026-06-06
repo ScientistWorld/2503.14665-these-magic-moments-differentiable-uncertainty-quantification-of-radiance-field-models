@@ -17,4 +17,17 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-opacity_entropy}"
+
+mkdir -p data "outputs/${NAME}"
+
+if [ ! -f data/synthetic_radiance.npz ]; then
+  python -m data.synthetic_radiance --output data/synthetic_radiance.npz
+fi
+
+python -m baseline.heuristics \
+  --name "${NAME}" \
+  --data data/synthetic_radiance.npz \
+  --output "outputs/${NAME}/predictions.npz"
+
+bash scripts/evaluate.sh
