@@ -17,9 +17,10 @@ Local smoke run on 2026-06-06:
 
 The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks.
 
+Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
+
 ## Remaining
 
-- Run the same pipeline inside the managed compute container and compare via `validate.py --compare`.
 - Higher milestones would require real Blender/Mip360/TUM 3DGS or NeRF training rather than the controlled scaled benchmark.
 
 ## Issues

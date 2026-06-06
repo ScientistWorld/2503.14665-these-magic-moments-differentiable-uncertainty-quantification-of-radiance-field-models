@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Run the controlled Magic Moments reproduction end to end on CPU: generate synthetic radiance data, render first/second moments, run baselines, evaluate scores, and validate the workspace."
+notes: "Managed CPU job 66411c89-8d0 completed successfully. Core moment-rendering reproduction and artifact-based evaluation are packaged and validated."

@@ -17,6 +17,7 @@
 ### [2026-06-06 00:00] - core_claim
 - On the controlled benchmark, rendered variance positively correlates with held-out color and depth rendering error.
 - The variance-guided candidate view achieves the best normalized NBV selection score among the implemented baselines.
+- Managed CPU job `66411c89-8d0` reran the full pipeline in the container and passed `validate.py --compare`.
 
 ## Stop Justification
-- Not stopped; submitting a managed job to validate the packaged environment.
+- Stopping at `core_claim`: the core moment-rendering algorithm is implemented, artifact-based evaluation is packaged, and the managed container run passed. Reaching higher milestones would require full-scale NeRF/3DGS training on Blender, Mip360, and TUM.
