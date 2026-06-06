@@ -65,19 +65,19 @@
         "ours_moments": {
           "nbv_quality": 0.868803,
           "selection_regret": 0.004767,
-          "top3_hit": 1.0,
+          "oracle_hit": 0.0,
           "selected_rank_percentile": 0.666667
         },
         "_opacity_entropy": {
           "nbv_quality": 0.0,
           "selection_regret": 0.036333,
-          "top3_hit": 1.0,
+          "oracle_hit": 0.0,
           "selected_rank_percentile": 0.333333
         },
         "_random": {
           "nbv_quality": 1.0,
           "selection_regret": 0.0,
-          "top3_hit": 1.0,
+          "oracle_hit": 1.0,
           "selected_rank_percentile": 1.0
         }
       }
