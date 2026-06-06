@@ -1,4 +1,10 @@
 {
+  "notes": [
+    "Skipped ours_splat_moments on radiance data: ValueError: operands could not be broadcast together with shapes (9,128,3) (9,96,3) ",
+    "Skipped ours_moments on splat data: ValueError: operands could not be broadcast together with shapes (9,96,3) (9,128,3) ",
+    "Skipped _opacity_entropy on splat data: KeyError: 'delta is not a file in the archive'",
+    "Skipped _random on splat data: KeyError: 'delta is not a file in the archive'"
+  ],
   "experiments": {
     "color_error_correlation": {
       "results": {
