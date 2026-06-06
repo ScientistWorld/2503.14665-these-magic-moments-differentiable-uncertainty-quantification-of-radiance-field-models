@@ -5,9 +5,31 @@
       "weight": 0.3,
       "primary_metric": "pearson",
       "metrics": {
-        "pearson": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman": {"higher_is_better": true, "coefficient": 0.7},
-        "kendall": {"higher_is_better": true, "coefficient": 0.7}
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Linear association between color uncertainty and held-out color rendering error."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Rank association between color uncertainty and held-out color rendering error."
+        },
+        "kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Pairwise ordering agreement between color uncertainty and held-out color rendering error."
+        },
+        "top_decile_error_lift": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean color error in the highest-uncertainty decile divided by mean color error overall."
+        },
+        "bottom_decile_error_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean color error in the lowest-uncertainty decile divided by mean color error overall."
+        }
       },
       "results": {
         "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
@@ -18,9 +40,31 @@
       "weight": 0.3,
       "primary_metric": "pearson",
       "metrics": {
-        "pearson": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman": {"higher_is_better": true, "coefficient": 0.7},
-        "kendall": {"higher_is_better": true, "coefficient": 0.7}
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Linear association between depth uncertainty and held-out depth rendering error."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Rank association between depth uncertainty and held-out depth rendering error."
+        },
+        "kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Pairwise ordering agreement between depth uncertainty and held-out depth rendering error."
+        },
+        "top_decile_error_lift": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean depth error in the highest-uncertainty decile divided by mean depth error overall."
+        },
+        "bottom_decile_error_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean depth error in the lowest-uncertainty decile divided by mean depth error overall."
+        }
       },
       "results": {
         "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700}
@@ -31,9 +75,31 @@
       "weight": 0.2,
       "primary_metric": "pearson",
       "metrics": {
-        "pearson": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman": {"higher_is_better": true, "coefficient": 0.7},
-        "kendall": {"higher_is_better": true, "coefficient": 0.7}
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Linear association between splat depth uncertainty and held-out depth rendering error."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Rank association between splat depth uncertainty and held-out depth rendering error."
+        },
+        "kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Pairwise ordering agreement between splat depth uncertainty and held-out depth rendering error."
+        },
+        "top_decile_error_lift": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean splat depth error in the highest-uncertainty decile divided by mean splat depth error overall."
+        },
+        "bottom_decile_error_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean splat depth error in the lowest-uncertainty decile divided by mean splat depth error overall."
+        }
       },
       "results": {
         "ours_splat_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700}
@@ -44,8 +110,26 @@
       "weight": 0.2,
       "primary_metric": "nbv_quality",
       "metrics": {
-        "nbv_quality": {"higher_is_better": true, "coefficient": 1.0},
-        "selection_regret": {"higher_is_better": false, "coefficient": -0.7}
+        "nbv_quality": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Normalized value of the uncertainty-selected view relative to the oracle candidate."
+        },
+        "selection_regret": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Oracle candidate value minus the value of the uncertainty-selected view."
+        },
+        "top3_hit": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Whether the uncertainty-selected view lands in the top three candidates by held-out value."
+        },
+        "selected_rank_percentile": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percentile rank of the selected candidate under held-out view value."
+        }
       },
       "results": {
         "ours_moments": {"type": "proposed", "nbv_quality": 1.0, "selection_regret": 0.0}

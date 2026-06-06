@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added pixel-level heldout masking, decile localization metrics, NBV rank metrics, and metric descriptions. Notes: runtime runner should verify new metric ranges and watch for possible shape issues on unusual artifacts."

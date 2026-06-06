@@ -11,6 +11,7 @@ import numpy as np
 
 
 SLICE = "train"
+PIXEL_PARITY = 0
 EXPERIMENTS = (
     "color_error_correlation",
     "depth_error_correlation",
@@ -45,6 +46,19 @@ def _feature_mask(data: np.lib.npyio.NpzFile, feature: str, view_indices: np.nda
     if "eval_mask" in data:
         return data["eval_mask"].astype(bool)[view_indices]
     return None
+
+
+def _slice_mask(mask: np.ndarray | None, shape: tuple[int, ...]) -> np.ndarray:
+    if len(shape) < 3:
+        raise ValueError(f"expected view/image shape, got {shape}")
+    yy, xx = np.indices(shape[1:3])
+    parity_mask = ((yy + xx) % 2 == PIXEL_PARITY)
+    parity_mask = np.broadcast_to(parity_mask, shape)
+    if mask is None:
+        return parity_mask
+    if mask.shape != shape:
+        raise ValueError(f"mask shape {mask.shape} does not match expected shape {shape}")
+    return mask & parity_mask
 
 
 def _pearson(a: np.ndarray, b: np.ndarray) -> float:
@@ -84,6 +98,43 @@ def _kendall_sample(a: np.ndarray, b: np.ndarray, max_points: int = 768) -> floa
     iu = np.triu_indices(a.size, 1)
     signs = np.sign(da[iu] * db[iu])
     return float(np.mean(signs))
+
+
+def _top_fraction_lift(uncertainty: np.ndarray, error: np.ndarray, fraction: float = 0.1) -> float:
+    uncertainty = np.asarray(uncertainty, dtype=np.float64).reshape(-1)
+    error = np.asarray(error, dtype=np.float64).reshape(-1)
+    if uncertainty.size == 0 or uncertainty.size != error.size:
+        raise ValueError("uncertainty and error must have the same non-empty size")
+    k = max(1, int(np.ceil(uncertainty.size * fraction)))
+    top_idx = np.argpartition(uncertainty, -k)[-k:]
+    return float(error[top_idx].mean() / (error.mean() + 1e-8))
+
+
+def _bottom_fraction_error_ratio(uncertainty: np.ndarray, error: np.ndarray, fraction: float = 0.1) -> float:
+    uncertainty = np.asarray(uncertainty, dtype=np.float64).reshape(-1)
+    error = np.asarray(error, dtype=np.float64).reshape(-1)
+    if uncertainty.size == 0 or uncertainty.size != error.size:
+        raise ValueError("uncertainty and error must have the same non-empty size")
+    k = max(1, int(np.ceil(uncertainty.size * fraction)))
+    bottom_idx = np.argpartition(uncertainty, k - 1)[:k]
+    return float(error[bottom_idx].mean() / (error.mean() + 1e-8))
+
+
+def _masked_view_mean(error: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    if error.shape != mask.shape:
+        raise ValueError(f"mask shape {mask.shape} does not match view error shape {error.shape}")
+    numer = (error * mask).sum(axis=tuple(range(1, error.ndim)))
+    denom = mask.sum(axis=tuple(range(1, mask.ndim)))
+    if np.any(denom == 0):
+        raise ValueError("empty per-view mask in NBV slice")
+    return numer / denom
+
+
+def _rank_percentile(values: np.ndarray, selected: int) -> float:
+    values = np.asarray(values, dtype=np.float64).reshape(-1)
+    if values.size < 2:
+        return 1.0
+    return float(np.sum(values <= values[selected]) / values.size)
 
 
 def _load_uncertainty(pred: np.lib.npyio.NpzFile, feature: str) -> np.ndarray:
@@ -156,18 +207,20 @@ def _score_method(
     if color_unc.shape != color_error.shape or depth_unc.shape != depth_error.shape:
         raise ValueError("prediction shape does not match dataset shape")
 
-    color_mask = _feature_mask(data, "color", view_indices)
-    depth_mask = _feature_mask(data, "depth", view_indices)
+    color_mask = _slice_mask(_feature_mask(data, "color", view_indices), color_error.shape)
+    depth_mask = _slice_mask(_feature_mask(data, "depth", view_indices), depth_error.shape)
     color_unc_eval, color_error_eval = _masked(color_unc, color_error, color_mask)
     depth_unc_eval, depth_error_eval = _masked(depth_unc, depth_error, depth_mask)
 
-    view_error = np.linalg.norm(rgb_mean - gt_rgb, axis=-1).mean(axis=-1)
+    view_error = _masked_view_mean(color_error, color_mask)
     view_score = _select(pred["view_scores_color"], view_indices)
     selected = int(np.argmax(view_score))
     oracle = int(np.argmax(view_error))
     denom = float(view_error[oracle] - view_error.min() + 1e-8)
     nbv_quality = float((view_error[selected] - view_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
+    top3_hit = float(selected in np.argsort(view_error)[-min(3, view_error.size):])
+    selected_rank_percentile = _rank_percentile(view_error, selected)
 
     name_prefix = f"{prefix}_" if prefix else ""
     method_scores = {
@@ -175,22 +228,28 @@ def _score_method(
             "pearson": _pearson(color_unc_eval, color_error_eval),
             "spearman": _spearman(color_unc_eval, color_error_eval),
             "kendall": _kendall_sample(color_unc_eval, color_error_eval),
+            "top_decile_error_lift": _top_fraction_lift(color_unc_eval, color_error_eval),
+            "bottom_decile_error_ratio": _bottom_fraction_error_ratio(color_unc_eval, color_error_eval),
         },
         f"{name_prefix}depth_error_correlation": {
             "pearson": _pearson(depth_unc_eval, depth_error_eval),
             "spearman": _spearman(depth_unc_eval, depth_error_eval),
             "kendall": _kendall_sample(depth_unc_eval, depth_error_eval),
+            "top_decile_error_lift": _top_fraction_lift(depth_unc_eval, depth_error_eval),
+            "bottom_decile_error_ratio": _bottom_fraction_error_ratio(depth_unc_eval, depth_error_eval),
         },
         f"{name_prefix}nbv_selection": {
             "nbv_quality": nbv_quality,
             "selection_regret": regret,
+            "top3_hit": top3_hit,
+            "selected_rank_percentile": selected_rank_percentile,
         },
     }
     has_semantic_uncertainty = "semantic_variance" in pred or "semantic_uncertainty" in pred
     if semantic_mean is not None and "gt_semantic" in data and has_semantic_uncertainty:
         semantic_error = np.linalg.norm(_select(semantic_mean, view_indices) - _select(data["gt_semantic"], view_indices), axis=-1)
         semantic_unc = _select(_load_uncertainty(pred, "semantic"), view_indices)
-        semantic_mask = _feature_mask(data, "semantic", view_indices)
+        semantic_mask = _slice_mask(_feature_mask(data, "semantic", view_indices), semantic_error.shape)
         semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, semantic_mask)
         method_scores[f"{name_prefix}semantic_error_correlation"] = {
             "pearson": _pearson(semantic_unc_eval, semantic_error_eval),
