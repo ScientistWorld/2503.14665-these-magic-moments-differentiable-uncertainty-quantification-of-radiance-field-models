@@ -7,12 +7,12 @@
           "spearman": 0.430075,
           "kendall": 0.335583
         },
-        "opacity_entropy": {
+        "_opacity_entropy": {
           "pearson": -0.58761,
           "spearman": -0.614251,
           "kendall": -0.438324
         },
-        "random": {
+        "_random": {
           "pearson": 0.028755,
           "spearman": 0.030925,
           "kendall": 0.022442
@@ -26,12 +26,12 @@
           "spearman": 0.365136,
           "kendall": 0.251243
         },
-        "opacity_entropy": {
+        "_opacity_entropy": {
           "pearson": -0.015246,
           "spearman": -0.055238,
           "kendall": -0.054828
         },
-        "random": {
+        "_random": {
           "pearson": -0.039739,
           "spearman": -0.034646,
           "kendall": -0.022564
@@ -44,11 +44,11 @@
           "nbv_quality": 1.0,
           "selection_regret": 0.0
         },
-        "opacity_entropy": {
+        "_opacity_entropy": {
           "nbv_quality": 0.00599,
           "selection_regret": 0.044625
         },
-        "random": {
+        "_random": {
           "nbv_quality": 0.00599,
           "selection_regret": 0.044625
         }

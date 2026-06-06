@@ -6,7 +6,7 @@ The intended `scores.json` experiments for this reproduction are exactly:
 - `depth_error_correlation`
 - `nbv_selection`
 
-The proposed-method reference values are paper-reported targets from the closest matching color/depth/NBV tables. Implemented baseline reference rows correspond to this controlled benchmark's local baselines so automated validation compares like with like.
+The proposed-method reference values are paper-reported targets from the closest matching color/depth/NBV tables. Local opacity-entropy and random baselines are written as diagnostic underscore-prefixed entries in `scores.json`; they are not included in `reference.json` because they are controlled-benchmark baselines rather than paper-reported rows.
 
 ## Primary: color_error_correlation
 

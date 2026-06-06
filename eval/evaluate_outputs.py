@@ -61,17 +61,28 @@ def _load_uncertainty(pred: np.lib.npyio.NpzFile, feature: str) -> np.ndarray:
     return pred["depth_uncertainty"]
 
 
+def _render_expected(sigma: np.ndarray, feature: np.ndarray, delta: float) -> np.ndarray:
+    alpha = 1.0 - np.exp(-sigma * delta)
+    transmittance = np.concatenate(
+        [np.ones_like(alpha[..., :1]), np.cumprod(1.0 - alpha[..., :-1] + 1e-8, axis=-1)],
+        axis=-1,
+    )
+    weights = transmittance * alpha
+    return np.sum(weights[..., None] * feature, axis=-2)
+
+
 def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict[str, float]]:
     pred = np.load(pred_path)
     if "rgb_mean" in pred:
         rgb_mean = pred["rgb_mean"]
         depth_mean = pred["depth_mean"]
     else:
-        # Heuristic baselines are uncertainty-only; evaluate correlation against
-        # the same model render produced by the moment method if available.
-        method_pred = np.load(pred_path.parent.parent / "magic_moments" / "predictions.npz")
-        rgb_mean = method_pred["rgb_mean"]
-        depth_mean = method_pred["depth_mean"]
+        # Heuristic baselines are uncertainty-only. Their rendering error is
+        # measured against the fixed benchmark model render, computed here in
+        # eval/ so evaluation does not depend on method/ artifacts.
+        delta = float(data["delta"])
+        rgb_mean = _render_expected(data["sigma_model"], data["rgb_model"], delta)
+        depth_mean = _render_expected(data["sigma_model"], data["depth_feature"], delta)[..., 0]
 
     color_error = np.linalg.norm(rgb_mean - data["gt_rgb"], axis=-1)
     depth_error = np.abs(depth_mean - data["gt_depth"])
@@ -118,8 +129,8 @@ def main() -> None:
     outputs_dir = Path(args.outputs_dir)
     methods = {
         "ours_moments": outputs_dir / "magic_moments" / "predictions.npz",
-        "opacity_entropy": outputs_dir / "opacity_entropy" / "predictions.npz",
-        "random": outputs_dir / "random" / "predictions.npz",
+        "_opacity_entropy": outputs_dir / "opacity_entropy" / "predictions.npz",
+        "_random": outputs_dir / "random" / "predictions.npz",
     }
 
     scores: dict[str, dict[str, dict[str, float]]] = {

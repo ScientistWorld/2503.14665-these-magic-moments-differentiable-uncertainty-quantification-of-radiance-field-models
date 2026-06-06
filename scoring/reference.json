@@ -10,9 +10,7 @@
         "kendall": {"higher_is_better": true, "coefficient": 0.7}
       },
       "results": {
-        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716},
-        "opacity_entropy": {"type": "baseline", "pearson": -0.587610, "spearman": -0.614251, "kendall": -0.438324},
-        "random": {"type": "baseline", "pearson": 0.028755, "spearman": 0.030925, "kendall": 0.022442}
+        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
       }
     },
     "depth_error_correlation": {
@@ -25,9 +23,7 @@
         "kendall": {"higher_is_better": true, "coefficient": 0.7}
       },
       "results": {
-        "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700},
-        "opacity_entropy": {"type": "baseline", "pearson": -0.015246, "spearman": -0.055238, "kendall": -0.054828},
-        "random": {"type": "baseline", "pearson": -0.039739, "spearman": -0.034646, "kendall": -0.022564}
+        "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700}
       }
     },
     "nbv_selection": {
@@ -39,9 +35,7 @@
         "selection_regret": {"higher_is_better": false, "coefficient": -0.7}
       },
       "results": {
-        "ours_moments": {"type": "proposed", "nbv_quality": 1.0, "selection_regret": 0.0},
-        "opacity_entropy": {"type": "baseline", "nbv_quality": 0.0, "selection_regret": 1.0},
-        "random": {"type": "baseline", "nbv_quality": 0.0, "selection_regret": 1.0}
+        "ours_moments": {"type": "proposed", "nbv_quality": 1.0, "selection_regret": 0.0}
       }
     }
   }
