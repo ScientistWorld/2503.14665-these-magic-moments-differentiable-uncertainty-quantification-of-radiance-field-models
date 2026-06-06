@@ -20,4 +20,4 @@
 - Managed CPU job `66411c89-8d0` reran the full pipeline in the container and passed `validate.py --compare`.
 
 ## Stop Justification
-- Stopping at `core_claim`: the core moment-rendering algorithm is implemented, artifact-based evaluation is packaged, and the managed container run passed. Reaching higher milestones would require full-scale NeRF/3DGS training on Blender, Mip360, and TUM.
+- Completed at milestone `core_claim`.

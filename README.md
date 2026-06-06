@@ -1,26 +1,138 @@
+# Overview
+
+- **Paper ID:** 2503.14665
+- **Title:** These Magic Moments: Differentiable Uncertainty Quantification of Radiance Field Models
+- **Domain:** Computer Vision / Radiance Fields / Uncertainty Quantification
+- **TL;DR:** The paper computes per-pixel radiance-field uncertainty by rendering higher-order moments, showing that variance correlates with rendering error and can guide next-best-view selection.
+
+## Short Summary
+
+The paper addresses uncertainty estimation for radiance-field models, where users need to know which rendered pixels are likely inaccurate. It derives differentiable moment-rendering formulas for NeRF-style ray marching and 3D Gaussian Splatting alpha compositing, then uses variance as a direct output uncertainty estimate. The main experiments show strong correlation between variance and color/depth rendering error and demonstrate that variance-guided next-best-view selection improves final reconstruction quality.
+
+## Key Results
+
+- In Table 1, the proposed color variance achieves the best reported Pearson correlation on Blender, Mip360, and TUM: 0.716, 0.885, and 0.781.
+- In Table 2, the proposed depth variance has the best rank correlations on Blender and TUM and competitive Pearson correlation: Blender Spearman/Kendall 0.792/0.700 and TUM 0.685/0.519.
+- In Table 4, color-variance next-best-view selection reports the strongest PSNR and LPIPS among listed methods on Blender and the best PSNR on TUM.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Radiance field reconstructions are often used to render novel color, depth, or semantic views, but downstream users also need to know where those rendered outputs are likely to be wrong. The benchmark asks whether a system can produce per-pixel uncertainty estimates for rendered radiance-field outputs that are meaningfully correlated with actual rendering error, and whether those estimates can guide data acquisition by selecting informative new camera views.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Reliable uncertainty estimates make radiance fields more useful for robotic perception, inspection, mapping, and active reconstruction. A good uncertainty signal should identify under-modeled regions before ground truth is available and should help decide where to observe next.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should:
+
+- Produce per-pixel uncertainty images for color and depth renders.
+- Achieve positive, non-trivial correlation between uncertainty and held-out rendering error.
+- Select next-best views that improve reconstruction quality over uninformed selection.
+- Preserve the same scene, camera, and evaluation conditions across compared uncertainty signals so that improvements reflect the quality of the uncertainty estimate, not extra data or compute.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper interprets radiance-field rendering as a probabilistic process and computes differentiable higher-order moments of rendered quantities directly from the same compositing weights used for standard rendering. The second central moment, or variance, is used as a per-pixel uncertainty estimate for color, depth, and semantic outputs without training an extra uncertainty model.
+
+## Approach
+
+For a rendered feature value `rho` along a ray, the standard rendering equation is treated as the expected value of a random variable whose collision density is determined by radiance-field opacity or density. The paper computes raw moments by replacing each sample or splat feature value with `rho^j` while keeping the same transmittance and alpha-compositing weights. Variance is then computed as:
+
+```text
+Var[rho] = E[rho^2] - E[rho]^2
+```
+
+For NeRF-style volumetric rendering, the moments are accumulated over sampled points along each ray using the usual transmittance weights. For 3D Gaussian Splatting, the moments are accumulated over depth-ordered projected Gaussians using the usual alpha-compositing weights. Because the computation shares the differentiable rendering pipeline, it does not require Monte Carlo ensembles, post-hoc parameter uncertainty, or a separately trained uncertainty head.
+
+The reproduction target is a scaled controlled volumetric radiance-field benchmark that preserves this moment-rendering algorithm. The implementation should render expected color/depth and second moments from the same per-ray weights, derive pixel-wise variance, correlate variance with held-out rendering error, and use aggregated candidate-view variance for next-best-view selection.
+
+## Main Claims
+
+- **Primary claim:** rendered variance from radiance-field moments is strongly correlated with actual color and depth rendering error.
+- **Primary downstream claim:** using rendered variance as a next-best-view selection criterion improves final reconstruction quality compared with uninformed or weaker uncertainty criteria.
+- **Secondary claim:** the same moment computation generalizes across rendered quantities such as color, depth, and semantics.
+- **Efficiency claim:** the uncertainty computation avoids additional training and expensive post-processing, although this workspace does not score wall-clock runtime directly.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The benchmark evaluates uncertainty quality and downstream utility.
+
+- **Pearson correlation (`pearson`)**: linear correlation between per-pixel uncertainty and per-pixel rendering error. Higher is better.
+- **Spearman correlation (`spearman`)**: rank correlation between uncertainty and rendering error. Higher is better.
+- **Kendall correlation (`kendall`)**: rank-order agreement between uncertainty and rendering error. Higher is better.
+- **PSNR (`psnr`)**: rendered color quality after next-best-view acquisition. Higher is better.
+- **SSIM (`ssim`)**: structural similarity of rendered color images after acquisition. Higher is better.
+- **LPIPS (`lpips`)**: perceptual image distance after acquisition. Lower is better.
+
+The paper also reports uncertainty-rendering latency in Tables 1, 2, and 4. This workspace does not use wall-clock latency as a scoring metric because runtimes are hardware-dependent; comparisons should instead keep the candidate set, render resolution, and scene scale fixed.
+
+## Baselines and Targets
+
+The paper reports correlation targets on Blender, Mip360, and TUM for color uncertainty, Blender and TUM for depth uncertainty, Mip360 for semantic uncertainty, and next-best-view quality on Blender and TUM. `scoring/reference.json` records the reported numeric values from Tables 1-4 for the available non-runtime metrics.
+
+This scaled reproduction focuses on three intended score experiments:
+
+- `color_error_correlation`: uncertainty should correlate with held-out color-rendering error.
+- `depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error.
+- `nbv_selection`: uncertainty-guided view selection should improve final rendered image quality.
+
+## Evaluation Protocol
+
+For error-correlation experiments, render held-out views from the evaluated radiance-field model, compute per-pixel absolute or vector-norm rendering error against held-out ground truth, and compute Pearson, Spearman, and Kendall correlations between the error image and the corresponding uncertainty image. The same camera poses, scene state, image resolution, masking rules, and preprocessing must be used for every compared method.
+
+For next-best-view evaluation, begin from the fixed initial training-view set, score the fixed candidate-view pool, add the selected view or views according to the benchmark schedule, continue reconstruction under the same training budget, and evaluate final held-out color-rendering quality with PSNR, SSIM, and LPIPS. Candidate views and held-out test views must not be changed between methods.
+
+The controlled reproduction may use a smaller synthetic volumetric benchmark than the paper's full Blender, Mip360, and TUM settings, but it must remain non-trivial: a random or uninformed uncertainty baseline should leave clear room for improvement on correlation and next-best-view selection.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 00:00] - none
+- Read the paper markdown sections covering the method and Tables 1-4.
+- Created method-agnostic problem and evaluation documentation.
+- Created method-specific paper summary documentation.
+- Added scoring metadata for the intended controlled reproduction experiments.
+
+### [2026-06-06 00:00] - method_runs
+- Implemented the paper's moment-rendering equations for a volumetric radiance field.
+- Ran the method end to end on the controlled benchmark and wrote method artifacts under `outputs/magic_moments/`.
+
+### [2026-06-06 00:00] - core_claim
+- On the controlled benchmark, rendered variance positively correlates with held-out color and depth rendering error.
+- The variance-guided candidate view achieves the best normalized NBV selection score among the implemented baselines.
+- Managed CPU job `66411c89-8d0` reran the full pipeline in the container and passed `validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

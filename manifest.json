@@ -1,0 +1,116 @@
+{
+  "paper": {
+    "arxiv_id": "2503.14665",
+    "title": "These Magic Moments: Differentiable Uncertainty Quantification of Radiance Field Models",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.009,
+    "total_cpu_hours_used": 0.009,
+    "gpu_budget": 30,
+    "duration_sec": 829.5,
+    "cost_usd": null,
+    "input_tokens": 4182251,
+    "output_tokens": 26946,
+    "cached_input_tokens": 3893376,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4182251,
+    "num_turns": 66,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 1,
+    "time_breakdown": {
+      "working": 713.5703208446503,
+      "building": 0.1253511905670166,
+      "installing": 0.9216127395629883,
+      "waiting": 37.17701578140259
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780730210.3771508,
+      "finished_at": 1780731043.4152713,
+      "duration_sec": 829.5,
+      "blocked_sec": 3.5,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.009,
+      "time_breakdown": {
+        "working": 713.5703208446503,
+        "building": 0.1253511905670166,
+        "installing": 0.9216127395629883,
+        "waiting": 37.17701578140259
+      },
+      "cost_usd": null,
+      "input_tokens": 4182251,
+      "output_tokens": 26946,
+      "cached_input_tokens": 3893376,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4182251,
+      "num_turns": 66,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 52,
+        "file_edit": 14
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "66411c89-8d0",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "f62656df",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 33.6,
+          "submitted_at": 1780730934.2568445,
+          "started_at": 1780730936.118343,
+          "completed_at": 1780730969.7531416
+        }
+      ],
+      "progress_log": "### [2026-06-06 00:00] - none\n- Read the paper markdown sections covering the method and Tables 1-4.\n- Created method-agnostic problem and evaluation documentation.\n- Created method-specific paper summary documentation.\n- Added scoring metadata for the intended controlled reproduction experiments.\n\n### [2026-06-06 00:00] - method_runs\n- Implemented the paper's moment-rendering equations for a volumetric radiance field.\n- Ran the method end to end on the controlled benchmark and wrote method artifacts under `outputs/magic_moments/`.\n\n### [2026-06-06 00:00] - core_claim\n- On the controlled benchmark, rendered variance positively correlates with held-out color and depth rendering error.\n- The variance-guided candidate view achieves the best normalized NBV selection score among the implemented baselines.\n- Managed CPU job `66411c89-8d0` reran the full pipeline in the container and passed `validate.py --compare`."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
