@@ -28,5 +28,6 @@ mkdir -p scoring
 
 python -m eval.evaluate_outputs \
   --data data/synthetic_radiance.npz \
+  --splat-data data/synthetic_splats.npz \
   --outputs-dir outputs \
   --scores scoring/scores.json

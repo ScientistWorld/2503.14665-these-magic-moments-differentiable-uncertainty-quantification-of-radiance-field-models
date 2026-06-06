@@ -10,7 +10,7 @@ The paper's contribution is direct rendered-output uncertainty for radiance fiel
 
 ## Approach Scope
 
-Scientists may improve how uncertainty is computed, aggregated across pixels, calibrated across color, depth, and semantic features, or converted into next-best-view scores. They may change numerical stabilization, normalization, uncertainty aggregation, candidate scoring, or the controlled radiance-field implementation as long as the work remains in the same problem family: rendered uncertainty for radiance-field outputs.
+Scientists may improve how uncertainty is computed, aggregated across pixels, calibrated across color, depth, and semantic features, or converted into next-best-view scores. They may change numerical stabilization, normalization, uncertainty aggregation, candidate scoring, or the controlled volumetric and projected-splat radiance-field implementations as long as the work remains in the same problem family: rendered uncertainty for radiance-field outputs.
 
 ## Out of Bounds
 

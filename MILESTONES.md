@@ -16,3 +16,7 @@
 ### [2026-06-06 07:52] - core_claim
 - Added semantic feature correlation back to the official targets with a controlled visible-surface semantic benchmark.
 - Kept the milestone at `core_claim` until the managed job verifies the semantic extension.
+
+### [2026-06-06 07:59] - core_claim
+- Added a compact projected-splat benchmark and moment renderer for the paper's 3DGS-style alpha-composited equations.
+- Kept the milestone at `core_claim` until the managed job verifies semantic and splat scores.

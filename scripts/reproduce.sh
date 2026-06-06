@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-rm -rf outputs/magic_moments outputs/opacity_entropy outputs/random
+rm -rf outputs/magic_moments outputs/splat_moments outputs/opacity_entropy outputs/random
 
 bash scripts/method.sh
 bash scripts/baseline.sh opacity_entropy

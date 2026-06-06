@@ -75,7 +75,7 @@ def _render_expected(sigma: np.ndarray, feature: np.ndarray, delta: float) -> np
     return np.sum(weights[..., None] * feature, axis=-2)
 
 
-def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict[str, float]]:
+def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "") -> dict[str, dict[str, float]]:
     pred = np.load(pred_path)
     if "rgb_mean" in pred:
         rgb_mean = pred["rgb_mean"]
@@ -110,18 +110,19 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
     nbv_quality = float((view_error[selected] - view_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
 
+    name_prefix = f"{prefix}_" if prefix else ""
     method_scores = {
-        "color_error_correlation": {
+        f"{name_prefix}color_error_correlation": {
             "pearson": _pearson(color_unc_eval, color_error_eval),
             "spearman": _spearman(color_unc_eval, color_error_eval),
             "kendall": _kendall_sample(color_unc_eval, color_error_eval),
         },
-        "depth_error_correlation": {
+        f"{name_prefix}depth_error_correlation": {
             "pearson": _pearson(depth_unc_eval, depth_error_eval),
             "spearman": _spearman(depth_unc_eval, depth_error_eval),
             "kendall": _kendall_sample(depth_unc_eval, depth_error_eval),
         },
-        "nbv_selection": {
+        f"{name_prefix}nbv_selection": {
             "nbv_quality": nbv_quality,
             "selection_regret": regret,
         },
@@ -131,7 +132,7 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
         semantic_error = np.linalg.norm(semantic_mean - data["gt_semantic"], axis=-1)
         semantic_unc = _load_uncertainty(pred, "semantic")
         semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, eval_mask)
-        method_scores["semantic_error_correlation"] = {
+        method_scores[f"{name_prefix}semantic_error_correlation"] = {
             "pearson": _pearson(semantic_unc_eval, semantic_error_eval),
             "spearman": _spearman(semantic_unc_eval, semantic_error_eval),
             "kendall": _kendall_sample(semantic_unc_eval, semantic_error_eval),
@@ -139,9 +140,28 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
     return method_scores
 
 
+def _add_method_scores(
+    scores: dict[str, dict[str, dict[str, float]]],
+    data: np.lib.npyio.NpzFile,
+    methods: dict[str, Path],
+    prefix: str = "",
+) -> None:
+    for method_name, pred_path in methods.items():
+        if not pred_path.exists():
+            continue
+        method_scores = _score_method(data, pred_path, prefix=prefix)
+        for exp_name, exp_scores in method_scores.items():
+            if exp_name not in scores["experiments"]:
+                continue
+            scores["experiments"][exp_name]["results"][method_name] = {
+                key: round(float(value), 6) for key, value in exp_scores.items()
+            }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/synthetic_radiance.npz")
+    parser.add_argument("--splat-data", default="data/synthetic_splats.npz")
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--scores", default="scoring/scores.json")
     args = parser.parse_args()
@@ -160,18 +180,20 @@ def main() -> None:
             "depth_error_correlation": {"results": {}},
             "semantic_error_correlation": {"results": {}},
             "nbv_selection": {"results": {}},
+            "splat_color_error_correlation": {"results": {}},
+            "splat_depth_error_correlation": {"results": {}},
+            "splat_semantic_error_correlation": {"results": {}},
         }
     }
-    for method_name, pred_path in methods.items():
-        if not pred_path.exists():
-            continue
-        method_scores = _score_method(data, pred_path)
-        for exp_name, exp_scores in method_scores.items():
-            if exp_name not in scores["experiments"]:
-                continue
-            scores["experiments"][exp_name]["results"][method_name] = {
-                key: round(float(value), 6) for key, value in exp_scores.items()
-            }
+    _add_method_scores(scores, data, methods)
+
+    splat_data_path = Path(args.splat_data)
+    if splat_data_path.exists():
+        splat_data = np.load(splat_data_path)
+        splat_methods = {
+            "ours_splat_moments": outputs_dir / "splat_moments" / "predictions.npz",
+        }
+        _add_method_scores(scores, splat_data, splat_methods, prefix="splat")
 
     scores_path = Path(args.scores)
     scores_path.parent.mkdir(parents=True, exist_ok=True)
