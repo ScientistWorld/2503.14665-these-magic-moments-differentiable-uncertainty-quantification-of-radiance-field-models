@@ -11,8 +11,8 @@
       },
       "results": {
         "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716},
-        "opacity_entropy": {"type": "baseline", "pearson": 0.580, "spearman": 0.215, "kendall": 0.137},
-        "random": {"type": "baseline", "pearson": 0.0, "spearman": 0.0, "kendall": 0.0}
+        "opacity_entropy": {"type": "baseline", "pearson": -0.587610, "spearman": -0.614251, "kendall": -0.438324},
+        "random": {"type": "baseline", "pearson": 0.028755, "spearman": 0.030925, "kendall": 0.022442}
       }
     },
     "depth_error_correlation": {
@@ -26,8 +26,8 @@
       },
       "results": {
         "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700},
-        "opacity_entropy": {"type": "baseline", "pearson": 0.572, "spearman": 0.328, "kendall": 0.238},
-        "random": {"type": "baseline", "pearson": 0.0, "spearman": 0.0, "kendall": 0.0}
+        "opacity_entropy": {"type": "baseline", "pearson": -0.015246, "spearman": -0.055238, "kendall": -0.054828},
+        "random": {"type": "baseline", "pearson": -0.039739, "spearman": -0.034646, "kendall": -0.022564}
       }
     },
     "nbv_selection": {

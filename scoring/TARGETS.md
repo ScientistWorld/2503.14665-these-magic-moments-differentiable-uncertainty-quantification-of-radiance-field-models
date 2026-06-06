@@ -6,6 +6,8 @@ The intended `scores.json` experiments for this reproduction are exactly:
 - `depth_error_correlation`
 - `nbv_selection`
 
+The proposed-method reference values are paper-reported targets from the closest matching color/depth/NBV tables. Implemented baseline reference rows correspond to this controlled benchmark's local baselines so automated validation compares like with like.
+
 ## Primary: color_error_correlation
 
 Tests whether a rendered per-pixel uncertainty image identifies where held-out color renders are wrong.

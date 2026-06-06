@@ -15,7 +15,7 @@ Local smoke run on 2026-06-06:
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
 - `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000.
 
-The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks.
+The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps the paper-method target values from Tables 1-2 for `ours_moments`; the implemented baseline rows are controlled-benchmark references for the local baselines rather than transcriptions of FisherRF or other paper baselines.
 
 Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
 
