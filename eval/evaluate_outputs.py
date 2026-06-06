@@ -126,7 +126,8 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
             "selection_regret": regret,
         },
     }
-    if semantic_mean is not None and "gt_semantic" in data:
+    has_semantic_uncertainty = "semantic_variance" in pred or "semantic_uncertainty" in pred
+    if semantic_mean is not None and "gt_semantic" in data and has_semantic_uncertainty:
         semantic_error = np.linalg.norm(semantic_mean - data["gt_semantic"], axis=-1)
         semantic_unc = _load_uncertainty(pred, "semantic")
         semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, eval_mask)

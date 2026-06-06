@@ -18,6 +18,8 @@ set -e
 
 cd /home/user
 
+rm -rf outputs/magic_moments outputs/opacity_entropy outputs/random
+
 bash scripts/method.sh
 bash scripts/baseline.sh opacity_entropy
 bash scripts/baseline.sh random

@@ -23,6 +23,7 @@ Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reprodu
 Pending managed validation:
 
 - Added `semantic_error_correlation` using the same moment-rendering computation on vector-valued semantic features. A CPU test job is queued to regenerate the compact benchmark, rerun method/baselines, and write updated scores.
+- Job `be8a81a9-e06` failed because stale baseline artifacts from before the semantic extension lacked `semantic_uncertainty`. The evaluator now skips semantic scoring for artifacts without semantic uncertainty, and `scripts/reproduce.sh` clears managed output directories before a full rerun.
 
 ## Remaining
 
