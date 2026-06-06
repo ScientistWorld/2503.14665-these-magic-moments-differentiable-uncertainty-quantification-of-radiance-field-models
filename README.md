@@ -156,12 +156,41 @@ The controlled reproduction may use a smaller synthetic volumetric benchmark tha
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 07:28] - method_runs
+- Implemented the paper's NeRF-style moment rendering equations over sampled radiance-field rays.
+- Generated method artifacts with first moments, second raw moments, and variance for color, depth, and semantic features.
+
+### [2026-06-06 07:40] - core_claim
+- Managed CPU job `67a649a3-cdb` completed successfully and validated the artifact-based evaluation pipeline.
+- Controlled color and depth uncertainty correlations were positive for the proposed moment renderer and clearly above random/opacity baselines.
+- NBV is currently scored as a fixed candidate-view proxy, not the paper's full retraining protocol.
+
+### [2026-06-06 07:52] - core_claim
+- Added semantic feature correlation back to the official targets with a controlled visible-surface semantic benchmark.
+- Kept the milestone at `core_claim` until the managed job verifies the semantic extension.
+
+### [2026-06-06 07:59] - core_claim
+- Added a compact projected-splat benchmark and moment renderer for the paper's 3DGS-style alpha-composited equations.
+- Kept the milestone at `core_claim` until the managed job verifies semantic and splat scores.
+
+### [2026-06-06 08:03] - secondary_claims
+- Managed CPU job `1fdde9b1-24d` completed successfully and `python validate.py --compare` passed.
+- Verified color, depth, semantic, NBV proxy, and projected-splat uncertainty experiments in `scoring/scores.json`.
+- Restored `secondary_claims` because the reproduction now covers the paper's feature-generalization and NeRF/3DGS moment-rendering claims on controlled benchmarks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
 **Current: core_claim_plus**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
