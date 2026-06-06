@@ -10,6 +10,22 @@ from pathlib import Path
 import numpy as np
 
 
+EXPERIMENTS = (
+    "color_error_correlation",
+    "depth_error_correlation",
+    "nbv_selection",
+    "splat_color_error_correlation",
+    "splat_depth_error_correlation",
+    "splat_semantic_error_correlation",
+)
+LEGACY_ALIASES = {
+    "magic_moments": "ours_moments",
+    "splat_moments": "ours_splat_moments",
+    "opacity_entropy": "_opacity_entropy",
+    "random": "_random",
+}
+
+
 def _masked(a: np.ndarray, b: np.ndarray, mask: np.ndarray | None) -> tuple[np.ndarray, np.ndarray]:
     if mask is None:
         return a, b
@@ -186,20 +202,55 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "")
     return method_scores
 
 
+def _discover_methods(outputs_dir: Path) -> dict[str, Path]:
+    """Discover any method following the shared outputs/<name>/predictions.npz contract."""
+
+    methods: dict[str, Path] = {}
+    for pred_path in sorted(outputs_dir.glob("*/predictions.npz")):
+        raw_name = pred_path.parent.name
+        method_name = LEGACY_ALIASES.get(raw_name, raw_name)
+        existing = methods.get(method_name)
+        if existing is None or (existing.parent.name != method_name and raw_name == method_name):
+            methods[method_name] = pred_path
+    return methods
+
+
+def _empty_scores() -> dict[str, object]:
+    return {
+        "notes": [],
+        "experiments": {exp_name: {"results": {}} for exp_name in EXPERIMENTS},
+    }
+
+
 def _add_method_scores(
-    scores: dict[str, dict[str, dict[str, float]]],
+    scores: dict[str, object],
     data: np.lib.npyio.NpzFile,
     methods: dict[str, Path],
     prefix: str = "",
 ) -> None:
+    experiments = scores["experiments"]
+    assert isinstance(experiments, dict)
+    notes = scores["notes"]
+    assert isinstance(notes, list)
     for method_name, pred_path in methods.items():
         if not pred_path.exists():
             continue
-        method_scores = _score_method(data, pred_path, prefix=prefix)
+        try:
+            method_scores = _score_method(data, pred_path, prefix=prefix)
+        except (KeyError, ValueError, IndexError) as exc:
+            notes.append(
+                f"Skipped {method_name} on {prefix or 'radiance'} data: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            continue
         for exp_name, exp_scores in method_scores.items():
-            if exp_name not in scores["experiments"]:
+            if exp_name not in experiments:
                 continue
-            scores["experiments"][exp_name]["results"][method_name] = {
+            exp_entry = experiments[exp_name]
+            assert isinstance(exp_entry, dict)
+            results = exp_entry["results"]
+            assert isinstance(results, dict)
+            results[method_name] = {
                 key: round(float(value), 6) for key, value in exp_scores.items()
             }
 
@@ -214,31 +265,14 @@ def main() -> None:
 
     data = np.load(args.data)
     outputs_dir = Path(args.outputs_dir)
-    methods = {
-        "ours_moments": outputs_dir / "magic_moments" / "predictions.npz",
-        "_opacity_entropy": outputs_dir / "opacity_entropy" / "predictions.npz",
-        "_random": outputs_dir / "random" / "predictions.npz",
-    }
-
-    scores: dict[str, dict[str, dict[str, float]]] = {
-        "experiments": {
-            "color_error_correlation": {"results": {}},
-            "depth_error_correlation": {"results": {}},
-            "nbv_selection": {"results": {}},
-            "splat_color_error_correlation": {"results": {}},
-            "splat_depth_error_correlation": {"results": {}},
-            "splat_semantic_error_correlation": {"results": {}},
-        }
-    }
+    methods = _discover_methods(outputs_dir)
+    scores = _empty_scores()
     _add_method_scores(scores, data, methods)
 
     splat_data_path = Path(args.splat_data)
     if splat_data_path.exists():
         splat_data = np.load(splat_data_path)
-        splat_methods = {
-            "ours_splat_moments": outputs_dir / "splat_moments" / "predictions.npz",
-        }
-        _add_method_scores(scores, splat_data, splat_methods, prefix="splat")
+        _add_method_scores(scores, splat_data, methods, prefix="splat")
 
     scores_path = Path(args.scores)
     scores_path.parent.mkdir(parents=True, exist_ok=True)

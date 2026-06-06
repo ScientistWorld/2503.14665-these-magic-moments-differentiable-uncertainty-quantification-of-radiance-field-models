@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU verification of expanded six-experiment scoring, including projected-splat color and semantic-feature correlation targets."
+notes: "CPU verification after final evaluator-discovery fix: rerun reproduction, scores, train/test evaluation, and validate.py --compare."
