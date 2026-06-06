@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "View+ray-parity train/test split; 47 train metric values and 47 test metric values across 4 experiments; train/test correlations are comparable, NBV exact-hit differs without saturation; caveat: train notes document incompatible artifacts skipped on nonmatching radiance/splat datasets."
+milestone: core_claim_plus
+notes: "Run actual method and baselines via reproduce.sh, validate official scores, then regenerate train/test split scores from fresh outputs."
