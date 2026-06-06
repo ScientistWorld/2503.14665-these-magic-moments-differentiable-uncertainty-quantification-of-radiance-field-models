@@ -2,7 +2,7 @@
 
 ## Benchmark Data
 
-Scientists must use the provided controlled volumetric radiance-field benchmark, including the fixed scenes, camera poses, train/held-out splits, candidate next-best-view pool, image resolution, and ground-truth color/depth targets. Adding external scenes, extra camera views, extra labels, or test-view observations changes the problem and is not allowed.
+Scientists must use the provided controlled volumetric radiance-field benchmark, including the fixed scenes, camera poses, train/held-out splits, candidate next-best-view pool, image resolution, and ground-truth color/depth/semantic-feature targets. Adding external scenes, extra camera views, extra labels, or test-view observations changes the problem and is not allowed.
 
 ## Radiance-Field Scale
 
@@ -14,7 +14,7 @@ Submissions must write outputs in the same artifact format expected by `scripts/
 
 ## No Test Leakage
 
-Held-out ground-truth color or depth may only be used by `eval/`. It may not be used to compute uncertainty, tune view selection, choose hyperparameters, or train/update the method.
+Held-out ground-truth color, depth, or semantic features may only be used by `eval/`. They may not be used to compute uncertainty, tune view selection, choose hyperparameters, or train/update the method.
 
 ## Runtime Comparisons
 

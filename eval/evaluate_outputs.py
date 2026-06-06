@@ -158,6 +158,7 @@ def main() -> None:
         "experiments": {
             "color_error_correlation": {"results": {}},
             "depth_error_correlation": {"results": {}},
+            "semantic_error_correlation": {"results": {}},
             "nbv_selection": {"results": {}},
         }
     }

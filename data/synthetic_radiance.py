@@ -112,8 +112,11 @@ def _field_samples(views: np.ndarray, pixels: np.ndarray, z: np.ndarray) -> dict
         ],
         axis=-1,
     )
-    semantic_gt = (1.0 - mix)[..., None] * front_sem + mix[..., None] * back_sem
-    semantic_bias = 0.09 * ambiguity[..., None] * np.stack(
+    # Semantic labels are tied to the visible front surface in this controlled
+    # feature benchmark. The learned field below can still carry a competing
+    # hidden semantic mode, so Eq. (6) variance should reveal ambiguous rays.
+    semantic_gt = front_sem
+    semantic_bias = 0.02 * ambiguity[..., None] * np.stack(
         [np.cos(3.0 * world_x), np.sin(2.0 * world_x - vv), -np.cos(2.5 * vv), np.sin(world_x + 1.5 * vv)],
         axis=-1,
     )

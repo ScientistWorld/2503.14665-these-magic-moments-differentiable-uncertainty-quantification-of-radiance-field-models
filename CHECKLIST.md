@@ -16,11 +16,13 @@ Check off items as you complete them. Order does not matter.
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
+- [ ] Restored `semantic_error_correlation` verified in a managed job
 
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
 - [x] Baseline implementation in `baseline/`
+- [ ] 3DGS Eq. (7)-(9) splat moment renderer
 
 ## Scripts
 - [x] `scripts/evaluate.sh`

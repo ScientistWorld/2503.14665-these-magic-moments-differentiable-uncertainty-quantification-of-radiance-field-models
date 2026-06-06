@@ -10,12 +10,12 @@ The paper's contribution is direct rendered-output uncertainty for radiance fiel
 
 ## Approach Scope
 
-Scientists may improve how uncertainty is computed, aggregated across pixels, calibrated across color and depth, or converted into next-best-view scores. They may change numerical stabilization, normalization, uncertainty aggregation, candidate scoring, or the controlled radiance-field implementation as long as the work remains in the same problem family: rendered uncertainty for radiance-field outputs.
+Scientists may improve how uncertainty is computed, aggregated across pixels, calibrated across color, depth, and semantic features, or converted into next-best-view scores. They may change numerical stabilization, normalization, uncertainty aggregation, candidate scoring, or the controlled radiance-field implementation as long as the work remains in the same problem family: rendered uncertainty for radiance-field outputs.
 
 ## Out of Bounds
 
 - Replacing the task with a generic image-quality predictor that does not operate on the radiance-field rendering process.
 - Selecting views using held-out reconstruction error or any other oracle signal unavailable at acquisition time.
 - Beating the benchmark by adding more training views, extra scenes, larger render resolution, larger sample budgets, or external supervision.
-- Optimizing only final reconstruction quality while ignoring whether the uncertainty signal correlates with color and depth error.
+- Optimizing only final reconstruction quality while ignoring whether the uncertainty signal correlates with color, depth, and semantic-feature error.
 - Switching to a different active-acquisition problem where the reported uncertainty/error correlations are no longer meaningful.
