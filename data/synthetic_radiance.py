@@ -94,6 +94,31 @@ def _field_samples(views: np.ndarray, pixels: np.ndarray, z: np.ndarray) -> dict
     )
     rgb_model = np.clip((1.0 - learned_mix)[..., None] * front_rgb + learned_mix[..., None] * back_rgb + bias, 0.0, 1.0)
 
+    front_sem = np.stack(
+        [
+            0.80 + 0.08 * np.sin(2.4 * world_x),
+            0.12 + 0.05 * np.cos(2.0 * vv),
+            0.20 + 0.06 * np.sin(world_x + vv),
+            0.04 + 0.04 * _sigmoid(-world_x),
+        ],
+        axis=-1,
+    )
+    back_sem = np.stack(
+        [
+            0.10 + 0.04 * np.cos(1.7 * world_x),
+            0.18 + 0.06 * np.sin(2.5 * vv),
+            0.72 + 0.10 * _sigmoid(world_x),
+            0.54 + 0.08 * np.cos(world_x - vv),
+        ],
+        axis=-1,
+    )
+    semantic_gt = (1.0 - mix)[..., None] * front_sem + mix[..., None] * back_sem
+    semantic_bias = 0.09 * ambiguity[..., None] * np.stack(
+        [np.cos(3.0 * world_x), np.sin(2.0 * world_x - vv), -np.cos(2.5 * vv), np.sin(world_x + 1.5 * vv)],
+        axis=-1,
+    )
+    semantic_model = (1.0 - learned_mix)[..., None] * front_sem + learned_mix[..., None] * back_sem + semantic_bias
+
     depth_feature = np.broadcast_to(zz[..., None], rgb_model.shape[:-1] + (1,))
     delta = np.diff(z).mean().astype(np.float32)
     return {
@@ -101,6 +126,8 @@ def _field_samples(views: np.ndarray, pixels: np.ndarray, z: np.ndarray) -> dict
         "rgb_gt": rgb_gt.astype(np.float32),
         "sigma_model": sigma_model.astype(np.float32),
         "rgb_model": rgb_model.astype(np.float32),
+        "semantic_gt": semantic_gt.astype(np.float32),
+        "semantic_model": semantic_model.astype(np.float32),
         "depth_feature": depth_feature.astype(np.float32),
         "views": views.astype(np.float32),
         "pixels": pixels.astype(np.float32),
@@ -130,8 +157,15 @@ def generate(output: Path, num_views: int = 9, num_pixels: int = 96, num_samples
 
     gt_rgb = render_expected(samples["sigma_gt"], samples["rgb_gt"], delta)
     gt_depth = render_expected(samples["sigma_gt"], samples["depth_feature"], delta)[..., 0]
+    gt_semantic = render_expected(samples["sigma_gt"], samples["semantic_gt"], delta)
 
-    np.savez_compressed(output, **samples, gt_rgb=gt_rgb.astype(np.float32), gt_depth=gt_depth.astype(np.float32))
+    np.savez_compressed(
+        output,
+        **samples,
+        gt_rgb=gt_rgb.astype(np.float32),
+        gt_depth=gt_depth.astype(np.float32),
+        gt_semantic=gt_semantic.astype(np.float32),
+    )
 
 
 def main() -> None:

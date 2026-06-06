@@ -21,9 +21,7 @@ NAME="${1:-opacity_entropy}"
 
 mkdir -p data "outputs/${NAME}"
 
-if [ ! -f data/synthetic_radiance.npz ]; then
-  python -m data.synthetic_radiance --output data/synthetic_radiance.npz
-fi
+python -m data.synthetic_radiance --output data/synthetic_radiance.npz
 
 python -m baseline.heuristics \
   --name "${NAME}" \

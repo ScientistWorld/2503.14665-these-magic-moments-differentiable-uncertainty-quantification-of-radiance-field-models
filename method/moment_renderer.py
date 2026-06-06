@@ -31,6 +31,9 @@ def run(data_path: Path, output_path: Path) -> None:
     delta = float(data["delta"])
     rgb_mean, rgb_second, rgb_var = render_moments(data["sigma_model"], data["rgb_model"], delta)
     depth_mean, depth_second, depth_var = render_moments(data["sigma_model"], data["depth_feature"], delta)
+    semantic_mean, semantic_second, semantic_var = render_moments(
+        data["sigma_model"], data["semantic_model"], delta
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
@@ -41,8 +44,12 @@ def run(data_path: Path, output_path: Path) -> None:
         depth_mean=depth_mean[..., 0].astype(np.float32),
         depth_second=depth_second[..., 0].astype(np.float32),
         depth_variance=depth_var[..., 0].astype(np.float32),
+        semantic_mean=semantic_mean.astype(np.float32),
+        semantic_second=semantic_second.astype(np.float32),
+        semantic_variance=semantic_var.astype(np.float32),
         view_scores_color=np.mean(np.linalg.norm(rgb_var, axis=-1), axis=-1).astype(np.float32),
         view_scores_depth=np.mean(depth_var[..., 0], axis=-1).astype(np.float32),
+        view_scores_semantic=np.mean(np.linalg.norm(semantic_var, axis=-1), axis=-1).astype(np.float32),
     )
 
 

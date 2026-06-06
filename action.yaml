@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU smoke validation: run full controlled reproduction, baselines, artifact-only evaluation, and validate.py --compare inside the managed container."
+notes: "CPU validation for semantic extension: regenerate controlled benchmark, rerun moment method and diagnostic baselines, evaluate color/depth/semantic/NBV scores, and validate.py --compare."

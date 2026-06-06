@@ -12,9 +12,7 @@ cd /home/user
 
 mkdir -p data outputs/magic_moments
 
-if [ ! -f data/synthetic_radiance.npz ]; then
-  python -m data.synthetic_radiance --output data/synthetic_radiance.npz
-fi
+python -m data.synthetic_radiance --output data/synthetic_radiance.npz
 
 python -m method.moment_renderer \
   --data data/synthetic_radiance.npz \

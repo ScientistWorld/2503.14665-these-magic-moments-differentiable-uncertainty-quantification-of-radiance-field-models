@@ -21,9 +21,11 @@ def run(data_path: Path, output_path: Path, name: str) -> None:
     if name == "random":
         color_unc = rng.random(opacity.shape, dtype=np.float32)
         depth_unc = rng.random(opacity.shape, dtype=np.float32)
+        semantic_unc = rng.random(opacity.shape, dtype=np.float32)
     elif name == "opacity_entropy":
         color_unc = entropy.astype(np.float32)
         depth_unc = entropy.astype(np.float32)
+        semantic_unc = entropy.astype(np.float32)
     else:
         raise ValueError(f"unknown baseline: {name}")
 
@@ -32,8 +34,10 @@ def run(data_path: Path, output_path: Path, name: str) -> None:
         output_path,
         color_uncertainty=color_unc,
         depth_uncertainty=depth_unc,
+        semantic_uncertainty=semantic_unc,
         view_scores_color=np.mean(color_unc, axis=-1).astype(np.float32),
         view_scores_depth=np.mean(depth_unc, axis=-1).astype(np.float32),
+        view_scores_semantic=np.mean(semantic_unc, axis=-1).astype(np.float32),
     )
 
 

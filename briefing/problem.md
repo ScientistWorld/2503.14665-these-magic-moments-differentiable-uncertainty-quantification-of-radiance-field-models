@@ -13,6 +13,7 @@ Reliable uncertainty estimates make radiance fields more useful for robotic perc
 A successful solution should:
 
 - Produce per-pixel uncertainty images for color and depth renders.
+- Produce per-pixel uncertainty images for semantic-feature renders when semantic features are available.
 - Achieve positive, non-trivial correlation between uncertainty and held-out rendering error.
 - Select next-best views that improve reconstruction quality over uninformed selection.
 - Preserve the same scene, camera, and evaluation conditions across compared uncertainty signals so that improvements reflect the quality of the uncertainty estimate, not extra data or compute.

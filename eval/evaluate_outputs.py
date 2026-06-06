@@ -56,6 +56,10 @@ def _load_uncertainty(pred: np.lib.npyio.NpzFile, feature: str) -> np.ndarray:
         if "rgb_variance" in pred:
             return np.linalg.norm(pred["rgb_variance"], axis=-1)
         return pred["color_uncertainty"]
+    if feature == "semantic":
+        if "semantic_variance" in pred:
+            return np.linalg.norm(pred["semantic_variance"], axis=-1)
+        return pred["semantic_uncertainty"]
     if "depth_variance" in pred:
         return pred["depth_variance"]
     return pred["depth_uncertainty"]
@@ -76,6 +80,7 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
     if "rgb_mean" in pred:
         rgb_mean = pred["rgb_mean"]
         depth_mean = pred["depth_mean"]
+        semantic_mean = pred["semantic_mean"] if "semantic_mean" in pred else None
     else:
         # Heuristic baselines are uncertainty-only. Their rendering error is
         # measured against the fixed benchmark model render, computed here in
@@ -83,6 +88,11 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
         delta = float(data["delta"])
         rgb_mean = _render_expected(data["sigma_model"], data["rgb_model"], delta)
         depth_mean = _render_expected(data["sigma_model"], data["depth_feature"], delta)[..., 0]
+        semantic_mean = (
+            _render_expected(data["sigma_model"], data["semantic_model"], delta)
+            if "semantic_model" in data
+            else None
+        )
 
     color_error = np.linalg.norm(rgb_mean - data["gt_rgb"], axis=-1)
     depth_error = np.abs(depth_mean - data["gt_depth"])
@@ -100,7 +110,7 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
     nbv_quality = float((view_error[selected] - view_error.min()) / denom)
     regret = float(view_error[oracle] - view_error[selected])
 
-    return {
+    method_scores = {
         "color_error_correlation": {
             "pearson": _pearson(color_unc_eval, color_error_eval),
             "spearman": _spearman(color_unc_eval, color_error_eval),
@@ -116,6 +126,16 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path) -> dict[str, dict
             "selection_regret": regret,
         },
     }
+    if semantic_mean is not None and "gt_semantic" in data:
+        semantic_error = np.linalg.norm(semantic_mean - data["gt_semantic"], axis=-1)
+        semantic_unc = _load_uncertainty(pred, "semantic")
+        semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, eval_mask)
+        method_scores["semantic_error_correlation"] = {
+            "pearson": _pearson(semantic_unc_eval, semantic_error_eval),
+            "spearman": _spearman(semantic_unc_eval, semantic_error_eval),
+            "kendall": _kendall_sample(semantic_unc_eval, semantic_error_eval),
+        }
+    return method_scores
 
 
 def main() -> None:
@@ -137,6 +157,7 @@ def main() -> None:
         "experiments": {
             "color_error_correlation": {"results": {}},
             "depth_error_correlation": {"results": {}},
+            "semantic_error_correlation": {"results": {}},
             "nbv_selection": {"results": {}},
         }
     }

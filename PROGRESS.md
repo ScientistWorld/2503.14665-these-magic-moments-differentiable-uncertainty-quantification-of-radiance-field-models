@@ -4,6 +4,7 @@
 
 - Implemented the paper's actual moment-rendering computation: first raw moment, second raw moment, and variance from the same transmittance weights used for volumetric rendering.
 - Added a controlled synthetic radiance-field benchmark with held-out color/depth targets and fixed candidate views.
+- Extended the controlled benchmark with held-out semantic feature targets to test the paper's feature-generalization claim.
 - Added artifact-based evaluation in `eval/` that does not import from `method/`.
 - Added opacity-entropy and random uncertainty baselines.
 
@@ -15,13 +16,17 @@ Local smoke run on 2026-06-06:
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
 - `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000.
 
-The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps the paper-method target values from Tables 1-2 for `ours_moments`; the implemented baseline rows are controlled-benchmark references for the local baselines rather than transcriptions of FisherRF or other paper baselines.
+The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps paper-method target values for the proposed method; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
 Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
 
+Pending managed validation:
+
+- Added `semantic_error_correlation` using the same moment-rendering computation on vector-valued semantic features. A CPU test job is queued to regenerate the compact benchmark, rerun method/baselines, and write updated scores.
+
 ## Remaining
 
-- Higher milestones would require real Blender/Mip360/TUM 3DGS or NeRF training rather than the controlled scaled benchmark.
+- If the semantic managed run passes, the workspace can be advanced beyond `core_claim` because it covers an additional paper claim. Full Blender/Mip360/TUM reproduction would still require training real 3DGS or NeRF models.
 
 ## Issues
 

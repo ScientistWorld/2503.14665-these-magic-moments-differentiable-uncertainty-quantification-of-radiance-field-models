@@ -21,6 +21,7 @@ This scaled reproduction focuses on three intended score experiments:
 
 - `color_error_correlation`: uncertainty should correlate with held-out color-rendering error.
 - `depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error.
+- `semantic_error_correlation`: uncertainty should correlate with held-out semantic-feature rendering error.
 - `nbv_selection`: uncertainty-guided view selection should improve final rendered image quality.
 
 ## Evaluation Protocol
