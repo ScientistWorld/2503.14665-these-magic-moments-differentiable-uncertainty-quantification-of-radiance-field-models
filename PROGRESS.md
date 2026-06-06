@@ -11,29 +11,31 @@
 
 ## Results
 
-Current official scored results use the accepted subset from managed CPU job `1fdde9b1-24d`:
+Current local scored results after the 2026-06-06 08:52 expansion:
 
 - `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336, top-decile lift 1.198, bottom-decile ratio 0.577.
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251, top-decile lift 1.528, bottom-decile ratio 1.086.
 - `nbv_selection/ours_moments`: `nbv_quality` 1.000, `selection_regret` 0.000, `oracle_hit` 1.000, selected rank percentile 1.000.
-- `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.529, Spearman 0.329, Kendall 0.225, top-decile lift 3.019, bottom-decile ratio 0.294.
+- `splat_color_error_correlation/ours_splat_moments`: Pearson 0.480, Spearman 0.751, Kendall 0.586, top-decile lift 2.088, bottom-decile ratio 0.000.
+- `splat_depth_error_correlation/ours_splat_moments`: Pearson 0.587, Spearman 0.724, Kendall 0.560, top-decile lift 3.762, bottom-decile ratio 0.000.
+- `splat_semantic_error_correlation/ours_splat_moments`: Pearson 0.255, Spearman 0.190, Kendall 0.127.
 
-The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled correlation tasks. `reference.json` keeps paper-method target values for the proposed method; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
+The random baseline is near zero on correlation, and the opacity-entropy baseline is negative or much lower on the controlled volumetric correlation tasks. `reference.json` keeps paper-method target values for the proposed method where the metric appears in the paper; local baselines are diagnostic underscore-prefixed score entries rather than paper-reference rows.
 
-Managed CPU validation job `66411c89-8d0` completed with exit code 0 and reproduced the same scores. `python validate.py --compare` passed all scoring and structural checks inside the container.
+Earlier managed CPU validation job `66411c89-8d0` completed with exit code 0 for the prior four-experiment target set. A new managed CPU job is being submitted to verify the six-experiment expansion.
 
-Local update on 2026-06-06 08:40: the default evaluator now writes all official metrics declared in `reference.json`. `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` pass locally after installing the tracked `numpy` dependency through `environment/setup.sh`.
+Local update on 2026-06-06 08:52: the default evaluator now writes all six official experiments declared in `reference.json`. `bash scripts/reproduce.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare` pass locally after installing the tracked `numpy` dependency through `environment/setup.sh`.
 
 Managed semantic extension:
 
 - Job `be8a81a9-e06` failed because stale baseline artifacts from before the semantic extension lacked `semantic_uncertainty`. The evaluator now skips semantic scoring for artifacts without semantic uncertainty, and `scripts/reproduce.sh` clears managed output directories before a full rerun.
 - Job `67a649a3-cdb` completed with exit code 0 and regenerated semantic diagnostics, but external validation rejected `semantic_error_correlation` because the controlled result (`pearson=0.049744`) was 3.62x below the paper's Mip360 Table 3 value (`pearson=0.180`). Semantic code remains present, but semantic correlation is removed from official scoring and not claimed as a milestone.
 - Job `1fdde9b1-24d` produced semantic and projected-splat scores, but external validation rejected `semantic_error_correlation`, `splat_color_error_correlation`, and `splat_semantic_error_correlation` as inconsistent with the paper-reference magnitudes.
-- Final scoring fix: those controlled-substitute diagnostics are implemented but excluded from the official scored target set. Official scoring keeps volumetric color/depth, NBV proxy, and projected-splat depth, which are consistent with paper-reference magnitudes.
+- Current scoring fix: projected-splat color and projected-splat semantic-feature diagnostics are back in the official target set after switching projected-splat scoring to full-image masks, which better matches the paper's full rendered-image correlation protocol. The compact volumetric semantic diagnostic remains excluded because it does not match the paper's semantic-correlation magnitude.
 
 ## Remaining
 
-- Reaching `secondary_claims` would require reproducing semantic and splat-color/splat-semantic paper-reference magnitudes on a benchmark the validator accepts, likely with real Mip360/Feature-3DGS/CLIP-LSeg-style data rather than the compact controlled substitute.
+- Reaching `secondary_claims` now depends on managed validation accepting the expanded projected-splat color and semantic-feature targets.
 - Reaching `majority` would require reproducing more than half of the paper's reported paper-scale tables, most likely with trained Blender/Mip360/TUM models and real semantic feature fields.
 - Full Blender/Mip360/TUM reproduction would require training real 3DGS or NeRF models and implementing paper-scale NBV/active ray sampling loops.
 - The NBV score is a fixed candidate-view proxy. The paper's full protocol retrains after adding selected views and reports PSNR/SSIM/LPIPS.

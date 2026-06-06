@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed after restoring controlled benchmark reference targets."
+notes: "CPU verification of expanded six-experiment scoring, including projected-splat color and semantic-feature correlation targets."

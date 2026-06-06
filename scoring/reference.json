@@ -2,8 +2,8 @@
   "experiments": {
     "color_error_correlation": {
       "description": "Controlled color uncertainty benchmark inspired by Table 1: per-pixel uncertainty should correlate with held-out color rendering error.",
-      "notes": "Pearson, Spearman, and Kendall reference values are validated targets for this controlled benchmark. The full paper's Table 1 Blender Ours color-correlation values are 0.716 Pearson, 0.838 Spearman, and 0.716 Kendall; those paper-scale values are not used directly because this gym uses a smaller synthetic benchmark. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
-      "weight": 0.3,
+      "notes": "Pearson, Spearman, and Kendall reference values are the paper's Table 1 Blender Ours color-correlation values. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
+      "weight": 0.25,
       "primary_metric": "pearson",
       "metrics": {
         "pearson": {
@@ -33,13 +33,13 @@
         }
       },
       "results": {
-        "ours_moments": {"type": "proposed", "pearson": 0.394021, "spearman": 0.365751, "kendall": 0.312579}
+        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
       }
     },
     "depth_error_correlation": {
       "description": "Controlled depth uncertainty benchmark inspired by Table 2: per-pixel uncertainty should correlate with held-out depth rendering error.",
       "notes": "Pearson, Spearman, and Kendall reference values are the paper's Table 2 Blender Ours depth-correlation values. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "pearson",
       "metrics": {
         "pearson": {
@@ -72,10 +72,46 @@
         "ours_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700}
       }
     },
+    "splat_color_error_correlation": {
+      "description": "Controlled 3D Gaussian splat color uncertainty benchmark inspired by Table 1: per-pixel uncertainty should correlate with held-out color rendering error.",
+      "notes": "Uses the paper's Table 1 Blender Ours color-correlation values as the paper-scale reference for the projected-splat controlled benchmark. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
+      "weight": 0.15,
+      "primary_metric": "pearson",
+      "metrics": {
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Linear association between splat color uncertainty and held-out color rendering error."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Rank association between splat color uncertainty and held-out color rendering error."
+        },
+        "kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Pairwise ordering agreement between splat color uncertainty and held-out color rendering error."
+        },
+        "top_decile_error_lift": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean splat color error in the highest-uncertainty decile divided by mean color error overall."
+        },
+        "bottom_decile_error_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean splat color error in the lowest-uncertainty decile divided by mean color error overall."
+        }
+      },
+      "results": {
+        "ours_splat_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
+      }
+    },
     "splat_depth_error_correlation": {
       "description": "Controlled 3D Gaussian splat depth uncertainty benchmark inspired by Table 2: per-pixel uncertainty should correlate with held-out depth rendering error.",
       "notes": "Uses the paper's Table 2 Blender Ours depth-correlation values as the closest paper-scale reference for the projected-splat controlled benchmark. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "pearson",
       "metrics": {
         "pearson": {
@@ -108,10 +144,36 @@
         "ours_splat_moments": {"type": "proposed", "pearson": 0.718, "spearman": 0.792, "kendall": 0.700}
       }
     },
+    "splat_semantic_error_correlation": {
+      "description": "Controlled 3D Gaussian splat semantic-feature uncertainty benchmark inspired by Table 3: per-pixel uncertainty should correlate with held-out semantic feature error.",
+      "notes": "Pearson, Spearman, and Kendall reference values are the paper's Table 3 Mip360 Ours semantic-correlation values. The controlled benchmark uses compact semantic feature vectors rather than CLIP-LSeg/PCA features.",
+      "weight": 0.1,
+      "primary_metric": "pearson",
+      "metrics": {
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Linear association between splat semantic uncertainty and held-out semantic-feature rendering error."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Rank association between splat semantic uncertainty and held-out semantic-feature rendering error."
+        },
+        "kendall": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Pairwise ordering agreement between splat semantic uncertainty and held-out semantic-feature rendering error."
+        }
+      },
+      "results": {
+        "ours_splat_moments": {"type": "proposed", "pearson": 0.180, "spearman": 0.200, "kendall": 0.135}
+      }
+    },
     "nbv_selection": {
       "description": "Controlled next-best-view benchmark inspired by Table 4: uncertainty should select a high-value candidate view under a fixed pool.",
       "notes": "The paper reports PSNR, SSIM, and LPIPS after full retraining. This workspace scores a controlled fixed-candidate proxy instead: oracle-normalized selected-view quality, regret, oracle hit, and selected rank percentile.",
-      "weight": 0.2,
+      "weight": 0.1,
       "primary_metric": "nbv_quality",
       "metrics": {
         "nbv_quality": {

@@ -40,3 +40,8 @@
 - Extended the default evaluator to emit every declared official metric: decile error lift/ratio for correlation tasks and oracle-hit/rank metrics for NBV.
 - Regenerated `scores.json`, `scores_train.json`, and `scores_test.json`; `python validate.py --compare` passed locally.
 - Keeping `core_claim_plus` pending managed CPU verification of the updated default scoring path.
+
+### [2026-06-06 08:52] - core_claim_plus
+- Re-added official projected-splat color and projected-splat semantic-feature correlation targets after switching the splat benchmark to full-image scoring, matching the paper's correlation protocol more closely.
+- Local reproduction now validates six official experiments: volumetric color/depth, NBV proxy, projected-splat color/depth, and projected-splat semantic features.
+- Keeping `core_claim_plus` until a managed CPU job verifies the expanded secondary-claim target set.

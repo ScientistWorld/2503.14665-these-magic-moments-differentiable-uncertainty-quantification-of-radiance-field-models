@@ -21,7 +21,9 @@ This scaled reproduction focuses on four intended score experiments:
 
 - `color_error_correlation`: uncertainty should correlate with held-out color-rendering error.
 - `depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error.
+- `splat_color_error_correlation`: uncertainty should correlate with held-out color-rendering error in the fixed projected-primitive benchmark.
 - `splat_depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error in the fixed projected-primitive benchmark.
+- `splat_semantic_error_correlation`: uncertainty should correlate with held-out semantic-feature rendering error in the fixed projected-primitive benchmark.
 - `nbv_selection`: uncertainty-guided view selection should improve final rendered image quality.
 
 `scoring/reference.json` records paper-reported correlation values where the metric exists directly in the paper. Metrics introduced by this controlled benchmark, such as decile lift and normalized next-best-view quality, include notes in `reference.json` explaining the proxy.

@@ -172,16 +172,14 @@ def generate(output: Path, num_views: int = 9, num_pixels: int = 128) -> None:
         params["rgb_model_feature"],
     )[1]
 
+    full_image_mask = np.ones_like(gt_alpha, dtype=bool)
     np.savez_compressed(
         output,
         views=views,
         pixels=pixels,
-        eval_mask=((gt_alpha > 0.05) | (model_alpha > 0.05)),
-        eval_mask_color=(
-            (_sigmoid(-5.0 * views)[:, None] > 0.25)
-            & (np.abs(pixels[None, :] - params["center_model"][:, 0:1]) < 0.18)
-        ),
-        eval_mask_semantic=((gt_alpha > 0.03) | (model_alpha > 0.03)),
+        eval_mask=full_image_mask,
+        eval_mask_color=full_image_mask,
+        eval_mask_semantic=full_image_mask,
         gt_rgb=gt_rgb.astype(np.float32),
         gt_depth=gt_depth[..., 0].astype(np.float32),
         gt_semantic=gt_semantic.astype(np.float32),

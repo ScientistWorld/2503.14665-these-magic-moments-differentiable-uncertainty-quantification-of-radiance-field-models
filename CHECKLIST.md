@@ -18,6 +18,8 @@ Check off items as you complete them. Order does not matter.
 - [x] `scoring/DIRECTION.md`
 - [x] Removed externally rejected semantic/splat-color/splat-semantic targets from official scoring
 - [x] Kept projected-splat depth experiment in official scoring
+- [x] Re-added projected-splat color and semantic-feature targets with full-image scoring
+- [ ] Managed verification of expanded six-experiment scoring
 
 ## Code
 - [x] Evaluation code in `eval/`

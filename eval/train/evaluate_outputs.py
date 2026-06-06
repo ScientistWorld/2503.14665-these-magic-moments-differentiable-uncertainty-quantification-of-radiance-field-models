@@ -16,7 +16,9 @@ EXPERIMENTS = (
     "color_error_correlation",
     "depth_error_correlation",
     "nbv_selection",
+    "splat_color_error_correlation",
     "splat_depth_error_correlation",
+    "splat_semantic_error_correlation",
 )
 LEGACY_ALIASES = {
     "magic_moments": "ours_moments",
