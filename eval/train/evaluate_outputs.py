@@ -49,10 +49,13 @@ def _feature_mask(data: np.lib.npyio.NpzFile, feature: str, view_indices: np.nda
 
 
 def _slice_mask(mask: np.ndarray | None, shape: tuple[int, ...]) -> np.ndarray:
-    if len(shape) < 3:
-        raise ValueError(f"expected view/image shape, got {shape}")
-    yy, xx = np.indices(shape[1:3])
-    parity_mask = ((yy + xx) % 2 == PIXEL_PARITY)
+    if len(shape) == 2:
+        parity_mask = (np.arange(shape[1]) % 2 == PIXEL_PARITY)[None, :]
+    elif len(shape) >= 3:
+        yy, xx = np.indices(shape[1:3])
+        parity_mask = ((yy + xx) % 2 == PIXEL_PARITY)
+    else:
+        raise ValueError(f"expected view/pixel or view/image shape, got {shape}")
     parity_mask = np.broadcast_to(parity_mask, shape)
     if mask is None:
         return parity_mask
@@ -305,6 +308,22 @@ def _add_method_scores(
             }
 
 
+def _verify_nonempty(scores: dict[str, object]) -> None:
+    experiments = scores["experiments"]
+    assert isinstance(experiments, dict)
+    empty = []
+    for exp_name, exp_entry in experiments.items():
+        assert isinstance(exp_entry, dict)
+        results = exp_entry["results"]
+        assert isinstance(results, dict)
+        if not results:
+            empty.append(exp_name)
+    if empty:
+        raise RuntimeError(
+            "train scoring produced no results for experiments: " + ", ".join(sorted(empty))
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/synthetic_radiance.npz")
@@ -320,6 +339,7 @@ def main() -> None:
     splat_data_path = Path(args.splat_data)
     if splat_data_path.exists():
         _add_method_scores(scores, np.load(splat_data_path), methods, prefix="splat")
+    _verify_nonempty(scores)
 
     scores_path = Path(args.scores)
     scores_path.parent.mkdir(parents=True, exist_ok=True)
