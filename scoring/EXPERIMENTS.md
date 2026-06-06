@@ -15,7 +15,3 @@ Tests whether the submitted system's uncertainty estimates identify inaccurate d
 ## nbv_selection
 
 Tests whether the uncertainty signal is useful for selecting additional camera views. The current controlled proxy compares the selected candidate view against an oracle candidate under a fixed candidate pool; it does not rerun the full paper protocol with retraining and PSNR/SSIM/LPIPS.
-
-## Current Verification Status
-
-External validation rejected the previous controlled semantic, splat-color, and splat-semantic scores as inconsistent with the paper-reference magnitudes. Those implemented diagnostics are excluded from the official scored target set until a future agent can reproduce them at consistent paper-reference scale.

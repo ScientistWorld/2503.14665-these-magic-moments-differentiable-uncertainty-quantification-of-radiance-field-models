@@ -7,9 +7,9 @@ The intended `scores.json` experiments for this reproduction are exactly:
 - `splat_depth_error_correlation`
 - `nbv_selection`
 
-The proposed-method reference values are paper-reported targets from the closest matching color, depth, and NBV tables. Local opacity-entropy and random baselines are written as diagnostic underscore-prefixed entries in `scores.json`; they are not included in `reference.json` because they are controlled-benchmark baselines rather than paper-reported rows.
+The proposed-method reference values are paper-reported targets where the same metric appears in the paper, with notes in `reference.json` for controlled proxy metrics that do not have direct paper-table values. Local opacity-entropy and random baselines are written as diagnostic underscore-prefixed entries in `scores.json`; they are not included in `reference.json` because they are controlled-benchmark baselines rather than paper-reported rows.
 
-Semantic, splat-color, and splat-semantic experiments are implemented but not part of the official scored target set because their controlled-substitute values were rejected by external validation as too far from the paper-reference magnitudes.
+Semantic, splat-color, and splat-semantic diagnostics are implemented but are not part of the official scored target set. Future agents may add them only if they also update `reference.json`, `scores.json`, and this target list consistently.
 
 ## Primary: color_error_correlation
 

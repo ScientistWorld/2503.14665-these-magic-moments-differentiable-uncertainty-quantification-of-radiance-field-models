@@ -2,6 +2,7 @@
   "experiments": {
     "color_error_correlation": {
       "description": "Controlled color uncertainty benchmark inspired by Table 1: per-pixel uncertainty should correlate with held-out color rendering error.",
+      "notes": "Pearson, Spearman, and Kendall reference values are the paper's Table 1 Blender Ours color-correlation values. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
       "weight": 0.3,
       "primary_metric": "pearson",
       "metrics": {
@@ -32,11 +33,12 @@
         }
       },
       "results": {
-        "ours_moments": {"type": "proposed", "pearson": 0.394021, "spearman": 0.365751, "kendall": 0.312579}
+        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
       }
     },
     "depth_error_correlation": {
       "description": "Controlled depth uncertainty benchmark inspired by Table 2: per-pixel uncertainty should correlate with held-out depth rendering error.",
+      "notes": "Pearson, Spearman, and Kendall reference values are the paper's Table 2 Blender Ours depth-correlation values. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
       "weight": 0.3,
       "primary_metric": "pearson",
       "metrics": {
@@ -72,6 +74,7 @@
     },
     "splat_depth_error_correlation": {
       "description": "Controlled 3D Gaussian splat depth uncertainty benchmark inspired by Table 2: per-pixel uncertainty should correlate with held-out depth rendering error.",
+      "notes": "Uses the paper's Table 2 Blender Ours depth-correlation values as the closest paper-scale reference for the projected-splat controlled benchmark. Decile metrics are controlled-benchmark metrics and have no paper-table reference result.",
       "weight": 0.2,
       "primary_metric": "pearson",
       "metrics": {
@@ -107,6 +110,7 @@
     },
     "nbv_selection": {
       "description": "Controlled next-best-view benchmark inspired by Table 4: uncertainty should select a high-value candidate view under a fixed pool.",
+      "notes": "The paper reports PSNR, SSIM, and LPIPS after full retraining. This workspace scores a controlled fixed-candidate proxy instead: oracle-normalized selected-view quality, regret, oracle hit, and selected rank percentile.",
       "weight": 0.2,
       "primary_metric": "nbv_quality",
       "metrics": {
