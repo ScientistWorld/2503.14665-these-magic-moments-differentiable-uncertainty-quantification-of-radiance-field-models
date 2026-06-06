@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run split evaluation after replacing saturated NBV top3_hit with oracle_hit."
+notes: "View+ray-parity train/test split; 47 train metric values and 47 test metric values across 4 experiments; train/test correlations are comparable, NBV exact-hit differs without saturation; caveat: train notes document incompatible artifacts skipped on nonmatching radiance/splat datasets."
