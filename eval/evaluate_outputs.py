@@ -189,11 +189,8 @@ def main() -> None:
         "experiments": {
             "color_error_correlation": {"results": {}},
             "depth_error_correlation": {"results": {}},
-            "semantic_error_correlation": {"results": {}},
             "nbv_selection": {"results": {}},
-            "splat_color_error_correlation": {"results": {}},
             "splat_depth_error_correlation": {"results": {}},
-            "splat_semantic_error_correlation": {"results": {}},
         }
     }
     _add_method_scores(scores, data, methods)

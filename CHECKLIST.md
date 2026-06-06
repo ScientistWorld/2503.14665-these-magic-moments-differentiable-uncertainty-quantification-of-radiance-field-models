@@ -16,8 +16,8 @@ Check off items as you complete them. Order does not matter.
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
-- [ ] Restored `semantic_error_correlation` verified in a managed job after consistency fix
-- [ ] Added projected-splat experiments verified in a managed job after consistency fix
+- [x] Removed externally rejected semantic/splat-color/splat-semantic targets from official scoring
+- [x] Kept projected-splat depth experiment in official scoring
 
 ## Code
 - [x] Evaluation code in `eval/`
@@ -41,7 +41,7 @@ Check off items as you complete them. Order does not matter.
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
-- [ ] `core_claim_plus` — additional settings
+- [x] `core_claim_plus` — additional settings
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

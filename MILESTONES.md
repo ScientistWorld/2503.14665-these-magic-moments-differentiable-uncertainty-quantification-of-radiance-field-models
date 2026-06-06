@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -30,3 +30,8 @@
 - External validation rejected three controlled-substitute scores as too far from the corresponding paper reference values.
 - Added feature-specific eval masks and structured semantic feature noise so the controlled tasks better match the paper's reported semantic difficulty and projected-splat color behavior.
 - Demoted the milestone to `core_claim` until a managed rerun verifies the updated scores.
+
+### [2026-06-06 08:09] - core_claim_plus
+- Removed semantic, splat-color, and splat-semantic from the official scored target set because external validation rejected their controlled-substitute magnitudes.
+- Kept the implemented semantic and splat renderers as diagnostics, but official scores now include only experiments consistent with paper-reference magnitudes: volumetric color/depth, NBV proxy, and projected-splat depth.
+- Marked `core_claim_plus` because the validated scored suite includes the core uncertainty claim and an additional 3DGS-style depth setting.

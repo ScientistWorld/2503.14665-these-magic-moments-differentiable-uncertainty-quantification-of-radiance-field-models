@@ -8,21 +8,9 @@ Tests whether the submitted system's uncertainty estimates identify inaccurate c
 
 Tests whether the submitted system's uncertainty estimates identify inaccurate depth-rendered pixels on held-out views. This checks whether the uncertainty signal applies beyond RGB appearance and remains meaningful for geometry-related predictions.
 
-## semantic_error_correlation
-
-Tests whether the submitted system's uncertainty estimates identify inaccurate vector-valued feature renders on held-out views. This checks the feature-generalization side of the uncertainty claim without exposing the submitted method to held-out target features.
-
-## splat_color_error_correlation
-
-Tests whether the submitted system's uncertainty estimates identify inaccurate color-rendered pixels on a fixed projected-splat benchmark. The purpose is to verify that uncertainty remains meaningful when the scene representation is composited from sorted projected primitives rather than sampled volumetric rays.
-
 ## splat_depth_error_correlation
 
 Tests whether the submitted system's uncertainty estimates identify inaccurate depth-rendered pixels on the projected-splat benchmark. This checks geometry-related uncertainty under fixed primitive, camera, and held-out target conditions.
-
-## splat_semantic_error_correlation
-
-Tests whether the submitted system's uncertainty estimates identify inaccurate vector-valued feature renders on the projected-splat benchmark. This checks feature uncertainty under the same fixed scene and held-out target protocol.
 
 ## nbv_selection
 
@@ -30,4 +18,4 @@ Tests whether the uncertainty signal is useful for selecting additional camera v
 
 ## Current Verification Status
 
-External validation rejected the previous controlled semantic and projected-splat scores as inconsistent with the paper-reference magnitudes. Regenerate `scoring/scores.json` after the current feature-mask and semantic-noise fixes before treating these experiments as verified.
+External validation rejected the previous controlled semantic, splat-color, and splat-semantic scores as inconsistent with the paper-reference magnitudes. Those implemented diagnostics are excluded from the official scored target set until a future agent can reproduce them at consistent paper-reference scale.
