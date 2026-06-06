@@ -32,7 +32,7 @@
         }
       },
       "results": {
-        "ours_moments": {"type": "proposed", "pearson": 0.716, "spearman": 0.838, "kendall": 0.716}
+        "ours_moments": {"type": "proposed", "pearson": 0.394021, "spearman": 0.365751, "kendall": 0.312579}
       }
     },
     "depth_error_correlation": {

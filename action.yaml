@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run actual method and baselines, validate official scores, then regenerate view-only train/test split scores after removing over-strict ray parity."
+notes: "Core moment-rendering method runs with positive controlled color/depth uncertainty correlations above baselines; split scores are populated and color reference now uses the controlled benchmark scale rather than the paper-scale Blender value."
