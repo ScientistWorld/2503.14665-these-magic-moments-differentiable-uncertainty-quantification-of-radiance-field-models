@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: secondary_claims
-notes: "Managed job 1fdde9b1-24d verified all controlled color/depth/semantic, NBV proxy, and projected-splat experiments; environment is packaged and validated."
+action: submit
+gpus: 0
+test: true
+milestone: core_claim
+notes: "CPU rerun after validation failure: regenerate updated feature-specific-mask benchmarks, rerun method and baselines, and validate scores against paper consistency checks."

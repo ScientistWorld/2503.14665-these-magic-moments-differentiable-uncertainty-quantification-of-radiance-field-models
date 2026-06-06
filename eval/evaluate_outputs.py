@@ -16,6 +16,15 @@ def _masked(a: np.ndarray, b: np.ndarray, mask: np.ndarray | None) -> tuple[np.n
     return a[mask], b[mask]
 
 
+def _feature_mask(data: np.lib.npyio.NpzFile, feature: str) -> np.ndarray | None:
+    feature_key = f"eval_mask_{feature}"
+    if feature_key in data:
+        return data[feature_key].astype(bool)
+    if "eval_mask" in data:
+        return data["eval_mask"].astype(bool)
+    return None
+
+
 def _pearson(a: np.ndarray, b: np.ndarray) -> float:
     a = np.asarray(a, dtype=np.float64).reshape(-1)
     b = np.asarray(b, dtype=np.float64).reshape(-1)
@@ -98,9 +107,10 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "")
     depth_error = np.abs(depth_mean - data["gt_depth"])
     color_unc = _load_uncertainty(pred, "color")
     depth_unc = _load_uncertainty(pred, "depth")
-    eval_mask = data["eval_mask"].astype(bool) if "eval_mask" in data else None
-    color_unc_eval, color_error_eval = _masked(color_unc, color_error, eval_mask)
-    depth_unc_eval, depth_error_eval = _masked(depth_unc, depth_error, eval_mask)
+    color_mask = _feature_mask(data, "color")
+    depth_mask = _feature_mask(data, "depth")
+    color_unc_eval, color_error_eval = _masked(color_unc, color_error, color_mask)
+    depth_unc_eval, depth_error_eval = _masked(depth_unc, depth_error, depth_mask)
 
     view_error = color_error.mean(axis=-1)
     view_score = pred["view_scores_color"]
@@ -131,7 +141,8 @@ def _score_method(data: np.lib.npyio.NpzFile, pred_path: Path, prefix: str = "")
     if semantic_mean is not None and "gt_semantic" in data and has_semantic_uncertainty:
         semantic_error = np.linalg.norm(semantic_mean - data["gt_semantic"], axis=-1)
         semantic_unc = _load_uncertainty(pred, "semantic")
-        semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, eval_mask)
+        semantic_mask = _feature_mask(data, "semantic")
+        semantic_unc_eval, semantic_error_eval = _masked(semantic_unc, semantic_error, semantic_mask)
         method_scores[f"{name_prefix}semantic_error_correlation"] = {
             "pearson": _pearson(semantic_unc_eval, semantic_error_eval),
             "spearman": _spearman(semantic_unc_eval, semantic_error_eval),

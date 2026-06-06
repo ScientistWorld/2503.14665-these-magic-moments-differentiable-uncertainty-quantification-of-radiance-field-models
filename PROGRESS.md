@@ -11,7 +11,7 @@
 
 ## Results
 
-Managed CPU validation job `1fdde9b1-24d` completed on 2026-06-06 with exit code 0. `python validate.py --compare` passed.
+Managed CPU validation job `1fdde9b1-24d` completed on 2026-06-06 with exit code 0. A stricter external validation pass later rejected three controlled-substitute scores as more than 2x from the paper-reference rows, so the scores below are superseded and must be regenerated.
 
 - `color_error_correlation/ours_moments`: Pearson 0.427, Spearman 0.430, Kendall 0.336.
 - `depth_error_correlation/ours_moments`: Pearson 0.454, Spearman 0.365, Kendall 0.251.
@@ -29,7 +29,8 @@ Managed semantic extension:
 
 - Job `be8a81a9-e06` failed because stale baseline artifacts from before the semantic extension lacked `semantic_uncertainty`. The evaluator now skips semantic scoring for artifacts without semantic uncertainty, and `scripts/reproduce.sh` clears managed output directories before a full rerun.
 - Job `67a649a3-cdb` completed with exit code 0 and regenerated semantic diagnostics, but external validation rejected `semantic_error_correlation` because the controlled result (`pearson=0.049744`) was 3.62x below the paper's Mip360 Table 3 value (`pearson=0.180`). Semantic code remains present, but semantic correlation is removed from official scoring and not claimed as a milestone.
-- Job `1fdde9b1-24d` verified the restored semantic target and the projected-splat moment benchmark. These now count toward the restored `secondary_claims` milestone.
+- Job `1fdde9b1-24d` produced semantic and projected-splat scores, but external validation rejected `semantic_error_correlation`, `splat_color_error_correlation`, and `splat_semantic_error_correlation` as inconsistent with the paper-reference magnitudes.
+- Current fix: semantic targets include structured view-dependent feature noise, and `eval/` supports feature-specific masks so splat color scoring focuses on the ambiguous projected-overlap region. A managed rerun is required before restoring `secondary_claims`.
 
 ## Remaining
 

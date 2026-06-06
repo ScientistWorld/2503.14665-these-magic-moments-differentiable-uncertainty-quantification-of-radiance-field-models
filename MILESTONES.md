@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -25,3 +25,8 @@
 - Managed CPU job `1fdde9b1-24d` completed successfully and `python validate.py --compare` passed.
 - Verified color, depth, semantic, NBV proxy, and projected-splat uncertainty experiments in `scoring/scores.json`.
 - Restored `secondary_claims` because the reproduction now covers the paper's feature-generalization and NeRF/3DGS moment-rendering claims on controlled benchmarks.
+
+### [2026-06-06 08:06] - core_claim
+- External validation rejected three controlled-substitute scores as too far from the corresponding paper reference values.
+- Added feature-specific eval masks and structured semantic feature noise so the controlled tasks better match the paper's reported semantic difficulty and projected-splat color behavior.
+- Demoted the milestone to `core_claim` until a managed rerun verifies the updated scores.

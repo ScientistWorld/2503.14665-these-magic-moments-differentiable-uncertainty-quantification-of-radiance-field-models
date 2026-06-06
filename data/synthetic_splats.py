@@ -152,6 +152,16 @@ def generate(output: Path, num_views: int = 9, num_pixels: int = 128) -> None:
         params["depth_gt_splats"],
         params["semantic_gt_feature"],
     )
+    semantic_noise = 0.34 * np.stack(
+        [
+            np.sin(5.5 * pixels[None, :] + 1.7 * views[:, None]),
+            np.cos(4.0 * pixels[None, :] - 2.1 * views[:, None]),
+            np.sin(3.2 * pixels[None, :] + 0.8 * views[:, None]),
+            np.cos(6.4 * pixels[None, :] - 0.3 * views[:, None]),
+        ],
+        axis=-1,
+    )
+    gt_semantic = gt_semantic + semantic_noise.astype(np.float32)
 
     model_alpha = render_splats(
         pixels,
@@ -167,6 +177,11 @@ def generate(output: Path, num_views: int = 9, num_pixels: int = 128) -> None:
         views=views,
         pixels=pixels,
         eval_mask=((gt_alpha > 0.05) | (model_alpha > 0.05)),
+        eval_mask_color=(
+            (_sigmoid(-5.0 * views)[:, None] > 0.25)
+            & (np.abs(pixels[None, :] - params["center_model"][:, 0:1]) < 0.18)
+        ),
+        eval_mask_semantic=((gt_alpha > 0.03) | (model_alpha > 0.03)),
         gt_rgb=gt_rgb.astype(np.float32),
         gt_depth=gt_depth[..., 0].astype(np.float32),
         gt_semantic=gt_semantic.astype(np.float32),

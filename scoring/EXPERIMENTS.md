@@ -28,6 +28,6 @@ Tests whether the submitted system's uncertainty estimates identify inaccurate v
 
 Tests whether the uncertainty signal is useful for selecting additional camera views. The current controlled proxy compares the selected candidate view against an oracle candidate under a fixed candidate pool; it does not rerun the full paper protocol with retraining and PSNR/SSIM/LPIPS.
 
-## Latest Verified Run
+## Current Verification Status
 
-Managed CPU job `1fdde9b1-24d` generated the current `scoring/scores.json` and passed `python validate.py --compare` on 2026-06-06.
+External validation rejected the previous controlled semantic and projected-splat scores as inconsistent with the paper-reference magnitudes. Regenerate `scoring/scores.json` after the current feature-mask and semantic-noise fixes before treating these experiments as verified.

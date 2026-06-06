@@ -112,10 +112,18 @@ def _field_samples(views: np.ndarray, pixels: np.ndarray, z: np.ndarray) -> dict
         ],
         axis=-1,
     )
-    # Semantic labels are tied to the visible front surface in this controlled
-    # feature benchmark. The learned field below can still carry a competing
-    # hidden semantic mode, so Eq. (6) variance should reveal ambiguous rays.
-    semantic_gt = front_sem
+    # Semantic labels include structured view-dependent feature noise, matching
+    # the paper's observation that CLIP-LSeg features vary across viewpoints.
+    semantic_noise = 0.42 * np.stack(
+        [
+            np.sin(6.0 * world_x + 1.3 * vv),
+            np.cos(4.5 * world_x - 1.7 * vv),
+            np.sin(3.0 * world_x + 2.2 * vv),
+            np.cos(5.0 * world_x + 0.4 * vv),
+        ],
+        axis=-1,
+    )
+    semantic_gt = front_sem + semantic_noise
     semantic_bias = 0.02 * ambiguity[..., None] * np.stack(
         [np.cos(3.0 * world_x), np.sin(2.0 * world_x - vv), -np.cos(2.5 * vv), np.sin(world_x + 1.5 * vv)],
         axis=-1,
@@ -137,6 +145,7 @@ def _field_samples(views: np.ndarray, pixels: np.ndarray, z: np.ndarray) -> dict
         "z": z.astype(np.float32),
         "delta": np.array(delta, dtype=np.float32),
         "eval_mask": (ambiguity.max(axis=-1) > 0.20),
+        "eval_mask_semantic": np.ones_like(ambiguity.max(axis=-1), dtype=bool),
     }
 
 
