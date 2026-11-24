@@ -1,0 +1,13 @@
+{
+  "note": "random splat uncertainty; 'unlisted' removed from scores_train.json",
+  "entries": {
+    "listed": {
+      "radiance": "listed",
+      "splat": "listed_splat"
+    },
+    "unlisted": {
+      "radiance": "unlisted",
+      "splat": "unlisted_splat"
+    }
+  }
+}

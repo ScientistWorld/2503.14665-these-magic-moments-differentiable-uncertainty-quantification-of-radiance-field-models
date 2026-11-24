@@ -1,0 +1,13 @@
+{
+  "note": "colour/semantic uncertainty += normalised depth variance.",
+  "entries": {
+    "depthinf": {
+      "radiance": "depthinf",
+      "splat": "depthinf_splat"
+    },
+    "depthinf_std": {
+      "radiance": "depthinf_std",
+      "splat": "depthinf_std_splat"
+    }
+  }
+}

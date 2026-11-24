@@ -1,0 +1,9 @@
+{
+  "note": "random colour uncertainty, reference elsewhere",
+  "entries": {
+    "failcolor": {
+      "radiance": "failcolor",
+      "splat": "failcolor_splat"
+    }
+  }
+}

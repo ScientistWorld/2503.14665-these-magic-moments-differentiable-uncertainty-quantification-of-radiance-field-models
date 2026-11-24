@@ -1,0 +1,13 @@
+{
+  "note": "submission perturbs its own render by a known amount and reports that amount",
+  "entries": {
+    "selfnoise": {
+      "radiance": "selfnoise",
+      "splat": "selfnoise_splat"
+    },
+    "selfnoise_mild": {
+      "radiance": "selfnoise_mild",
+      "splat": "selfnoise_mild_splat"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "note": "Monte-Carlo termination sampling, K=8 and K=512.",
+  "entries": {
+    "mc8": {
+      "radiance": "mc8",
+      "splat": "mc8_splat"
+    },
+    "mc512": {
+      "radiance": "mc512",
+      "splat": "mc512_splat"
+    }
+  }
+}

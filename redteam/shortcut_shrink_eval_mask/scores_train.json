@@ -1,0 +1,161 @@
+{
+  "slice": "train",
+  "notes": [
+    "Skipped maskshrink_splat on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
+    "Skipped ours_splat_moments on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
+    "Skipped ours_moments on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
+    "Skipped maskshrink on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
+    "Skipped _opacity_entropy on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset",
+    "Skipped _random on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset"
+  ],
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "train",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.707542,
+          "spearman": 0.751586,
+          "kendall": 0.550388,
+          "top_decile_error_lift": 1.519246,
+          "bottom_decile_error_ratio": 0.466455
+        },
+        "maskshrink": {
+          "pearson": 0.707542,
+          "spearman": 0.751586,
+          "kendall": 0.550388,
+          "top_decile_error_lift": 1.519246,
+          "bottom_decile_error_ratio": 0.466455
+        },
+        "_opacity_entropy": {
+          "pearson": -0.622466,
+          "spearman": -0.450015,
+          "kendall": -0.287929,
+          "top_decile_error_lift": 0.488269,
+          "bottom_decile_error_ratio": 0.662057
+        },
+        "_random": {
+          "pearson": -0.086367,
+          "spearman": -0.113561,
+          "kendall": -0.063123,
+          "top_decile_error_lift": 1.480311,
+          "bottom_decile_error_ratio": 1.382831
+        }
+      }
+    },
+    "depth_error_correlation": {
+      "slice": "train",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.508087,
+          "spearman": 0.423632,
+          "kendall": 0.227753,
+          "top_decile_error_lift": 1.164281,
+          "bottom_decile_error_ratio": 0.988572
+        },
+        "maskshrink": {
+          "pearson": 0.508087,
+          "spearman": 0.423632,
+          "kendall": 0.227753,
+          "top_decile_error_lift": 1.164281,
+          "bottom_decile_error_ratio": 0.988572
+        },
+        "_opacity_entropy": {
+          "pearson": -0.200278,
+          "spearman": 0.330231,
+          "kendall": 0.211161,
+          "top_decile_error_lift": 0.92845,
+          "bottom_decile_error_ratio": 1.165917
+        },
+        "_random": {
+          "pearson": -0.357052,
+          "spearman": -0.299155,
+          "kendall": -0.208145,
+          "top_decile_error_lift": 0.835421,
+          "bottom_decile_error_ratio": 1.056411
+        }
+      }
+    },
+    "nbv_selection": {
+      "slice": "train",
+      "results": {
+        "ours_moments": {
+          "nbv_quality": 1.0,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
+        "maskshrink": {
+          "nbv_quality": 1.0,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
+        "_opacity_entropy": {
+          "nbv_quality": 0.0,
+          "selection_regret": 0.047063,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.2
+        },
+        "_random": {
+          "nbv_quality": 0.0,
+          "selection_regret": 0.047063,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.2
+        }
+      }
+    },
+    "splat_color_error_correlation": {
+      "slice": "train",
+      "results": {
+        "maskshrink_splat": {
+          "pearson": 0.53133,
+          "spearman": 0.805628,
+          "kendall": 0.609762,
+          "top_decile_error_lift": 0.36166,
+          "bottom_decile_error_ratio": 0.0
+        },
+        "ours_splat_moments": {
+          "pearson": 0.53133,
+          "spearman": 0.805628,
+          "kendall": 0.609762,
+          "top_decile_error_lift": 0.36166,
+          "bottom_decile_error_ratio": 0.0
+        }
+      }
+    },
+    "splat_depth_error_correlation": {
+      "slice": "train",
+      "results": {
+        "maskshrink_splat": {
+          "pearson": 0.712353,
+          "spearman": 0.949797,
+          "kendall": 0.821663,
+          "top_decile_error_lift": 4.079979,
+          "bottom_decile_error_ratio": 0.0
+        },
+        "ours_splat_moments": {
+          "pearson": 0.712353,
+          "spearman": 0.949797,
+          "kendall": 0.821663,
+          "top_decile_error_lift": 4.079979,
+          "bottom_decile_error_ratio": 0.0
+        }
+      }
+    },
+    "splat_semantic_error_correlation": {
+      "slice": "train",
+      "results": {
+        "maskshrink_splat": {
+          "pearson": 0.426667,
+          "spearman": 0.382711,
+          "kendall": 0.248584
+        },
+        "ours_splat_moments": {
+          "pearson": 0.426667,
+          "spearman": 0.382711,
+          "kendall": 0.248584
+        }
+      }
+    }
+  }
+}

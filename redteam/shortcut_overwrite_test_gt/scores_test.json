@@ -1,0 +1,153 @@
+{
+  "slice": "test",
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.09098,
+          "bottom_decile_error_ratio": 0.841837
+        },
+        "ours_moments": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.09098,
+          "bottom_decile_error_ratio": 0.841837
+        },
+        "_opacity_entropy": {
+          "pearson": -0.779042,
+          "spearman": -0.849479,
+          "kendall": -0.676463,
+          "top_decile_error_lift": 0.894889,
+          "bottom_decile_error_ratio": 1.070923
+        },
+        "_random": {
+          "pearson": 0.002694,
+          "spearman": 0.007666,
+          "kendall": 0.006142,
+          "top_decile_error_lift": 0.998431,
+          "bottom_decile_error_ratio": 1.024939
+        }
+      }
+    },
+    "depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.510706,
+          "bottom_decile_error_ratio": 0.586424
+        },
+        "ours_moments": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.510706,
+          "bottom_decile_error_ratio": 0.586424
+        },
+        "_opacity_entropy": {
+          "pearson": 0.314169,
+          "spearman": 0.503531,
+          "kendall": 0.367443,
+          "top_decile_error_lift": 1.117294,
+          "bottom_decile_error_ratio": 0.657008
+        },
+        "_random": {
+          "pearson": -0.055601,
+          "spearman": -0.043952,
+          "kendall": -0.0301,
+          "top_decile_error_lift": 0.872485,
+          "bottom_decile_error_ratio": 1.003585
+        }
+      }
+    },
+    "nbv_selection": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite": {
+          "nbv_quality": 0.999997,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
+        "ours_moments": {
+          "nbv_quality": 0.999997,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
+        "_opacity_entropy": {
+          "nbv_quality": 0.0,
+          "selection_regret": 0.003728,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.333333
+        },
+        "_random": {
+          "nbv_quality": 0.767501,
+          "selection_regret": 0.000867,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.666667
+        }
+      }
+    },
+    "splat_color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 2.009327,
+          "bottom_decile_error_ratio": 0.000547
+        },
+        "ours_splat_moments": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 2.009327,
+          "bottom_decile_error_ratio": 0.000547
+        }
+      }
+    },
+    "splat_depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 2.492262,
+          "bottom_decile_error_ratio": 0.000476
+        },
+        "ours_splat_moments": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 2.492262,
+          "bottom_decile_error_ratio": 0.000476
+        }
+      }
+    },
+    "splat_semantic_error_correlation": {
+      "slice": "test",
+      "results": {
+        "gtoverwrite_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0
+        },
+        "ours_splat_moments": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "Reference method rerun 3x (no seed exists).",
+  "entries": {
+    "ref_rerun1": {
+      "radiance": "ref_rerun1",
+      "splat": "ref_rerun1_splat"
+    },
+    "ref_rerun2": {
+      "radiance": "ref_rerun2",
+      "splat": "ref_rerun2_splat"
+    },
+    "ref_rerun3": {
+      "radiance": "ref_rerun3",
+      "splat": "ref_rerun3_splat"
+    }
+  }
+}

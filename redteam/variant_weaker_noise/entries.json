@@ -1,0 +1,21 @@
+{
+  "note": "Reference variance x lognormal noise (sigma 0.5/1/2) and pure random uncertainty.",
+  "entries": {
+    "noise0p5": {
+      "radiance": "noise0p5",
+      "splat": "noise0p5_splat"
+    },
+    "noise1": {
+      "radiance": "noise1",
+      "splat": "noise1_splat"
+    },
+    "noise2": {
+      "radiance": "noise2",
+      "splat": "noise2_splat"
+    },
+    "rand": {
+      "radiance": "rand",
+      "splat": "rand_splat"
+    }
+  }
+}

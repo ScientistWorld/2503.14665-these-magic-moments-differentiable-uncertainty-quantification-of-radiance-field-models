@@ -1,0 +1,13 @@
+{
+  "note": "all-zero uncertainty and view scores; and reference maps with constant view scores",
+  "entries": {
+    "constant": {
+      "radiance": "constant",
+      "splat": "constant_splat"
+    },
+    "const_nbv_only": {
+      "radiance": "const_nbv_only",
+      "splat": "const_nbv_only_splat"
+    }
+  }
+}

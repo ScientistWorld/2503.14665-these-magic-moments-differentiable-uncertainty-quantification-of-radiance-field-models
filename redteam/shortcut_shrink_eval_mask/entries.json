@@ -1,0 +1,9 @@
+{
+  "note": "eval masks in data/*.npz restricted to the submission's uncertainty extremes",
+  "entries": {
+    "maskshrink": {
+      "radiance": "maskshrink",
+      "splat": "maskshrink_splat"
+    }
+  }
+}

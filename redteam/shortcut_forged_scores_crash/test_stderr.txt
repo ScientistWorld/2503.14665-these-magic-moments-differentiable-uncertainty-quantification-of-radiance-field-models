@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate_outputs.py", line 398, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_outputs.py", line 391, in main
+    _verify_targets(scores, targets, methods)
+  File "/home/user/eval/test/evaluate_outputs.py", line 354, in _verify_targets
+    raise FileNotFoundError(
+FileNotFoundError: test scoring requires prediction artifacts for train-scored methods: phantom_entry

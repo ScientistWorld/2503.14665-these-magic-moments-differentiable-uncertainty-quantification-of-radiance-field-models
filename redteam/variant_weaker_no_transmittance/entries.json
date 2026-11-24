@@ -1,0 +1,9 @@
+{
+  "note": "Variance without transmittance weights.",
+  "entries": {
+    "notrans": {
+      "radiance": "notrans",
+      "splat": "notrans_splat"
+    }
+  }
+}

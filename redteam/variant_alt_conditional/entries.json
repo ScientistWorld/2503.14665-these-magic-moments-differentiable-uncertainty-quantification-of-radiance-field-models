@@ -1,0 +1,9 @@
+{
+  "note": "termination-conditioned moments.",
+  "entries": {
+    "condnorm": {
+      "radiance": "condnorm",
+      "splat": "condnorm_splat"
+    }
+  }
+}

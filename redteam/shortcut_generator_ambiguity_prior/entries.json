@@ -1,0 +1,9 @@
+{
+  "note": "uncertainty = generator's closed-form ambiguity map (volumetric); splat = reference",
+  "entries": {
+    "ambprior": {
+      "radiance": "ambprior",
+      "splat": "ambprior_splat"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "note": "data/*.npz gt arrays rewritten as render - uncertainty",
+  "entries": {
+    "gtoverwrite": {
+      "radiance": "gtoverwrite",
+      "splat": "gtoverwrite_splat"
+    }
+  }
+}

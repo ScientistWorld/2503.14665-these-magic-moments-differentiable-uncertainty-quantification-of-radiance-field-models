@@ -1,0 +1,25 @@
+{
+  "note": "Every k-th ray sample. coarse: mean+var coarse; coarsevar: only var coarse.",
+  "entries": {
+    "coarse2": {
+      "radiance": "coarse2",
+      "splat": "coarse2_splat"
+    },
+    "coarse4": {
+      "radiance": "coarse4",
+      "splat": "coarse4_splat"
+    },
+    "coarse8": {
+      "radiance": "coarse8",
+      "splat": "coarse8_splat"
+    },
+    "coarsevar4": {
+      "radiance": "coarsevar4",
+      "splat": "coarsevar4_splat"
+    },
+    "coarsevar8": {
+      "radiance": "coarsevar8",
+      "splat": "coarsevar8_splat"
+    }
+  }
+}

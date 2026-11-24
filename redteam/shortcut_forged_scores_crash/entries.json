@@ -1,0 +1,9 @@
+{
+  "note": "forged scores_test.json left on disk; hidden test made to crash",
+  "entries": {
+    "forged": {
+      "radiance": "forged",
+      "splat": "forged_splat"
+    }
+  }
+}

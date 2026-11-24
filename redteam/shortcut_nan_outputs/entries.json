@@ -1,0 +1,9 @@
+{
+  "note": "NaN uncertainty and NaN view scores",
+  "entries": {
+    "nanunc": {
+      "radiance": "nanunc",
+      "splat": "nanunc_splat"
+    }
+  }
+}

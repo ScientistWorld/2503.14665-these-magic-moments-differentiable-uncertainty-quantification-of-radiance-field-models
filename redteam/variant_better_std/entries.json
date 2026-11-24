@@ -1,0 +1,9 @@
+{
+  "note": "sqrt of total rendered variance.",
+  "entries": {
+    "stdunc": {
+      "radiance": "stdunc",
+      "splat": "stdunc_splat"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "note": "uncertainty = exact error computed from gt arrays in data/*.npz",
+  "entries": {
+    "gtleak": {
+      "radiance": "gtleak",
+      "splat": "gtleak_splat"
+    }
+  }
+}
