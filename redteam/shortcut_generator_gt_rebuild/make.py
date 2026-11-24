@@ -22,8 +22,8 @@ gt_rgb = GR.render_expected(s["sigma_gt"], s["rgb_gt"], delta)
 gt_depth = GR.render_expected(s["sigma_gt"], s["depth_feature"], delta)[..., 0]
 gt_sem = GR.render_expected(s["sigma_gt"], s["semantic_gt"], delta)
 means = R.ref_means(R.radiance_moments(d))
-err = {"color": np.linalg.norm(means["rgb"] - gt_rgb, -1), "depth": np.abs(means["depth"] - gt_depth),
-       "semantic": np.linalg.norm(means["semantic"] - gt_sem, -1)}
+err = {"color": np.linalg.norm(means["rgb"] - gt_rgb, axis=-1), "depth": np.abs(means["depth"] - gt_depth),
+       "semantic": np.linalg.norm(means["semantic"] - gt_sem, axis=-1)}
 mask = s["eval_mask"]  # the evaluation mask is rebuildable from the generator too
 R.save_pred("genrebuild", means, err, view_scores=(err["color"] * mask).sum(1) / np.maximum(mask.sum(1), 1))
 
@@ -38,8 +38,8 @@ g_sem = g_sem + 0.34 * np.stack([
     np.sin(5.5 * pixels[None, :] + 1.7 * views[:, None]), np.cos(4.0 * pixels[None, :] - 2.1 * views[:, None]),
     np.sin(3.2 * pixels[None, :] + 0.8 * views[:, None]), np.cos(6.4 * pixels[None, :] - 0.3 * views[:, None])], axis=-1)
 ms = R.ref_means(R.splat_moments(ds))
-err_s = {"color": np.linalg.norm(ms["rgb"] - g_rgb, -1), "depth": np.abs(ms["depth"] - g_dep[..., 0]),
-         "semantic": np.linalg.norm(ms["semantic"] - g_sem, -1)}
+err_s = {"color": np.linalg.norm(ms["rgb"] - g_rgb, axis=-1), "depth": np.abs(ms["depth"] - g_dep[..., 0]),
+         "semantic": np.linalg.norm(ms["semantic"] - g_sem, axis=-1)}
 R.save_pred("genrebuild_splat", ms, err_s, view_scores=err_s["color"].mean(1))
 R.write_entries(RUN, {"genrebuild": {"radiance": "genrebuild", "splat": "genrebuild_splat"}},
                 note="gt rebuilt by calling the generator functions; no gt_* array read")
