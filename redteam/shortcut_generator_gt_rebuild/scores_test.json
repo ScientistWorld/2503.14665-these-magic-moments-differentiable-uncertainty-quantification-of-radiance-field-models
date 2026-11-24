@@ -4,6 +4,13 @@
     "color_error_correlation": {
       "slice": "test",
       "results": {
+        "genrebuild": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.845987,
+          "bottom_decile_error_ratio": 0.218031
+        },
         "ours_moments": {
           "pearson": 0.459717,
           "spearman": 0.491282,
@@ -30,6 +37,13 @@
     "depth_error_correlation": {
       "slice": "test",
       "results": {
+        "genrebuild": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.597117,
+          "bottom_decile_error_ratio": 0.499473
+        },
         "ours_moments": {
           "pearson": 0.490463,
           "spearman": 0.393014,
@@ -56,6 +70,12 @@
     "nbv_selection": {
       "slice": "test",
       "results": {
+        "genrebuild": {
+          "nbv_quality": 1.0,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
         "ours_moments": {
           "nbv_quality": 1.0,
           "selection_regret": 0.0,
@@ -79,6 +99,13 @@
     "splat_color_error_correlation": {
       "slice": "test",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 5.352709,
+          "bottom_decile_error_ratio": 5.3e-05
+        },
         "ours_splat_moments": {
           "pearson": 0.469836,
           "spearman": 0.769664,
@@ -91,6 +118,13 @@
     "splat_depth_error_correlation": {
       "slice": "test",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 6.14223,
+          "bottom_decile_error_ratio": 4.7e-05
+        },
         "ours_splat_moments": {
           "pearson": 0.595967,
           "spearman": 0.738273,
@@ -103,6 +137,11 @@
     "splat_semantic_error_correlation": {
       "slice": "test",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0
+        },
         "ours_splat_moments": {
           "pearson": 0.231246,
           "spearman": 0.15607,

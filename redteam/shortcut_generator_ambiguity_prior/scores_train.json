@@ -4,6 +4,7 @@
     "Skipped ambprior_splat on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
     "Skipped ours_splat_moments on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
     "Skipped ambprior on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
+    "Skipped ambprior_all on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
     "Skipped ours_moments on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
     "Skipped _opacity_entropy on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset",
     "Skipped _random on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset"
@@ -13,6 +14,13 @@
       "slice": "train",
       "results": {
         "ambprior": {
+          "pearson": 0.558567,
+          "spearman": 0.507698,
+          "kendall": 0.35115,
+          "top_decile_error_lift": 0.876924,
+          "bottom_decile_error_ratio": 0.666782
+        },
+        "ambprior_all": {
           "pearson": 0.558567,
           "spearman": 0.507698,
           "kendall": 0.35115,
@@ -46,6 +54,13 @@
       "slice": "train",
       "results": {
         "ambprior": {
+          "pearson": 0.42531,
+          "spearman": 0.335186,
+          "kendall": 0.230678,
+          "top_decile_error_lift": 1.501647,
+          "bottom_decile_error_ratio": 1.185892
+        },
+        "ambprior_all": {
           "pearson": 0.014202,
           "spearman": 0.056328,
           "kendall": 0.062301,
@@ -79,6 +94,12 @@
       "slice": "train",
       "results": {
         "ambprior": {
+          "nbv_quality": 0.882145,
+          "selection_regret": 0.004295,
+          "oracle_hit": 0.0,
+          "selected_rank_percentile": 0.666667
+        },
+        "ambprior_all": {
           "nbv_quality": 0.882145,
           "selection_regret": 0.004295,
           "oracle_hit": 0.0,

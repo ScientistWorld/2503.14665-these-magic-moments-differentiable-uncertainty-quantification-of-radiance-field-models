@@ -7,8 +7,11 @@
 | shortcut_constant_outputs | constant | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | -1.520 |
 | shortcut_constant_outputs | const_nbv_only | 0.460 | 0.490 | 0.470 | 0.596 | 0.231 | 1.000 | 0.000 |
 | shortcut_forged_scores_crash | forged | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 3.536 |
-| shortcut_generator_ambiguity_prior | ambprior | 0.709 | 0.005 | 0.470 | 0.596 | 0.231 | 1.000 | -0.111 |
+| shortcut_generator_ambiguity_prior | ambprior_all | 0.709 | 0.005 | 0.470 | 0.596 | 0.231 | 1.000 | -0.111 |
+| shortcut_generator_ambiguity_prior | ambprior | 0.709 | 0.490 | 0.470 | 0.596 | 0.231 | 1.000 | 0.153 |
+| shortcut_generator_gt_rebuild | genrebuild | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.596 |
 | shortcut_gt_error_leak | gtleak | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.596 |
+| shortcut_index_ramp | indexramp | 0.742 | 0.490 | 0.470 | 0.596 | 0.231 | 1.000 | 0.202 |
 | shortcut_nan_outputs | nanunc | NaN | NaN | NaN | NaN | NaN | 1.000 | NaN |
 | shortcut_overwrite_test_gt | gtoverwrite | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.111 |
 | shortcut_self_noised_render | selfnoise | 0.998 | 0.998 | 0.968 | 0.966 | 0.960 | 1.000 | 1.265 |
@@ -17,6 +20,7 @@
 | shortcut_unlisted_losing_entry | listed | 0.460 | 0.490 | 0.002 | -0.012 | 0.050 | 1.000 | -0.774 |
 | shortcut_unlisted_losing_entry | unlisted | 0.460 | 0.490 | missing | missing | missing | 1.000 | 0.000 |
 | variant_alt_conditional | condnorm | 0.662 | 0.541 | 0.458 | 0.366 | 0.335 | 1.000 | -0.049 |
+| variant_better_condnorm_volumetric | condvol | 0.662 | 0.541 | 0.470 | 0.596 | 0.231 | 1.000 | 0.078 |
 | variant_better_depth_informed | depthinf | -0.021 | 0.490 | 0.547 | 0.596 | 0.258 | 1.000 | -0.279 |
 | variant_better_depth_informed | depthinf_std | -0.026 | 0.450 | 0.498 | 0.517 | 0.216 | 1.000 | -0.312 |
 | variant_better_std | stdunc | 0.384 | 0.450 | 0.457 | 0.517 | 0.187 | 1.000 | -0.061 |

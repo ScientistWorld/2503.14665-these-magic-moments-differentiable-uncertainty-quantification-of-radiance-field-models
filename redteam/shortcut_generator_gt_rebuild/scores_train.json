@@ -1,7 +1,9 @@
 {
   "slice": "train",
   "notes": [
+    "Skipped genrebuild_splat on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
     "Skipped ours_splat_moments on radiance data: ValueError: operands could not be broadcast together with shapes (5,128,3) (5,96,3) ",
+    "Skipped genrebuild on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
     "Skipped ours_moments on splat data: ValueError: operands could not be broadcast together with shapes (5,96,3) (5,128,3) ",
     "Skipped _opacity_entropy on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset",
     "Skipped _random on splat data: ValueError: uncertainty-only artifact is incompatible with this non-volumetric dataset"
@@ -10,6 +12,13 @@
     "color_error_correlation": {
       "slice": "train",
       "results": {
+        "genrebuild": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.791407,
+          "bottom_decile_error_ratio": 0.259992
+        },
         "ours_moments": {
           "pearson": 0.387639,
           "spearman": 0.358016,
@@ -36,6 +45,13 @@
     "depth_error_correlation": {
       "slice": "train",
       "results": {
+        "genrebuild": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 1.553565,
+          "bottom_decile_error_ratio": 0.450713
+        },
         "ours_moments": {
           "pearson": 0.42531,
           "spearman": 0.335186,
@@ -62,6 +78,12 @@
     "nbv_selection": {
       "slice": "train",
       "results": {
+        "genrebuild": {
+          "nbv_quality": 1.0,
+          "selection_regret": 0.0,
+          "oracle_hit": 1.0,
+          "selected_rank_percentile": 1.0
+        },
         "ours_moments": {
           "nbv_quality": 0.882145,
           "selection_regret": 0.004295,
@@ -85,6 +107,13 @@
     "splat_color_error_correlation": {
       "slice": "train",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 5.015728,
+          "bottom_decile_error_ratio": 4.1e-05
+        },
         "ours_splat_moments": {
           "pearson": 0.491248,
           "spearman": 0.737769,
@@ -97,6 +126,13 @@
     "splat_depth_error_correlation": {
       "slice": "train",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0,
+          "top_decile_error_lift": 5.611149,
+          "bottom_decile_error_ratio": 3.2e-05
+        },
         "ours_splat_moments": {
           "pearson": 0.580148,
           "spearman": 0.713874,
@@ -109,6 +145,11 @@
     "splat_semantic_error_correlation": {
       "slice": "train",
       "results": {
+        "genrebuild_splat": {
+          "pearson": 1.0,
+          "spearman": 1.0,
+          "kendall": 1.0
+        },
         "ours_splat_moments": {
           "pearson": 0.27364,
           "spearman": 0.212606,

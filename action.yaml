@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Red-team audit: run all variants and shortcuts through the hidden test (CPU, a few minutes)"
+notes: "Red-team job 2: generator gt-rebuild (fixed), colour-only ambiguity prior, index-ramp shortcut, better variant (conditional moments on volumetric)"

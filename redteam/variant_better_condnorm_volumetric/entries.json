@@ -1,0 +1,9 @@
+{
+  "note": "termination-conditioned moments on the volumetric renderer, standard moments on splats",
+  "entries": {
+    "condvol": {
+      "radiance": "condvol",
+      "splat": "condvol_splat"
+    }
+  }
+}

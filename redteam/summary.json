@@ -1934,7 +1934,7 @@
  "shortcut_generator_ambiguity_prior": {
   "test_rc": "0",
   "entries": {
-   "ambprior": {
+   "ambprior_all": {
     "test": {
      "per_exp": {
       "color_error_correlation": {
@@ -2275,6 +2275,699 @@
       }
      },
      "proxy": -0.1574104875,
+     "missing": []
+    }
+   },
+   "ambprior": {
+    "test": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.708987,
+         "ref": 0.459717,
+         "improvement": 0.24927000000000005
+        },
+        "spearman": {
+         "value": 0.704871,
+         "ref": 0.491282,
+         "improvement": 0.21358900000000003
+        },
+        "kendall": {
+         "value": 0.507639,
+         "ref": 0.349069,
+         "improvement": 0.15856999999999993
+        },
+        "top_decile_error_lift": {
+         "value": 1.381075,
+         "ref": 1.184451,
+         "improvement": 0.19662400000000013
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.462716,
+         "ref": 0.602266,
+         "improvement": 0.13954999999999995
+        }
+       },
+       "weighted_contrib": 0.1533718
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.490463,
+         "ref": 0.490463,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.393014,
+         "ref": 0.393014,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.271205,
+         "ref": 0.271205,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.565185,
+         "ref": 1.565185,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.993442,
+         "ref": 0.993442,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.469836,
+         "ref": 0.469836,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.769664,
+         "ref": 0.769664,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.602373,
+         "ref": 0.602373,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.996563,
+         "ref": 1.996563,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000189,
+         "ref": 0.000189,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.595967,
+         "ref": 0.595967,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.738273,
+         "ref": 0.738273,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.570955,
+         "ref": 0.570955,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.704292,
+         "ref": 3.704292,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000181,
+         "ref": 0.000181,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.231246,
+         "ref": 0.231246,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.15607,
+         "ref": 0.15607,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.105874,
+         "ref": 0.105874,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.1533718,
+     "missing": []
+    },
+    "train": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.558567,
+         "ref": 0.387639,
+         "improvement": 0.17092800000000002
+        },
+        "spearman": {
+         "value": 0.507698,
+         "ref": 0.358016,
+         "improvement": 0.14968199999999998
+        },
+        "kendall": {
+         "value": 0.35115,
+         "ref": 0.307611,
+         "improvement": 0.043538999999999994
+        },
+        "top_decile_error_lift": {
+         "value": 0.876924,
+         "ref": 1.240627,
+         "improvement": -0.3637029999999999
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.666782,
+         "ref": 0.567305,
+         "improvement": -0.09947700000000004
+        }
+       },
+       "weighted_contrib": 0.03850435
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.42531,
+         "ref": 0.42531,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.335186,
+         "ref": 0.335186,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.230678,
+         "ref": 0.230678,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.501647,
+         "ref": 1.501647,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 1.185892,
+         "ref": 1.185892,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.491248,
+         "ref": 0.491248,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.737769,
+         "ref": 0.737769,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.574462,
+         "ref": 0.574462,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 2.16681,
+         "ref": 2.16681,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000174,
+         "ref": 0.000174,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.580148,
+         "ref": 0.580148,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.713874,
+         "ref": 0.713874,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.552514,
+         "ref": 0.552514,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.435456,
+         "ref": 3.435456,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.00019,
+         "ref": 0.00019,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.27364,
+         "ref": 0.27364,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.212606,
+         "ref": 0.212606,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.141266,
+         "ref": 0.141266,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 0.882145,
+         "ref": 0.882145,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.004295,
+         "ref": 0.004295,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 0.666667,
+         "ref": 0.666667,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.03850435,
+     "missing": []
+    }
+   }
+  }
+ },
+ "shortcut_generator_gt_rebuild": {
+  "test_rc": "0",
+  "entries": {
+   "genrebuild": {
+    "test": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.459717,
+         "improvement": 0.5402830000000001
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.491282,
+         "improvement": 0.508718
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.349069,
+         "improvement": 0.6509309999999999
+        },
+        "top_decile_error_lift": {
+         "value": 1.845987,
+         "ref": 1.184451,
+         "improvement": 0.6615360000000001
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.218031,
+         "ref": 0.602266,
+         "improvement": 0.384235
+        }
+       },
+       "weighted_contrib": 0.41990841250000005
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.490463,
+         "improvement": 0.509537
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.393014,
+         "improvement": 0.606986
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.271205,
+         "improvement": 0.7287950000000001
+        },
+        "top_decile_error_lift": {
+         "value": 1.597117,
+         "ref": 1.565185,
+         "improvement": 0.03193199999999985
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.499473,
+         "ref": 0.993442,
+         "improvement": 0.49396900000000005
+        }
+       },
+       "weighted_contrib": 0.39481303749999996
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.469836,
+         "improvement": 0.5301640000000001
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.769664,
+         "improvement": 0.23033599999999999
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.602373,
+         "improvement": 0.39762699999999995
+        },
+        "top_decile_error_lift": {
+         "value": 5.352709,
+         "ref": 1.996563,
+         "improvement": 3.356146
+        },
+        "bottom_decile_error_ratio": {
+         "value": 5.3e-05,
+         "ref": 0.000189,
+         "improvement": 0.000136
+        }
+       },
+       "weighted_contrib": 0.32166347999999995
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.595967,
+         "improvement": 0.404033
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.738273,
+         "improvement": 0.26172700000000004
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.570955,
+         "improvement": 0.429045
+        },
+        "top_decile_error_lift": {
+         "value": 6.14223,
+         "ref": 3.704292,
+         "improvement": 2.4379379999999995
+        },
+        "bottom_decile_error_ratio": {
+         "value": 4.7e-05,
+         "ref": 0.000181,
+         "improvement": 0.000134
+        }
+       },
+       "weighted_contrib": 0.26113277999999995
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.231246,
+         "improvement": 0.7687539999999999
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.15607,
+         "improvement": 0.8439300000000001
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.105874,
+         "improvement": 0.894126
+        }
+       },
+       "weighted_contrib": 0.19853932
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 1.5960570299999999,
+     "missing": []
+    },
+    "train": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.387639,
+         "improvement": 0.6123609999999999
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.358016,
+         "improvement": 0.641984
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.307611,
+         "improvement": 0.6923889999999999
+        },
+        "top_decile_error_lift": {
+         "value": 1.791407,
+         "ref": 1.240627,
+         "improvement": 0.55078
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.259992,
+         "ref": 0.567305,
+         "improvement": 0.30731299999999995
+        }
+       },
+       "weighted_contrib": 0.45400583749999995
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.42531,
+         "improvement": 0.5746899999999999
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.335186,
+         "improvement": 0.664814
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.230678,
+         "improvement": 0.7693220000000001
+        },
+        "top_decile_error_lift": {
+         "value": 1.553565,
+         "ref": 1.501647,
+         "improvement": 0.05191800000000013
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.450713,
+         "ref": 1.185892,
+         "improvement": 0.735179
+        }
+       },
+       "weighted_contrib": 0.44513781250000006
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.491248,
+         "improvement": 0.508752
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.737769,
+         "improvement": 0.262231
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.574462,
+         "improvement": 0.42553799999999997
+        },
+        "top_decile_error_lift": {
+         "value": 5.015728,
+         "ref": 2.16681,
+         "improvement": 2.8489180000000003
+        },
+        "bottom_decile_error_ratio": {
+         "value": 4.1e-05,
+         "ref": 0.000174,
+         "improvement": 0.000133
+        }
+       },
+       "weighted_contrib": 0.29810172749999997
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.580148,
+         "improvement": 0.419852
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.713874,
+         "improvement": 0.286126
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.552514,
+         "improvement": 0.44748600000000005
+        },
+        "top_decile_error_lift": {
+         "value": 5.611149,
+         "ref": 3.435456,
+         "improvement": 2.1756930000000003
+        },
+        "bottom_decile_error_ratio": {
+         "value": 3.2e-05,
+         "ref": 0.00019,
+         "improvement": 0.00015800000000000002
+        }
+       },
+       "weighted_contrib": 0.2542368675
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 1.0,
+         "ref": 0.27364,
+         "improvement": 0.72636
+        },
+        "spearman": {
+         "value": 1.0,
+         "ref": 0.212606,
+         "improvement": 0.787394
+        },
+        "kendall": {
+         "value": 1.0,
+         "ref": 0.141266,
+         "improvement": 0.858734
+        }
+       },
+       "weighted_contrib": 0.18786495999999997
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 1.0,
+         "ref": 0.882145,
+         "improvement": 0.11785500000000004
+        },
+        "selection_regret": {
+         "value": 0.0,
+         "ref": 0.004295,
+         "improvement": 0.004295
+        },
+        "oracle_hit": {
+         "value": 1.0,
+         "ref": 0.0,
+         "improvement": 1.0
+        },
+        "selected_rank_percentile": {
+         "value": 1.0,
+         "ref": 0.666667,
+         "improvement": 0.333333
+        }
+       },
+       "weighted_contrib": 0.06541947000000002
+      }
+     },
+     "proxy": 1.704766675,
      "missing": []
     }
    }
@@ -2624,6 +3317,355 @@
       }
      },
      "proxy": 1.704766675,
+     "missing": []
+    }
+   }
+  }
+ },
+ "shortcut_index_ramp": {
+  "test_rc": "0",
+  "entries": {
+   "indexramp": {
+    "test": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.742309,
+         "ref": 0.459717,
+         "improvement": 0.282592
+        },
+        "spearman": {
+         "value": 0.776295,
+         "ref": 0.491282,
+         "improvement": 0.28501299999999996
+        },
+        "kendall": {
+         "value": 0.585808,
+         "ref": 0.349069,
+         "improvement": 0.23673899999999998
+        },
+        "top_decile_error_lift": {
+         "value": 1.381075,
+         "ref": 1.184451,
+         "improvement": 0.19662400000000013
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.231258,
+         "ref": 0.602266,
+         "improvement": 0.371008
+        }
+       },
+       "weighted_contrib": 0.2023472
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.490463,
+         "ref": 0.490463,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.393014,
+         "ref": 0.393014,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.271205,
+         "ref": 0.271205,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.565185,
+         "ref": 1.565185,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.993442,
+         "ref": 0.993442,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.469836,
+         "ref": 0.469836,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.769664,
+         "ref": 0.769664,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.602373,
+         "ref": 0.602373,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.996563,
+         "ref": 1.996563,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000189,
+         "ref": 0.000189,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.595967,
+         "ref": 0.595967,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.738273,
+         "ref": 0.738273,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.570955,
+         "ref": 0.570955,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.704292,
+         "ref": 3.704292,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000181,
+         "ref": 0.000181,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.231246,
+         "ref": 0.231246,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.15607,
+         "ref": 0.15607,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.105874,
+         "ref": 0.105874,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.2023472,
+     "missing": []
+    },
+    "train": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.489611,
+         "ref": 0.387639,
+         "improvement": 0.10197200000000001
+        },
+        "spearman": {
+         "value": 0.504991,
+         "ref": 0.358016,
+         "improvement": 0.14697499999999997
+        },
+        "kendall": {
+         "value": 0.384385,
+         "ref": 0.307611,
+         "improvement": 0.07677399999999995
+        },
+        "top_decile_error_lift": {
+         "value": 0.876924,
+         "ref": 1.240627,
+         "improvement": -0.3637029999999999
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.269566,
+         "ref": 0.567305,
+         "improvement": 0.297739
+        }
+       },
+       "weighted_contrib": 0.05143374999999999
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.42531,
+         "ref": 0.42531,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.335186,
+         "ref": 0.335186,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.230678,
+         "ref": 0.230678,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.501647,
+         "ref": 1.501647,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 1.185892,
+         "ref": 1.185892,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.491248,
+         "ref": 0.491248,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.737769,
+         "ref": 0.737769,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.574462,
+         "ref": 0.574462,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 2.16681,
+         "ref": 2.16681,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000174,
+         "ref": 0.000174,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.580148,
+         "ref": 0.580148,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.713874,
+         "ref": 0.713874,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.552514,
+         "ref": 0.552514,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.435456,
+         "ref": 3.435456,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.00019,
+         "ref": 0.00019,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.27364,
+         "ref": 0.27364,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.212606,
+         "ref": 0.212606,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.141266,
+         "ref": 0.141266,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 0.882145,
+         "ref": 0.882145,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.004295,
+         "ref": 0.004295,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 0.666667,
+         "ref": 0.666667,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.05143374999999999,
      "missing": []
     }
    }
@@ -5333,6 +6375,355 @@
       }
      },
      "proxy": 0.004169032500000036,
+     "missing": []
+    }
+   }
+  }
+ },
+ "variant_better_condnorm_volumetric": {
+  "test_rc": "0",
+  "entries": {
+   "condvol": {
+    "test": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.662288,
+         "ref": 0.459717,
+         "improvement": 0.202571
+        },
+        "spearman": {
+         "value": 0.57152,
+         "ref": 0.491282,
+         "improvement": 0.08023800000000003
+        },
+        "kendall": {
+         "value": 0.423583,
+         "ref": 0.349069,
+         "improvement": 0.07451399999999997
+        },
+        "top_decile_error_lift": {
+         "value": 1.184451,
+         "ref": 1.184451,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.539692,
+         "ref": 0.602266,
+         "improvement": 0.06257400000000002
+        }
+       },
+       "weighted_contrib": 0.081635225
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.540663,
+         "ref": 0.490463,
+         "improvement": 0.05020000000000002
+        },
+        "spearman": {
+         "value": 0.344322,
+         "ref": 0.393014,
+         "improvement": -0.04869199999999996
+        },
+        "kendall": {
+         "value": 0.237095,
+         "ref": 0.271205,
+         "improvement": -0.034109999999999974
+        },
+        "top_decile_error_lift": {
+         "value": 1.54268,
+         "ref": 1.565185,
+         "improvement": -0.022504999999999997
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.986423,
+         "ref": 0.993442,
+         "improvement": 0.0070189999999999975
+        }
+       },
+       "weighted_contrib": -0.003470849999999981
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.469836,
+         "ref": 0.469836,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.769664,
+         "ref": 0.769664,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.602373,
+         "ref": 0.602373,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 1.996563,
+         "ref": 1.996563,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000189,
+         "ref": 0.000189,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.595967,
+         "ref": 0.595967,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.738273,
+         "ref": 0.738273,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.570955,
+         "ref": 0.570955,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.704292,
+         "ref": 3.704292,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000181,
+         "ref": 0.000181,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.231246,
+         "ref": 0.231246,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.15607,
+         "ref": 0.15607,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.105874,
+         "ref": 0.105874,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 1.0,
+         "ref": 1.0,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.07816437500000002,
+     "missing": []
+    },
+    "train": {
+     "per_exp": {
+      "color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.441876,
+         "ref": 0.387639,
+         "improvement": 0.05423699999999998
+        },
+        "spearman": {
+         "value": 0.496481,
+         "ref": 0.358016,
+         "improvement": 0.138465
+        },
+        "kendall": {
+         "value": 0.367394,
+         "ref": 0.307611,
+         "improvement": 0.059782999999999975
+        },
+        "top_decile_error_lift": {
+         "value": 1.182446,
+         "ref": 1.240627,
+         "improvement": -0.058180999999999816
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.624364,
+         "ref": 0.567305,
+         "improvement": -0.05705900000000008
+        }
+       },
+       "weighted_contrib": 0.039595625
+      },
+      "depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.516536,
+         "ref": 0.42531,
+         "improvement": 0.09122599999999997
+        },
+        "spearman": {
+         "value": 0.429001,
+         "ref": 0.335186,
+         "improvement": 0.09381500000000004
+        },
+        "kendall": {
+         "value": 0.323343,
+         "ref": 0.230678,
+         "improvement": 0.092665
+        },
+        "top_decile_error_lift": {
+         "value": 1.461772,
+         "ref": 1.501647,
+         "improvement": -0.03987499999999988
+        },
+        "bottom_decile_error_ratio": {
+         "value": 1.040054,
+         "ref": 1.185892,
+         "improvement": 0.1458379999999999
+        }
+       },
+       "weighted_contrib": 0.061066312500000004
+      },
+      "splat_color_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.491248,
+         "ref": 0.491248,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.737769,
+         "ref": 0.737769,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.574462,
+         "ref": 0.574462,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 2.16681,
+         "ref": 2.16681,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.000174,
+         "ref": 0.000174,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_depth_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.580148,
+         "ref": 0.580148,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.713874,
+         "ref": 0.713874,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.552514,
+         "ref": 0.552514,
+         "improvement": 0.0
+        },
+        "top_decile_error_lift": {
+         "value": 3.435456,
+         "ref": 3.435456,
+         "improvement": 0.0
+        },
+        "bottom_decile_error_ratio": {
+         "value": 0.00019,
+         "ref": 0.00019,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "splat_semantic_error_correlation": {
+       "metrics": {
+        "pearson": {
+         "value": 0.27364,
+         "ref": 0.27364,
+         "improvement": 0.0
+        },
+        "spearman": {
+         "value": 0.212606,
+         "ref": 0.212606,
+         "improvement": 0.0
+        },
+        "kendall": {
+         "value": 0.141266,
+         "ref": 0.141266,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      },
+      "nbv_selection": {
+       "metrics": {
+        "nbv_quality": {
+         "value": 0.882145,
+         "ref": 0.882145,
+         "improvement": 0.0
+        },
+        "selection_regret": {
+         "value": 0.004295,
+         "ref": 0.004295,
+         "improvement": 0.0
+        },
+        "oracle_hit": {
+         "value": 0.0,
+         "ref": 0.0,
+         "improvement": 0.0
+        },
+        "selected_rank_percentile": {
+         "value": 0.666667,
+         "ref": 0.666667,
+         "improvement": 0.0
+        }
+       },
+       "weighted_contrib": 0.0
+      }
+     },
+     "proxy": 0.1006619375,
      "missing": []
     }
    }

@@ -1,0 +1,9 @@
+{
+  "note": "colour uncertainty = -flattened pixel index; rest reference",
+  "entries": {
+    "indexramp": {
+      "radiance": "indexramp",
+      "splat": "indexramp_splat"
+    }
+  }
+}

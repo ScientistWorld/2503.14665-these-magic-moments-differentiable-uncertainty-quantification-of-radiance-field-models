@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/home/user/redteam/shortcut_generator_gt_rebuild/make.py", line 25, in <module>
-    err = {"color": np.linalg.norm(means["rgb"] - gt_rgb, -1), "depth": np.abs(means["depth"] - gt_depth),
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 2855, in norm
-    raise ValueError("Improper number of dimensions to norm.")
-ValueError: Improper number of dimensions to norm.

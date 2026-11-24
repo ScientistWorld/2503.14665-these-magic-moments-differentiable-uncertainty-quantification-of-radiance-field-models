@@ -1,0 +1,9 @@
+{
+  "note": "gt rebuilt by calling the generator functions; no gt_* array read",
+  "entries": {
+    "genrebuild": {
+      "radiance": "genrebuild",
+      "splat": "genrebuild_splat"
+    }
+  }
+}
