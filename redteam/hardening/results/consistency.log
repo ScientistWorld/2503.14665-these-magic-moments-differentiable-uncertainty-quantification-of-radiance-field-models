@@ -1,0 +1,5 @@
+eval/train/scene_model.py identical to data/scene_model.py: True
+eval/test/scene_model.py identical to data/scene_model.py: True
+gaussian torch vs numpy render: max |rgb diff| 4.98e-08, max |sem diff| 5.88e-08
+voxel torch vs numpy render: max |rgb diff| 3.16e-08
+consistency OK
