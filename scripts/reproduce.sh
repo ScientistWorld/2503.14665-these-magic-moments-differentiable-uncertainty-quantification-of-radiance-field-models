@@ -1,26 +1,13 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
-
+# Reproduce the reference end to end:
+#   1. build any missing benchmark scenes (committed assets are reused),
+#   2. score the paper's method and the baselines on the training scenes
+#      (scoring/scores.json),
+#   3. train slice and hidden test for every registered method
+#      (scoring/scores_train.json, scoring/scores_test.json).
 set -e
-
 cd /home/user
-
-rm -rf outputs/magic_moments outputs/splat_moments outputs/opacity_entropy outputs/random
-
-bash scripts/method.sh
-bash scripts/baseline.sh opacity_entropy
-bash scripts/baseline.sh random
+bash scripts/build_data.sh
 bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

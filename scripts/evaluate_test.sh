@@ -1,17 +1,11 @@
 #!/bin/bash
-# Evaluate the held-out test slice. This must score the same method entries
-# recorded by the train slice and writes scoring/scores_test.json.
-
+# Hidden test. Runs with no arguments: every method registered as
+# scripts/methods/<name>.sh is run on the held-out scenes in eval/test/assets
+# and scored; results go to scoring/scores_test.json (one entry per method).
+# A method that crashes or writes missing/invalid/non-finite outputs is scored
+# as a failed run (worst value of every metric). Extra arguments are passed to
+# the evaluator (e.g. --dump-per-image PATH for diagnostics).
 set -e
-
 cd /home/user
-
 mkdir -p scoring
-
-python -m eval.test.evaluate_outputs \
-  --data data/synthetic_radiance.npz \
-  --splat-data data/synthetic_splats.npz \
-  --outputs-dir outputs \
-  --train-scores scoring/scores_train.json \
-  --scores scoring/scores_test.json \
-  "$@"
+python -m eval.test.evaluate --scores scoring/scores_test.json "$@"

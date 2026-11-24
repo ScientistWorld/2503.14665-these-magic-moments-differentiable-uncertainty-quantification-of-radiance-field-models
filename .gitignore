@@ -236,3 +236,9 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Benchmark scenes are small, built by tracked code, and committed so every
+# clone scores against exactly the same trained models.
+!data/assets/train/*.npz
+!eval/test/assets/*.npz
+**/.smoke
