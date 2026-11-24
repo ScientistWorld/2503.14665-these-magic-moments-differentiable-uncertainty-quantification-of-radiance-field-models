@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team done: degradations score lower and one honest fix scores higher, but the hidden test reads agent-writable data/*.npz (answers+masks), trusts the submission's own render, is beaten by position-only maps, scores only entries listed in scores_train.json, and NBV is saturated. See REDTEAM.md."
+notes: ""
