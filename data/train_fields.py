@@ -248,7 +248,7 @@ def train_gaussians(images: np.ndarray, sems: np.ndarray | None, c2ws: np.ndarra
             p["log_scales"].clamp_(math.log(1e-3), math.log(0.5))
     with torch.no_grad():
         q = p["quats"] / torch.linalg.norm(p["quats"], dim=-1, keepdim=True)
-        return {
+        out = {
             "gs_means": p["means"].double().cpu().numpy().astype(np.float32),
             "gs_scales": torch.exp(p["log_scales"]).double().cpu().numpy().astype(np.float32),
             "gs_quats": q.double().cpu().numpy().astype(np.float32),
@@ -256,6 +256,10 @@ def train_gaussians(images: np.ndarray, sems: np.ndarray | None, c2ws: np.ndarra
             "gs_rgb": torch.sigmoid(p["rgb_logits"]).double().cpu().numpy().astype(np.float32),
             "gs_semantic": p["semantic"].double().cpu().numpy().astype(np.float32),
         }
+    # Lossless pruning: a Gaussian whose opacity is below the alpha cut-off can
+    # never contribute to any pixel (alpha <= opacity < ALPHA_MIN -> 0).
+    alive = out["gs_opacities"].astype(np.float64) >= sm.ALPHA_MIN
+    return {k: v[alive] for k, v in out.items()}
 
 
 def set_threads() -> None:

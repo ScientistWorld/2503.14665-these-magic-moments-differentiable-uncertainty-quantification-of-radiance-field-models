@@ -38,7 +38,7 @@ from eval.train import scene_model as sm
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_DIR = ROOT / "data" / "assets" / "train"
 SLICE = "train"
-REGION = "full"
+REGION = "object"
 REGIONS = ("full", "object")
 
 CORR_EXPERIMENTS = {

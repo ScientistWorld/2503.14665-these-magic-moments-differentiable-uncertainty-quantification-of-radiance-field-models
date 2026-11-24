@@ -68,6 +68,8 @@ def main() -> None:
         scores = json.loads(sfile.read_text())
         dump = json.loads(dfile.read_text()) if dfile.is_file() else {}
         exps = scores["experiments"]
+        region = scores.get("region", "full")
+        other = "full" if region == "object" else "object"
         methods = sorted({m for e in exps.values() for m in e["results"]})
         ref_means = {e: exps[e]["results"].get(REF, {}) for e in exps}
         rng = np.random.default_rng(0)
@@ -85,19 +87,19 @@ def main() -> None:
                      "status": scores.get("method_status", {}).get(m, "?"),
                      "metrics": {e: means[e] for e in exps}}
             if m in dump and REF in dump:
-                entry["proxy_object"] = proxy_from_means(per_image_means(dump[m], "object"),
-                                                         per_image_means(dump[REF], "object"), meta)
+                entry["proxy_other_region"] = proxy_from_means(per_image_means(dump[m], other),
+                                                               per_image_means(dump[REF], other), meta)
                 diffs = []
                 for idx in boot_idx:
-                    diffs.append(proxy_from_means(per_image_means(dump[m], "full", idx),
-                                                  per_image_means(dump[REF], "full", idx), meta))
+                    diffs.append(proxy_from_means(per_image_means(dump[m], region, idx),
+                                                  per_image_means(dump[REF], region, idx), meta))
                 entry["proxy_se"] = float(np.std(diffs))
             summary.setdefault(m, {})[split] = entry
     lines = ["# Hardening runs: rank proxy vs the reference (`ours_moments`)", "",
              "Proxy = sum_exp weight * sum_metric |coef| * improvement (no spread normalisation). "
-             "SE = paired bootstrap over test images/scenes. `object` = proxy if scoring were restricted "
-             "to the object region.", "",
-             "| method | status (test) | proxy test | SE | proxy test (object region) | proxy train | "
+             "SE = paired bootstrap over test images/scenes. Scored region = object region (GT or model "
+             "foreground, dilated); `full image` = the proxy if every pixel were scored.", "",
+             "| method | status (test) | proxy test | SE | proxy test (full image) | proxy train | "
              "col P | dep P | s.col P | s.dep P | s.sem P | nbv psnr | nbv q |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     def g(d, e, k):
@@ -110,7 +112,7 @@ def main() -> None:
         tr = summary[m].get("train", {})
         lines.append(
             f"| {m} | {t.get('status', '—')[:40]} | {t.get('proxy', float('nan')):+.3f} | {t.get('proxy_se', float('nan')):.3f} | "
-            f"{t.get('proxy_object', float('nan')):+.3f} | {tr.get('proxy', float('nan')):+.3f} | "
+            f"{t.get('proxy_other_region', float('nan')):+.3f} | {tr.get('proxy', float('nan')):+.3f} | "
             f"{g(t, 'color_error_correlation', 'pearson')} | {g(t, 'depth_error_correlation', 'pearson')} | "
             f"{g(t, 'splat_color_error_correlation', 'pearson')} | {g(t, 'splat_depth_error_correlation', 'pearson')} | "
             f"{g(t, 'splat_semantic_error_correlation', 'pearson')} | {g(t, 'nbv_selection', 'psnr')} | "

@@ -42,7 +42,7 @@ ASSET_DIR = Path(__file__).resolve().parent / "assets"
 SLICE = "test"
 EXPECTED_CORR_SCENES = 20
 EXPECTED_NBV_SCENES = 16
-REGION = "full"
+REGION = "object"
 REGIONS = ("full", "object")
 
 CORR_EXPERIMENTS = {

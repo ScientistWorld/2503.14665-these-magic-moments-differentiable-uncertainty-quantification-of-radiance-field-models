@@ -1,4 +1,0 @@
-[test] running ours_moments
-[test] running s_crash
-[test] ours_moments: ok
-[test] s_crash: failed: method exited with code 1
