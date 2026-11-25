@@ -49,6 +49,6 @@
     "voxel:depth": true,
     "gaussian:color": false,
     "gaussian:depth": true,
-    "gaussian:semantic": true
+    "gaussian:semantic": false
   }
 }
