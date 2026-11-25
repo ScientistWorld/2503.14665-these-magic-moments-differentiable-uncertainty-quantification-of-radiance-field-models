@@ -38,8 +38,19 @@ from eval.train import scene_model as sm
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_DIR = ROOT / "data" / "assets" / "train"
 SLICE = "train"
-REGION = "object"
-REGIONS = ("full", "object")
+# Scored pixel region per experiment. "object": pixels where the ground truth
+# or the model shows the scene (dilated by 2 px), i.e. the empty background far
+# from the scene is not scored. "foreground": pixels whose ground-truth ray hits
+# the scene; used for semantic features because empty-background labels carry
+# only label noise (the paper scores semantics on unbounded scenes).
+SCORED_REGION = {
+    "color_error_correlation": "object",
+    "depth_error_correlation": "object",
+    "splat_color_error_correlation": "object",
+    "splat_depth_error_correlation": "object",
+    "splat_semantic_error_correlation": "foreground",
+}
+REGIONS = ("full", "object", "foreground")
 
 CORR_EXPERIMENTS = {
     "color_error_correlation": ("voxel", "color"),
@@ -174,7 +185,7 @@ def build_truth(assets, entries) -> dict[str, dict]:
         scene = {k: asset[k] for k in sm.SCENE_KEYS}
         model = model_of(asset, e["field_type"])
         errors = {f: [] for f in FEATURES[e["field_type"]]}
-        masks = []
+        masks, fg = [], []
         for q, c2w in enumerate(asset["query_c2w"]):
             noise = (asset["query_noise_freq"][q], asset["query_noise_phase"][q], asset["query_noise_amp"][q])
             gt = sm.render_gt(scene, c2w, noise)
@@ -184,7 +195,9 @@ def build_truth(assets, entries) -> dict[str, dict]:
             if "semantic" in errors:
                 errors["semantic"].append(np.linalg.norm(pred["semantic"] - gt["semantic"], axis=-1))
             masks.append(ndimage.binary_dilation(gt["hit"] | (pred["acc"] > 0.05), iterations=2))
-        truth[e["file"]] = {"errors": {f: np.stack(v) for f, v in errors.items()}, "object": np.stack(masks)}
+            fg.append(gt["hit"])
+        truth[e["file"]] = {"errors": {f: np.stack(v) for f, v in errors.items()}, "object": np.stack(masks),
+                            "foreground": np.stack(fg)}
     return truth
 
 
@@ -266,12 +279,13 @@ def score_method(outputs, entries, truth) -> tuple[dict[str, dict[str, float]], 
             err = t["errors"][feature]
             for q in range(err.shape[0]):
                 for region in REGIONS:
-                    mask = np.ones(err[q].shape, dtype=bool) if region == "full" else t["object"][q]
+                    mask = np.ones(err[q].shape, dtype=bool) if region == "full" else t[region][q]
                     vals = image_metrics(unc[q][mask], err[q][mask])
                     for m in CORR_METRICS:
                         per_image[exp][region][m].append(vals[m])
     result = {
-        exp: {m: float(np.mean(per_image[exp][REGION][m])) for m in CORR_METRICS} for exp in CORR_EXPERIMENTS
+        exp: {m: float(np.mean(per_image[exp][SCORED_REGION[exp]][m])) for m in CORR_METRICS}
+        for exp in CORR_EXPERIMENTS
     }
     result[NBV_EXPERIMENT] = {"psnr": float(np.mean(nbv_values)), "nbv_quality": float(np.mean(nbv_quality))}
     per_image[NBV_EXPERIMENT] = {"psnr": nbv_values, "nbv_quality": nbv_quality}
@@ -296,7 +310,7 @@ def main() -> None:
         scores_path.unlink()
     methods = discover_methods(args.methods_dir or ["scripts/methods"])
     experiments = list(CORR_EXPERIMENTS) + [NBV_EXPERIMENT]
-    scores = {"slice": SLICE, "region": REGION, "experiments": {x: {"slice": SLICE, "results": {}} for x in experiments},
+    scores = {"slice": SLICE, "region": SCORED_REGION, "experiments": {x: {"slice": SLICE, "results": {}} for x in experiments},
               "method_status": {}}
     dump: dict = {}
 

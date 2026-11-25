@@ -63,7 +63,8 @@ def main() -> None:
                     key = f"{field_type}:{feature}"
                     rows.setdefault(key, []).append(_calib_design(feats, feature).reshape(-1, 7))
                     targets.setdefault(key, []).append(err.reshape(-1))
-                    images.setdefault(key, []).append((_calib_design(feats, feature), feats[f"{feature}_var"], err, mask))
+                    region = gt["hit"] if feature == "semantic" else mask
+                    images.setdefault(key, []).append((_calib_design(feats, feature), feats[f"{feature}_var"], err, region))
     calib = {}
     for key in rows:
         x = np.concatenate(rows[key])

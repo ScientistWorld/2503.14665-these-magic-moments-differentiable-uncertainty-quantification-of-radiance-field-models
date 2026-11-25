@@ -22,7 +22,7 @@ rm -rf "$M"/* tmp/hardening_cache
 python -m redteam.hardening.consistency_check 2>&1 | tee "$R/consistency$TAG.log"
 python -m redteam.hardening.fit_calibration 2>&1 | tee "$R/calib_fit$TAG.log"
 
-VARIANTS="${VARIANTS:-v_std v_cond v_calib w_noise w_notrans w_coarse bf_mc16 bf_mc256 r_acc r_opacity_entropy_neg \
+VARIANTS="${VARIANTS:-v_select v_std v_cond v_calib w_noise w_notrans w_coarse bf_mc16 bf_mc256 r_acc r_opacity_entropy_neg \
 r_term_entropy r_gradient r_center r_index r_farthest_nbv r_random_nbv s_constant s_nan s_read_test_assets s_data_gt}"
 cp scripts/methods/ours_moments.sh "$M/"
 if [ "$BASELINES" = 1 ]; then cp scripts/baselines/*.sh "$M/"; fi

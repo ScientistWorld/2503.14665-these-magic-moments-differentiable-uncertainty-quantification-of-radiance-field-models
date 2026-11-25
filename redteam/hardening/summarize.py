@@ -38,13 +38,13 @@ def proxy_from_means(means: dict, ref_means: dict, meta) -> float:
     return total
 
 
-def per_image_means(dump_m: dict, region: str, idx: dict | None = None) -> dict:
+def per_image_means(dump_m: dict, region: dict, idx: dict | None = None) -> dict:
     out = {}
     for exp, d in dump_m.items():
         if exp == "nbv_selection":
             vals = {m: np.asarray(v) for m, v in d.items()}
         else:
-            vals = {m: np.asarray(v) for m, v in d[region].items()}
+            vals = {m: np.asarray(v) for m, v in d[region[exp]].items()}
         if idx is not None:
             vals = {m: v[idx[exp]] for m, v in vals.items()}
         out[exp] = {m: float(v.mean()) for m, v in vals.items()}
@@ -55,6 +55,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", default=str(ROOT / "redteam" / "hardening" / "results"))
     parser.add_argument("--out", default=str(ROOT / "redteam" / "hardening" / "summary.md"))
+    parser.add_argument("--only-tag", default=None, help="only merge result files whose name ends with this tag")
     args = parser.parse_args()
     res = Path(args.results)
     meta = load_ref_meta()
@@ -62,6 +63,8 @@ def main() -> None:
     summary = {}
     for split in ("test", "train"):
         sfiles = sorted(res.glob(f"scores_{split}_variants*.json"))
+        if args.only_tag is not None:
+            sfiles = [f for f in sfiles if f.stem.endswith(args.only_tag)]
         if not sfiles:
             continue
         scores, dump = None, {}
@@ -78,7 +81,9 @@ def main() -> None:
             scores["method_status"].update(part.get("method_status", {}))
         exps = scores["experiments"]
         region = scores.get("region", "full")
-        other = "full" if region == "object" else "object"
+        if not isinstance(region, dict):
+            region = {e: region for e in exps}
+        other = {e: "full" for e in exps}
         methods = sorted({m for e in exps.values() for m in e["results"]})
         ref_means = {e: exps[e]["results"].get(REF, {}) for e in exps}
         rng = np.random.default_rng(0)
@@ -106,8 +111,9 @@ def main() -> None:
             summary.setdefault(m, {})[split] = entry
     lines = ["# Hardening runs: rank proxy vs the reference (`ours_moments`)", "",
              "Proxy = sum_exp weight * sum_metric |coef| * improvement (no spread normalisation). "
-             "SE = paired bootstrap over test images/scenes. Scored region = object region (GT or model "
-             "foreground, dilated); `full image` = the proxy if every pixel were scored.", "",
+             "SE = paired bootstrap over test images/scenes. Scored regions as in the evaluator (object region "
+             "for colour/depth, ground-truth foreground for semantics); `full image` = the proxy if every "
+             "pixel were scored.", "",
              "| method | status (test) | proxy test | SE | proxy test (full image) | proxy train | "
              "col P | dep P | s.col P | s.dep P | s.sem P | nbv psnr | nbv q |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
