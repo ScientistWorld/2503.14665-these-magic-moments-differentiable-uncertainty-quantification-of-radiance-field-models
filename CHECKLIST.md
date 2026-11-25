@@ -20,6 +20,7 @@ Check off items as you complete them. Order does not matter.
 - [x] Kept projected-splat depth experiment in official scoring
 - [x] Re-added projected-splat color and semantic-feature targets with full-image scoring
 - [x] Managed verification of expanded six-experiment scoring
+- [x] Hardening: trained voxel/3DGS models, hidden test that runs methods on held-out scenes, NBV by retraining PSNR (see HARDENING.md)
 
 ## Code
 - [x] Evaluation code in `eval/`

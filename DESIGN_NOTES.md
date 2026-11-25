@@ -1,21 +1,9 @@
-# Design Notes
+# Design Notes (hardening iteration)
 
-## Checks
-
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval.train.evaluate_outputs` and writes `scoring/scores_train.json`; the test script calls `eval.test.evaluate_outputs`, requires `scoring/scores_train.json` to preserve the train method set, and writes `scoring/scores_test.json`.
-- Checked that train/test evaluators discover methods from `outputs/*/predictions.npz` rather than hardcoding one method name or importing `method/`.
-- Checked for train/test cross-imports and forbidden paper-agreement or hardware-speed metric names. No matches remained.
-- Confirmed that `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
-
-## Changes
-
-- Added an extra pixel-level held-out split on top of the existing view split. The visible train slice scores even views and even checkerboard pixels; the held-out test slice scores odd views and odd checkerboard pixels. This makes a method tuned to visible view/pixel targets less likely to transfer unless its uncertainty signal is genuinely spatially meaningful.
-- Added `top_decile_error_lift` and `bottom_decile_error_ratio` to color, depth, and splat-depth correlation experiments. Pearson/Spearman/Kendall can be gamed by optimizing a single association statistic; these metrics check whether high uncertainty actually concentrates high-error pixels and low uncertainty avoids them.
-- Added `top3_hit` and `selected_rank_percentile` to `nbv_selection`. These make the NBV proxy less brittle than a single normalized quality/regret pair and reveal near-miss versus low-rank selections.
-- Updated every nonzero metric entry in `scoring/reference.json` to include `higher_is_better`, `coefficient`, and `description`.
-
-## Runtime Notes For Next Iteration
-
-- I did not run the evaluators or produce score values, per the stage instructions. The runner should verify that the added decile and NBV-rank metrics have reasonable ranges and do not saturate on the current outputs.
-- Local Python lacks NumPy in this login environment, so I could not inspect `.npz` shapes without installing packages. `python -m py_compile` passed for both train/test evaluator files, but the runner should watch for shape issues in `_slice_mask` on any unusual future artifact.
-- The held-out test still uses the same tracked synthetic datasets as train. The extra view and pixel split improves resistance to visible-metric overfit, but a future agent with access to ground-truth arrays could still overfit by writing prediction artifacts directly from benchmark data. A stronger future design would use externally generated held-out scenes that are absent from the visible workspace.
+- **Hidden test runs the method.** The paper's method needs no training, so the hidden test runs each registered method (`scripts/methods/*.sh`) on inputs only `eval/test/` holds. The inputs are written to a temp dir with anonymised names, and the asset directory is made unreadable while the method runs. Ground truth and the model's own renders are built in memory afterwards.
+- **No trust in method outputs beyond uncertainty maps and view scores.** The error is measured against the evaluator's render of the fixed model.
+- **Self-contained evaluators.** `eval/train/` and `eval/test/` share no code. Each keeps a verbatim copy of `data/scene_model.py`, checked by `redteam/hardening/consistency_check.py`, and neither imports agent-editable modules.
+- **Failure means worst values.** Any crash, missing file, wrong shape or non-finite value makes the run a failure, with worst values in every metric of every experiment. Tampered assets fail every method.
+- **Scored regions:** the object region (dilated 2 px) for colour and depth, and the ground-truth foreground for semantics (empty-background labels are pure label noise).
+- **NBV value table:** PSNR on 8 held-out views after adding each of 8 shuffled candidates and continuing 3DGS training. It is precomputed at build time because the hidden test never retrains.
+- **Reference without randomness or time limits.** The scores do not depend on machine load.

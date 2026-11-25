@@ -2,7 +2,7 @@
   "experiments": {
     "color_error_correlation": {
       "description": "Colour uncertainty vs held-out colour rendering error for a NeRF-style volumetric (voxel-grid) model (paper Eq. 5-6; Table 1 protocol).",
-      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. The paper reports correlation tables only for 3DGS models; Table 1 values are recorded for context.",
+      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. The paper reports correlation tables only for 3DGS models; Table 1 values are recorded for context. Scored on the object region (ground-truth or model foreground, dilated 2 px).",
       "weight": 0.15,
       "primary_metric": "pearson",
       "metrics": {
@@ -50,7 +50,7 @@
     },
     "depth_error_correlation": {
       "description": "Depth uncertainty vs held-out depth rendering error for the NeRF-style volumetric model (Table 2 protocol).",
-      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Bayes' Rays (a NeRF method) is the paper's NeRF-side depth baseline.",
+      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Bayes' Rays (a NeRF method) is the paper's NeRF-side depth baseline. Scored on the object region (ground-truth or model foreground, dilated 2 px).",
       "weight": 0.15,
       "primary_metric": "pearson",
       "metrics": {
@@ -98,7 +98,7 @@
     },
     "splat_color_error_correlation": {
       "description": "Colour uncertainty vs held-out colour rendering error for a 3D Gaussian splatting model (paper Eq. 7-9; Table 1).",
-      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets.",
+      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Scored on the object region (ground-truth or model foreground, dilated 2 px).",
       "weight": 0.25,
       "primary_metric": "pearson",
       "metrics": {
@@ -156,7 +156,7 @@
     },
     "splat_depth_error_correlation": {
       "description": "Depth uncertainty vs held-out depth rendering error for the 3D Gaussian splatting model (Table 2).",
-      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets.",
+      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Scored on the object region (ground-truth or model foreground, dilated 2 px).",
       "weight": 0.15,
       "primary_metric": "pearson",
       "metrics": {
@@ -209,7 +209,7 @@
     },
     "splat_semantic_error_correlation": {
       "description": "Semantic-feature uncertainty vs held-out semantic-feature error for the 3D Gaussian splatting model (Table 3).",
-      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Semantic labels are 8-D class embeddings with smooth view-dependent perturbations standing in for CLIP-LSeg feature noise (the paper uses 128 PCA components of CLIP-LSeg features).",
+      "notes": "Scaled setting: procedural object scenes (5-8 textured primitives, 64x64 images), models trained from 10 sparse views and scored on 8 held-out views per scene; the paper trains on Blender/Mip360/TUM training sets at full resolution. `results` holds this gym's reference run (hidden test); the paper's numbers are kept under `_paper_results` and are not targets. Semantic labels are 8-D class embeddings with smooth view-dependent perturbations standing in for CLIP-LSeg feature noise (the paper uses 128 PCA components of CLIP-LSeg features). Scored on pixels whose ground-truth ray hits the scene (empty-background labels are pure label noise; the paper's semantic scenes have no empty background).",
       "weight": 0.1,
       "primary_metric": "pearson",
       "metrics": {
@@ -232,9 +232,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.207622,
-          "spearman": 0.231546,
-          "kendall": 0.156714
+          "pearson": 0.221996,
+          "spearman": 0.204612,
+          "kendall": 0.13887
         }
       },
       "_paper_results": {

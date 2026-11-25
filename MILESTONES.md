@@ -55,3 +55,7 @@
 - Fixed a post-verification validation failure by restoring `color_error_correlation` to a controlled-benchmark reference target instead of the full paper Table 1 Blender value.
 - Kept the full paper color-correlation values documented in `reference.json` notes for context.
 - Milestone remains `core_claim_plus`.
+
+### [2026-11-25] - core_claim_plus (hardening iteration)
+- Rebuilt the benchmark on trained radiance fields: procedural 3D object scenes, a voxel NeRF-style model and a 3D Gaussian model trained per scene from 10 sparse views; the hidden test runs each registered method on 20 held-out scenes + 16 held-out NBV scenes that exist only in `eval/test/`.
+- Reference (paper's rendered-moment variance) on the hidden test: Pearson colour 0.664 / depth 0.682 (voxel), 0.752 / 0.536 / 0.222 (3DGS colour / depth / semantic); NBV PSNR 17.09 dB vs 16.58 random. A train-calibrated variant scores +0.103 ± 0.006 above it; every red-team shortcut is closed or scores far below. Details in `HARDENING.md`.

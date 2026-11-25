@@ -65,9 +65,13 @@ All metrics are higher-is-better. The PSNR obtained by adding each candidate is 
 
 ## Reference and baselines (hidden test)
 
-| entry | colour P | depth P | splat colour P | splat depth P | splat semantic P | NBV PSNR |
+Pearson per experiment (full numbers in `scoring/scores_test.json` for the reference and `redteam/hardening/summary.md` for the others):
+
+| entry | colour | depth | splat colour | splat depth | splat semantic | NBV PSNR (dB) |
 |---|---|---|---|---|---|---|
-| reference method | see `scoring/scores_test.json` | | | | | |
+| reference method (`ours_moments`) | 0.664 | 0.682 | 0.752 | 0.536 | 0.222 | 17.09 |
+| `_render_gradient` (image gradient of the render) | 0.571 | 0.565 | 0.683 | 0.313 | 0.292 | 17.06 |
+| `_opacity_entropy` (entropy of accumulated opacity) | 0.475 | 0.644 | -0.333 | 0.429 | 0.115 | 15.93 |
 | `_random` (uniform noise) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 16.55 |
 
-Random NBV selection averages 16.58 dB on the hidden NBV scenes; always picking the best candidate would give 17.49 dB. See `scoring/scores.json` for the baselines on the training scenes.
+On the hidden NBV scenes a random choice averages 16.58 dB, the worst candidate 15.72 dB and the best candidate 17.49 dB. `scoring/scores.json` has the same baselines on the training scenes.
