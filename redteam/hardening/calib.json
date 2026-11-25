@@ -43,5 +43,12 @@
     -0.4096404014572052,
     0.037785824630134024,
     0.023905919552488542
-  ]
+  ],
+  "_select": {
+    "voxel:color": true,
+    "voxel:depth": true,
+    "gaussian:color": false,
+    "gaussian:depth": true,
+    "gaussian:semantic": true
+  }
 }

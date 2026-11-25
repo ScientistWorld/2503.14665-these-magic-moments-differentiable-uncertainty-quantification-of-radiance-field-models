@@ -1,0 +1,6 @@
+[test] running ours_moments
+[test] running v_calib
+[test] running v_select
+[test] ours_moments: ok
+[test] v_calib: ok
+[test] v_select: ok

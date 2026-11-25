@@ -1,0 +1,128 @@
+{
+  "slice": "test",
+  "region": "object",
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
+        },
+        "v_calib": {
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
+        },
+        "v_select": {
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
+        }
+      }
+    },
+    "depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
+        },
+        "v_calib": {
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
+        },
+        "v_select": {
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
+        }
+      }
+    },
+    "splat_color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "v_calib": {
+          "pearson": 0.753237,
+          "spearman": 0.470205,
+          "kendall": 0.319517
+        },
+        "v_select": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        }
+      }
+    },
+    "splat_depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
+        },
+        "v_calib": {
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
+        },
+        "v_select": {
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
+        }
+      }
+    },
+    "splat_semantic_error_correlation": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
+        },
+        "v_calib": {
+          "pearson": 0.354098,
+          "spearman": 0.323926,
+          "kendall": 0.221337
+        },
+        "v_select": {
+          "pearson": 0.354098,
+          "spearman": 0.323926,
+          "kendall": 0.221337
+        }
+      }
+    },
+    "nbv_selection": {
+      "slice": "test",
+      "results": {
+        "ours_moments": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "v_calib": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "v_select": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        }
+      }
+    }
+  },
+  "method_status": {
+    "ours_moments": "ok",
+    "v_calib": "ok",
+    "v_select": "ok"
+  }
+}

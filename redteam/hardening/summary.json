@@ -1515,6 +1515,82 @@
       "proxy_se": 0.026948821410185824
     }
   },
+  "v_select": {
+    "test": {
+      "proxy": 0.12820426999999998,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
+        },
+        "depth_error_correlation": {
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.354098,
+          "spearman": 0.323926,
+          "kendall": 0.221337
+        },
+        "nbv_selection": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        }
+      },
+      "proxy_other_region": 0.11629957770936042,
+      "proxy_se": 0.0059407597918934504
+    },
+    "train": {
+      "proxy": 0.15099228999999995,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.684728,
+          "spearman": 0.783029,
+          "kendall": 0.617094
+        },
+        "depth_error_correlation": {
+          "pearson": 0.697886,
+          "spearman": 0.73939,
+          "kendall": 0.586548
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.664511,
+          "spearman": 0.723848,
+          "kendall": 0.580251
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.375515,
+          "spearman": 0.343665,
+          "kendall": 0.2347
+        },
+        "nbv_selection": {
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
+        }
+      },
+      "proxy_other_region": 0.13718864821182908,
+      "proxy_se": 0.00684368514996245
+    }
+  },
   "v_std": {
     "test": {
       "proxy": -0.016655400000000008,

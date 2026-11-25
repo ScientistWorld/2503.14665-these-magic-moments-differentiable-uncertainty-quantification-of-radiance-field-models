@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Full build of train (12 corr + 8 NBV) and hidden-test (20 corr + 16 NBV) scenes with trained voxel/3DGS models, hardening checks (variants, brute force, rules, shortcuts) through train and hidden test, reference reproduction, validate.py"
+notes: "Round-2 hardening check (v_select / v_calib through train slice and hidden test), reference reproduction from committed scenes, validate.py"

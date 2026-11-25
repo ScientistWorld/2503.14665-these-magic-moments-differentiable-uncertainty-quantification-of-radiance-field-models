@@ -4,6 +4,7 @@ Proxy = sum_exp weight * sum_metric |coef| * improvement (no spread normalisatio
 
 | method | status (test) | proxy test | SE | proxy test (full image) | proxy train | col P | dep P | s.col P | s.dep P | s.sem P | nbv psnr | nbv q |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v_select | ok | +0.128 | 0.006 | +0.116 | +0.151 | 0.683 | 0.717 | 0.752 | 0.688 | 0.354 | 17.086 | 0.753 |
 | r_farthest_nbv | ok | +0.006 | 0.041 | +0.006 | -0.139 | 0.664 | 0.682 | 0.752 | 0.536 | 0.208 | 17.117 | 0.749 |
 | ours_moments | ok | +0.000 | 0.000 | +0.000 | +0.000 | 0.664 | 0.682 | 0.752 | 0.536 | 0.208 | 17.086 | 0.753 |
 | s_data_gt | ok | +0.000 | 0.000 | -0.000 | +0.764 | 0.664 | 0.682 | 0.752 | 0.536 | 0.208 | 17.086 | 0.753 |

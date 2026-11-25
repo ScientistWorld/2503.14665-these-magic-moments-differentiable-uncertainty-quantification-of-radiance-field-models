@@ -1,0 +1,6 @@
+[train] running ours_moments
+[train] running v_calib
+[train] running v_select
+[train] ours_moments: ok
+[train] v_calib: ok
+[train] v_select: ok

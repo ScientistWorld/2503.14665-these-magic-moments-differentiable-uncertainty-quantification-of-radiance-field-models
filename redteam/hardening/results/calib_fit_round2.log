@@ -1,0 +1,10 @@
+voxel:color [0.0002, 0.2131, 0.9328, -0.1053, 0.55, 0.0222, 0.1431]
+voxel:depth [-0.0027, -0.0511, 0.5537, -0.0511, 1.5395, 0.0326, 0.3198]
+gaussian:color [-0.0093, 0.2251, 0.7432, 0.0519, -0.1808, 0.001, -0.1522]
+gaussian:depth [-0.568, 0.7688, -0.1049, 0.7688, -2.0074, 0.3654, -0.3191]
+gaussian:semantic [0.3806, 0.0007, 0.0141, 0.0114, -0.4096, 0.0378, 0.0239]
+voxel:color: train composite calib 1.665 vs variance 1.359 -> calib
+voxel:depth: train composite calib 1.626 vs variance 1.415 -> calib
+gaussian:color: train composite calib 1.330 vs variance 1.993 -> variance
+gaussian:depth: train composite calib 1.577 vs variance 1.284 -> calib
+gaussian:semantic: train composite calib 0.780 vs variance 0.486 -> calib
