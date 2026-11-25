@@ -1,25 +1,27 @@
 # Experiment Overview
 
+All experiments are scored by the hidden test on held-out scenes the method never sees; the train slice runs the same procedure on public scenes.
+
 ## color_error_correlation
 
-Tests whether the submitted system's uncertainty estimates identify inaccurate color-rendered pixels on held-out views. The purpose is to measure whether high uncertainty corresponds to high color error under fixed scene, camera, and rendering conditions.
+Does the method's per-pixel uncertainty identify where a volumetric (voxel-grid, ray-marched) radiance field renders the wrong colour on novel views? Measured by per-image Pearson, Spearman and Kendall correlation between the uncertainty map and the model's actual colour error, over the region where the scene is visible.
 
 ## depth_error_correlation
 
-Tests whether the submitted system's uncertainty estimates identify inaccurate depth-rendered pixels on held-out views. This checks whether the uncertainty signal applies beyond RGB appearance and remains meaningful for geometry-related predictions.
-
-## splat_depth_error_correlation
-
-Tests whether the submitted system's uncertainty estimates identify inaccurate depth-rendered pixels on the projected-splat benchmark. This checks geometry-related uncertainty under fixed primitive, camera, and held-out target conditions.
+The same question for the volumetric model's rendered depth: geometry errors (misplaced surfaces, floaters, boundaries where foreground and background mix) rather than appearance.
 
 ## splat_color_error_correlation
 
-Tests whether the submitted system's uncertainty estimates identify inaccurate color-rendered pixels on the projected-splat benchmark. This checks appearance uncertainty under fixed primitive, camera, and held-out target conditions.
+Colour-error correlation for a 3D Gaussian splatting model of the same scenes. Establishes that the uncertainty signal works for a rasterised, explicitly alpha-composited model family, not only for ray-marched volumes.
+
+## splat_depth_error_correlation
+
+Depth-error correlation for the Gaussian model.
 
 ## splat_semantic_error_correlation
 
-Tests whether the submitted system's uncertainty estimates identify inaccurate semantic-feature rendered pixels on the projected-splat benchmark. This checks whether uncertainty remains useful for non-RGB feature fields under fixed primitive, camera, and held-out target conditions.
+Whether uncertainty generalises to non-RGB rendered features: correlation with the error of rendered semantic feature vectors, whose labels are themselves noisy and view-dependent. Scored where the ground-truth ray hits the scene. Expected to be much weaker than colour or depth.
 
 ## nbv_selection
 
-Tests whether the uncertainty signal is useful for selecting additional camera views. The current controlled proxy compares the selected candidate view against an oracle candidate under a fixed candidate pool; it does not rerun the full paper protocol with retraining and PSNR/SSIM/LPIPS.
+Whether the uncertainty signal is useful downstream: from a model trained on a few clustered views, choose which of 8 candidate views to acquire; the benchmark adds the chosen view, continues training, and measures PSNR on held-out evaluation views. Compares the selection against the candidate pool's worst, average (random choice) and best outcomes.

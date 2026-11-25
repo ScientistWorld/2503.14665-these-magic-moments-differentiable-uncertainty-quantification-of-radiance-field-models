@@ -1,6 +1,12 @@
 {
   "slice": "test",
-  "region": "object",
+  "region": {
+    "color_error_correlation": "object",
+    "depth_error_correlation": "object",
+    "splat_color_error_correlation": "object",
+    "splat_depth_error_correlation": "object",
+    "splat_semantic_error_correlation": "foreground"
+  },
   "experiments": {
     "color_error_correlation": {
       "slice": "test",
@@ -46,9 +52,9 @@
       "slice": "test",
       "results": {
         "ours_moments": {
-          "pearson": 0.207622,
-          "spearman": 0.231546,
-          "kendall": 0.156714
+          "pearson": 0.221996,
+          "spearman": 0.204612,
+          "kendall": 0.13887
         }
       }
     },

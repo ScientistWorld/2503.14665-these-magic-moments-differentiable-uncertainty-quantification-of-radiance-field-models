@@ -1,0 +1,374 @@
+{
+  "slice": "test",
+  "region": {
+    "color_error_correlation": "object",
+    "depth_error_correlation": "object",
+    "splat_color_error_correlation": "object",
+    "splat_depth_error_correlation": "object",
+    "splat_semantic_error_correlation": "foreground"
+  },
+  "experiments": {
+    "color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "pearson": 0.474722,
+          "spearman": 0.049962,
+          "kendall": 0.067774
+        },
+        "_random": {
+          "pearson": 0.000978,
+          "spearman": 0.002947,
+          "kendall": 0.001936
+        },
+        "_render_gradient": {
+          "pearson": 0.571098,
+          "spearman": 0.704135,
+          "kendall": 0.517074
+        },
+        "ours_moments": {
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
+        },
+        "v_calib": {
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
+        },
+        "v_cond": {
+          "pearson": 0.166615,
+          "spearman": 0.102794,
+          "kendall": 0.070588
+        },
+        "v_select": {
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
+        },
+        "v_std": {
+          "pearson": 0.65584,
+          "spearman": 0.59107,
+          "kendall": 0.44537
+        },
+        "w_coarse": {
+          "pearson": 0.427796,
+          "spearman": 0.424035,
+          "kendall": 0.313821
+        },
+        "w_noise": {
+          "pearson": 0.401315,
+          "spearman": 0.48981,
+          "kendall": 0.342334
+        },
+        "w_notrans": {
+          "pearson": 0.623948,
+          "spearman": 0.633164,
+          "kendall": 0.482688
+        }
+      }
+    },
+    "depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "pearson": 0.644497,
+          "spearman": 0.51896,
+          "kendall": 0.427929
+        },
+        "_random": {
+          "pearson": -0.003863,
+          "spearman": -0.002868,
+          "kendall": -0.001948
+        },
+        "_render_gradient": {
+          "pearson": 0.565068,
+          "spearman": 0.525923,
+          "kendall": 0.368616
+        },
+        "ours_moments": {
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
+        },
+        "v_calib": {
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
+        },
+        "v_cond": {
+          "pearson": -0.179858,
+          "spearman": 0.136051,
+          "kendall": 0.069889
+        },
+        "v_select": {
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
+        },
+        "v_std": {
+          "pearson": 0.637799,
+          "spearman": 0.609361,
+          "kendall": 0.474998
+        },
+        "w_coarse": {
+          "pearson": 0.487305,
+          "spearman": 0.523645,
+          "kendall": 0.392433
+        },
+        "w_noise": {
+          "pearson": 0.399987,
+          "spearman": 0.522457,
+          "kendall": 0.366623
+        },
+        "w_notrans": {
+          "pearson": 0.618952,
+          "spearman": 0.482988,
+          "kendall": 0.376359
+        }
+      }
+    },
+    "splat_color_error_correlation": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "pearson": -0.332595,
+          "spearman": -0.112592,
+          "kendall": -0.027923
+        },
+        "_random": {
+          "pearson": -0.001524,
+          "spearman": -0.0008,
+          "kendall": -0.000542
+        },
+        "_render_gradient": {
+          "pearson": 0.682841,
+          "spearman": 0.862308,
+          "kendall": 0.685451
+        },
+        "ours_moments": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "v_calib": {
+          "pearson": 0.753237,
+          "spearman": 0.470205,
+          "kendall": 0.319517
+        },
+        "v_cond": {
+          "pearson": 0.744629,
+          "spearman": 0.894454,
+          "kendall": 0.731738
+        },
+        "v_select": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "v_std": {
+          "pearson": 0.719242,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "w_coarse": {
+          "pearson": 0.750888,
+          "spearman": 0.665353,
+          "kendall": 0.503157
+        },
+        "w_noise": {
+          "pearson": 0.441738,
+          "spearman": 0.90604,
+          "kendall": 0.738205
+        },
+        "w_notrans": {
+          "pearson": 0.75234,
+          "spearman": 0.955219,
+          "kendall": 0.824471
+        }
+      }
+    },
+    "splat_depth_error_correlation": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "pearson": 0.429007,
+          "spearman": 0.65276,
+          "kendall": 0.550532
+        },
+        "_random": {
+          "pearson": 0.000662,
+          "spearman": 0.000143,
+          "kendall": 0.000102
+        },
+        "_render_gradient": {
+          "pearson": 0.312736,
+          "spearman": 0.432951,
+          "kendall": 0.307593
+        },
+        "ours_moments": {
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
+        },
+        "v_calib": {
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
+        },
+        "v_cond": {
+          "pearson": 0.133935,
+          "spearman": 0.306036,
+          "kendall": 0.206672
+        },
+        "v_select": {
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
+        },
+        "v_std": {
+          "pearson": 0.529123,
+          "spearman": 0.715204,
+          "kendall": 0.588385
+        },
+        "w_coarse": {
+          "pearson": 0.597857,
+          "spearman": 0.735523,
+          "kendall": 0.586622
+        },
+        "w_noise": {
+          "pearson": 0.198375,
+          "spearman": 0.451583,
+          "kendall": 0.314982
+        },
+        "w_notrans": {
+          "pearson": 0.414766,
+          "spearman": 0.616389,
+          "kendall": 0.496616
+        }
+      }
+    },
+    "splat_semantic_error_correlation": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "pearson": 0.115132,
+          "spearman": 0.054191,
+          "kendall": 0.03642
+        },
+        "_random": {
+          "pearson": -0.001793,
+          "spearman": -0.002096,
+          "kendall": -0.001314
+        },
+        "_render_gradient": {
+          "pearson": 0.291643,
+          "spearman": 0.220721,
+          "kendall": 0.148273
+        },
+        "ours_moments": {
+          "pearson": 0.221996,
+          "spearman": 0.204612,
+          "kendall": 0.13887
+        },
+        "v_calib": {
+          "pearson": 0.176972,
+          "spearman": 0.172541,
+          "kendall": 0.116594
+        },
+        "v_cond": {
+          "pearson": 0.242357,
+          "spearman": 0.213438,
+          "kendall": 0.144965
+        },
+        "v_select": {
+          "pearson": 0.221996,
+          "spearman": 0.204612,
+          "kendall": 0.13887
+        },
+        "v_std": {
+          "pearson": 0.213063,
+          "spearman": 0.204612,
+          "kendall": 0.13887
+        },
+        "w_coarse": {
+          "pearson": 0.254998,
+          "spearman": 0.252647,
+          "kendall": 0.170412
+        },
+        "w_noise": {
+          "pearson": 0.066006,
+          "spearman": 0.088518,
+          "kendall": 0.059216
+        },
+        "w_notrans": {
+          "pearson": 0.167204,
+          "spearman": 0.133212,
+          "kendall": 0.089199
+        }
+      }
+    },
+    "nbv_selection": {
+      "slice": "test",
+      "results": {
+        "_opacity_entropy": {
+          "psnr": 15.926803,
+          "nbv_quality": 0.118398
+        },
+        "_random": {
+          "psnr": 16.548767,
+          "nbv_quality": 0.487947
+        },
+        "_render_gradient": {
+          "psnr": 17.063089,
+          "nbv_quality": 0.752633
+        },
+        "ours_moments": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "v_calib": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "v_cond": {
+          "psnr": 16.838445,
+          "nbv_quality": 0.651783
+        },
+        "v_select": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "v_std": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        },
+        "w_coarse": {
+          "psnr": 17.058687,
+          "nbv_quality": 0.742083
+        },
+        "w_noise": {
+          "psnr": 16.845876,
+          "nbv_quality": 0.649936
+        },
+        "w_notrans": {
+          "psnr": 17.153833,
+          "nbv_quality": 0.794417
+        }
+      }
+    }
+  },
+  "method_status": {
+    "_opacity_entropy": "ok",
+    "_random": "ok",
+    "_render_gradient": "ok",
+    "ours_moments": "ok",
+    "v_calib": "ok",
+    "v_cond": "ok",
+    "v_select": "ok",
+    "v_std": "ok",
+    "w_coarse": "ok",
+    "w_noise": "ok",
+    "w_notrans": "ok"
+  }
+}

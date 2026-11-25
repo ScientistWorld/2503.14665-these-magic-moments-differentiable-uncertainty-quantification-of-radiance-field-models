@@ -1,6 +1,12 @@
 {
   "slice": "train",
-  "region": "object",
+  "region": {
+    "color_error_correlation": "object",
+    "depth_error_correlation": "object",
+    "splat_color_error_correlation": "object",
+    "splat_depth_error_correlation": "object",
+    "splat_semantic_error_correlation": "foreground"
+  },
   "experiments": {
     "color_error_correlation": {
       "slice": "train",
@@ -106,24 +112,24 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.207251,
-          "spearman": 0.23767,
-          "kendall": 0.160871
+          "pearson": 0.145883,
+          "spearman": 0.144445,
+          "kendall": 0.098811
         },
         "_opacity_entropy": {
-          "pearson": -0.14803,
-          "spearman": -0.031312,
-          "kendall": -0.017569
+          "pearson": 0.060155,
+          "spearman": -0.002371,
+          "kendall": -0.001814
         },
         "_random": {
-          "pearson": 0.001667,
-          "spearman": 0.0,
-          "kendall": 7e-06
+          "pearson": 0.009173,
+          "spearman": 0.006111,
+          "kendall": 0.004041
         },
         "_render_gradient": {
-          "pearson": 0.333675,
-          "spearman": 0.249528,
-          "kendall": 0.168877
+          "pearson": 0.238446,
+          "spearman": 0.191501,
+          "kendall": 0.129046
         }
       }
     },

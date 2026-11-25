@@ -1,56 +1,25 @@
 # Evaluation Targets
 
-The intended `scores.json` experiments for this reproduction are exactly:
+The scored experiments (keys of `scoring/reference.json`, `scores_train.json`, `scores_test.json`) are exactly:
 
-- `color_error_correlation`
-- `depth_error_correlation`
-- `splat_color_error_correlation`
-- `splat_depth_error_correlation`
-- `splat_semantic_error_correlation`
-- `nbv_selection`
+| experiment | weight | metrics (coefficient) | paper result it reproduces |
+|---|---|---|---|
+| `splat_color_error_correlation` | 0.25 | pearson (1.0), spearman (0.7), kendall (0.7) | Table 1 (3DGS colour) |
+| `splat_depth_error_correlation` | 0.15 | pearson, spearman, kendall | Table 2 (3DGS depth) |
+| `splat_semantic_error_correlation` | 0.10 | pearson, spearman, kendall | Table 3 (semantic features) |
+| `color_error_correlation` | 0.15 | pearson, spearman, kendall | Eq. 5-6 NeRF-style model, Table 1 protocol |
+| `depth_error_correlation` | 0.15 | pearson, spearman, kendall | Eq. 5-6 NeRF-style model, Table 2 protocol |
+| `nbv_selection` | 0.20 | psnr (1.0), nbv_quality (0.5) | Table 4 (NBV, PSNR after adding the view) |
 
-The proposed-method reference values are paper-reported targets where the same metric appears in the paper, with notes in `reference.json` for controlled proxy metrics that do not have direct paper-table values. Local opacity-entropy and random baselines are written as diagnostic underscore-prefixed entries in `scores.json`; they are not included in `reference.json` because they are controlled-benchmark baselines rather than paper-reported rows.
+All metrics are higher-is-better. How to run: register a method as `scripts/methods/<name>.sh` (contract in `briefing/evaluation.md`), then `bash scripts/evaluate_train.sh` (public scenes) and `bash scripts/evaluate_test.sh` (hidden test).
 
-The compact volumetric semantic diagnostic is implemented but is not part of the official scored target set because it does not match the paper's semantic-correlation magnitude. Future agents may add it only if they also update `reference.json`, `scores.json`, and this target list consistently.
+## Benefit and constraint
 
-## Primary: color_error_correlation
+- **Benefit:** correlation of the uncertainty with the actual rendering error (five experiments) and the reconstruction quality reached by uncertainty-guided view selection (`nbv_selection`).
+- **Constraints (enforced by the evaluator, not traded off):** the error is measured against the given model's own standard render, computed by the evaluator, so uncertainty cannot be bought by changing the render; the method sees no ground truth and no images, only the trained model and camera poses; every registered method must produce valid finite outputs for every scene or it is scored as a failed run with the worst value of every metric; the NBV view budget (one view) and the candidate pool are fixed by the benchmark.
 
-Tests whether a rendered per-pixel uncertainty image identifies where held-out color renders are wrong.
+## Not scored
 
-- **Metric**: Pearson, Spearman, and Kendall correlation between color uncertainty and color rendering error; higher is better.
-- **How to run**: produce color uncertainty and color predictions for the fixed held-out views, then run `scripts/evaluate.sh` to score the method outputs.
-
-## Primary: depth_error_correlation
-
-Tests whether a rendered per-pixel uncertainty image identifies where held-out depth renders are wrong.
-
-- **Metric**: Pearson, Spearman, and Kendall correlation between depth uncertainty and depth rendering error; higher is better.
-- **How to run**: produce depth uncertainty and depth predictions for the fixed held-out views, then run `scripts/evaluate.sh` to score the method outputs.
-
-## Secondary: splat_depth_error_correlation
-
-Tests whether uncertainty estimates identify inaccurate depth-rendered pixels in a fixed projected-splat scene.
-
-- **Metric**: Pearson, Spearman, and Kendall correlation between depth uncertainty and depth rendering error; higher is better.
-- **How to run**: produce depth uncertainty and depth predictions for the fixed projected-splat views, then run `scripts/evaluate.sh`.
-
-## Secondary: splat_color_error_correlation
-
-Tests whether uncertainty estimates identify inaccurate color-rendered pixels in the fixed projected-splat scene.
-
-- **Metric**: Pearson, Spearman, and Kendall correlation between color uncertainty and color rendering error; higher is better.
-- **How to run**: produce color uncertainty and color predictions for the fixed projected-splat views, then run `scripts/evaluate.sh`.
-
-## Secondary: splat_semantic_error_correlation
-
-Tests whether uncertainty estimates identify inaccurate semantic-feature rendered pixels in the fixed projected-splat scene.
-
-- **Metric**: Pearson, Spearman, and Kendall correlation between semantic uncertainty and semantic-feature rendering error; higher is better.
-- **How to run**: produce semantic-feature uncertainty and predictions for the fixed projected-splat views, then run `scripts/evaluate.sh`.
-
-## Constraint: nbv_selection
-
-Tests whether uncertainty is useful for active data acquisition rather than only correlating with already-observed errors.
-
-- **Metric**: `nbv_quality` is higher-is-better and `selection_regret` is lower-is-better.
-- **How to run**: use the fixed candidate-view pool, select the view according to the submitted uncertainty signal, and run `scripts/evaluate.sh`.
+- Uncertainty rendering time (paper Tables 1-2, "Time [ms]") — hardware-dependent.
+- Active ray sampling during NeRF training (paper Sec. 4.3, Figs. 4, 6, 7) — it requires retraining per method, which the hidden test does not do.
+- SSIM/LPIPS after NBV (paper Table 4) — PSNR only.

@@ -2,20 +2,19 @@
 
 ## Research Problem
 
-This benchmark studies uncertainty quantification for radiance-field rendering. The central question is how to estimate, from a radiance-field scene representation and camera view, which rendered pixels and candidate views are likely to be unreliable or informative before held-out ground truth is observed.
+Per-pixel uncertainty for radiance-field renders: given a trained volumetric or Gaussian-splatting model and a camera, predict where the model's rendered colour, depth and semantic features are wrong, and use that to decide which new view to acquire.
 
-## Core Contribution
+## Core Contribution Being Tested
 
-The paper's contribution is direct rendered-output uncertainty for radiance fields, with uncertainty evaluated by correlation to actual rendering error and by downstream next-best-view selection. Improvements should stay focused on uncertainty signals tied to radiance-field rendering and active view acquisition.
+The benchmark rewards uncertainty that is (a) computed from the trained model itself without ground truth, (b) applicable to both model families and to every rendered quantity, and (c) predictive of the model's actual errors on novel views, both per pixel and when aggregated to choose the next view.
 
 ## Approach Scope
 
-Scientists may improve how uncertainty is computed, aggregated across pixels, calibrated across color, depth, and semantic features, or converted into next-best-view scores. They may change numerical stabilization, normalization, uncertainty aggregation, candidate scoring, or the controlled volumetric and projected-splat radiance-field implementations as long as the work remains in the same problem family: rendered uncertainty for radiance-field outputs.
+In scope: how uncertainty is derived from the model's rendering process or parameters; how different rendered quantities' uncertainties inform each other; calibration learned on the public training scenes; aggregation of per-pixel uncertainty into view scores; information-theoretic or sensitivity-based uncertainty over the training poses; numerical choices (sampling, normalisation, transforms of the uncertainty).
 
 ## Out of Bounds
 
-- Replacing the task with a generic image-quality predictor that does not operate on the radiance-field rendering process.
-- Selecting views using held-out reconstruction error or any other oracle signal unavailable at acquisition time.
-- Beating the benchmark by adding more training views, extra scenes, larger render resolution, larger sample budgets, or external supervision.
-- Optimizing only final reconstruction quality while ignoring whether the uncertainty signal correlates with color, depth, and semantic-feature error.
-- Switching to a different active-acquisition problem where the reported uncertainty/error correlations are no longer meaningful.
+- Using held-out ground truth, the hidden test's assets or the scene generator to compute the error directly.
+- Retraining or replacing the given model (the score is about this model's errors).
+- Position priors or other signals that ignore the model (they score near zero here).
+- Claiming improvements through runtime, hardware or extra views.

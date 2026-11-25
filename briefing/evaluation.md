@@ -1,37 +1,73 @@
 # Evaluation
 
+## How a method is run and scored
+
+Every method is a script registered as `scripts/methods/<name>.sh`; it is scored as entry `<name>`. The evaluators call
+
+```bash
+bash scripts/methods/<name>.sh INPUT_DIR OUTPUT_DIR
+```
+
+`INPUT_DIR` holds one `<scene>.npz` per (scene, model). The method must write `OUTPUT_DIR/<scene>.npz` (plain numeric arrays, no pickles) for **every** input file.
+
+Input keys (see `data/scene_model.py` for how a stored model renders):
+
+| key | meaning |
+|---|---|
+| `task` | `"correlation"` or `"nbv"` |
+| `field_type` | `"voxel"` or `"gaussian"` |
+| `img_size`, `focal`, `near`, `far`, `n_samples`, `bg_color`, `bg_semantic` | render settings (pinhole camera, OpenCV axes, rays with camera-z = 1) |
+| `voxel_sigma` [R,R,R] (float16), `voxel_rgb` [R,R,R,3] (uint8), `bbox_min`, `bbox_max` | voxel model: density and colour on a lattice over the bounding cube, trilinearly interpolated |
+| `gs_means`, `gs_scales`, `gs_quats` (w,x,y,z), `gs_opacities`, `gs_rgb`, `gs_semantic` | Gaussian model |
+| `train_c2w` [K,4,4] | camera-to-world poses of the views the model was trained on |
+| `query_c2w` [Q,4,4] | (correlation) views to produce uncertainty for |
+| `candidate_c2w` [M,4,4] | (nbv) candidate views |
+
+Outputs:
+
+- `task == "correlation"`: `color_uncertainty`, `depth_uncertainty` of shape [Q, 64, 64] (one map per query view; row = image y), plus `semantic_uncertainty` for Gaussian models. Larger = less trustworthy.
+- `task == "nbv"`: `view_scores` of shape [M]; the highest-scoring candidate is acquired. Exact ties are resolved by averaging over the tied candidates.
+
+A method that exits non-zero, misses an output file, writes a wrong shape, a non-numeric or a non-finite value is a **failed run**: it receives the worst value of every metric of every experiment (correlations -1, NBV PSNR of the worst candidate, NBV quality 0).
+
+## Errors
+
+The evaluator renders each model itself with its standard renderer (`render_mean` in `data/scene_model.py`) and compares with ground truth rendered from the scene description:
+
+- colour error: Euclidean norm of the RGB difference per pixel;
+- depth error: absolute z-depth difference (background = far plane);
+- semantic error: Euclidean norm of the 8-D feature difference.
+
+The method cannot change the render it is judged against.
+
 ## Metrics
 
-The benchmark evaluates uncertainty quality and downstream utility.
+Correlation experiments (`color_error_correlation`, `depth_error_correlation`, `splat_color_error_correlation`, `splat_depth_error_correlation`, `splat_semantic_error_correlation`), computed per query image and averaged over all images:
 
-- **Pearson correlation (`pearson`)**: linear correlation between per-pixel uncertainty and per-pixel rendering error. Higher is better.
-- **Spearman correlation (`spearman`)**: rank correlation between uncertainty and rendering error. Higher is better.
-- **Kendall correlation (`kendall`)**: rank-order agreement between uncertainty and rendering error. Higher is better.
-- **Top-decile error lift (`top_decile_error_lift`)**: mean rendering error inside the highest-uncertainty decile divided by overall mean error. Higher is better.
-- **Bottom-decile error ratio (`bottom_decile_error_ratio`)**: mean rendering error inside the lowest-uncertainty decile divided by overall mean error. Lower is better.
-- **Next-best-view quality (`nbv_quality`)**: normalized value of the selected candidate view relative to the oracle candidate under the fixed candidate pool. Higher is better.
-- **Selection regret (`selection_regret`)**: oracle candidate value minus selected candidate value. Lower is better.
-- **Oracle hit (`oracle_hit`)** and **selected rank percentile (`selected_rank_percentile`)**: whether the selected candidate exactly matches the oracle and how highly it ranks among candidates. Higher is better.
+- **pearson** — Pearson correlation between uncertainty and error (coefficient 1.0);
+- **spearman** — Spearman rank correlation, average ranks for ties (0.7);
+- **kendall** — Kendall tau-b (0.7).
 
-The original paper also reports image-quality metrics after full next-best-view retraining and uncertainty-rendering latency. This workspace uses a lightweight fixed-candidate proxy for next-best-view utility and does not score wall-clock latency because runtimes are hardware-dependent; comparisons should instead keep the candidate set, render resolution, and scene scale fixed.
+A constant uncertainty map scores 0 on an image. Pixels scored: for colour and depth, the *object region* — pixels where the ground truth or the model shows the scene (model opacity > 0.05), dilated by 2 px, so the empty background far from the scene is not scored; for semantic features, pixels whose ground-truth ray hits the scene.
 
-## Baselines and Targets
+`nbv_selection`, per NBV scene then averaged:
 
-This scaled reproduction focuses on four intended score experiments:
+- **psnr** — PSNR (dB) on 8 held-out evaluation views of the model after adding the selected candidate view and continuing training (1.0);
+- **nbv_quality** — (selected - worst candidate) / (best - worst candidate) in PSNR (0.5).
 
-- `color_error_correlation`: uncertainty should correlate with held-out color-rendering error.
-- `depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error.
-- `splat_color_error_correlation`: uncertainty should correlate with held-out color-rendering error in the fixed projected-primitive benchmark.
-- `splat_depth_error_correlation`: uncertainty should correlate with held-out depth-rendering error in the fixed projected-primitive benchmark.
-- `splat_semantic_error_correlation`: uncertainty should correlate with held-out semantic-feature rendering error in the fixed projected-primitive benchmark.
-- `nbv_selection`: uncertainty-guided view selection should improve final rendered image quality.
+All metrics are higher-is-better. The PSNR obtained by adding each candidate is precomputed by the benchmark.
 
-`scoring/reference.json` records paper-reported correlation values where the metric exists directly in the paper. Metrics introduced by this controlled benchmark, such as decile lift and normalized next-best-view quality, include notes in `reference.json` explaining the proxy.
+## Train slice and hidden test
 
-## Evaluation Protocol
+- `bash scripts/evaluate_train.sh` runs every registered method on the 12 public training scenes and 8 public NBV scenes in `data/assets/train/` and writes `scoring/scores_train.json`. Ground truth of these scenes is public (`data/assets.py` renders it) — use it to develop and calibrate.
+- `bash scripts/evaluate_test.sh` (no arguments) is the hidden test: the same procedure on 20 held-out scenes and 16 held-out NBV scenes that exist only in `eval/test/`. It writes `scoring/scores_test.json`. The held-out scenes are drawn from the same scene distribution as the training scenes.
+- `bash scripts/evaluate.sh` scores the registered methods together with the diagnostic baselines (`scripts/baselines/`) on the training scenes into `scoring/scores.json`.
 
-For error-correlation experiments, render held-out views from the evaluated radiance-field model, compute per-pixel absolute or vector-norm rendering error against held-out ground truth, and compute Pearson, Spearman, and Kendall correlations between the error image and the corresponding uncertainty image. The same camera poses, scene state, image resolution, masking rules, and preprocessing must be used for every compared method.
+## Reference and baselines (hidden test)
 
-For next-best-view evaluation, score the fixed candidate-view pool using only information available before held-out targets are observed. The evaluator compares the selected candidate with an oracle candidate defined from held-out value under the same scene, candidate set, and masking rules. Candidate views and held-out test views must not be changed between methods.
+| entry | colour P | depth P | splat colour P | splat depth P | splat semantic P | NBV PSNR |
+|---|---|---|---|---|---|---|
+| reference method | see `scoring/scores_test.json` | | | | | |
+| `_random` (uniform noise) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 16.55 |
 
-The controlled reproduction may use a smaller synthetic volumetric benchmark than the paper's full Blender, Mip360, and TUM settings, but it must remain non-trivial: a random or uninformed uncertainty baseline should leave clear room for improvement on correlation and next-best-view selection.
+Random NBV selection averages 16.58 dB on the hidden NBV scenes; always picking the best candidate would give 17.49 dB. See `scoring/scores.json` for the baselines on the training scenes.

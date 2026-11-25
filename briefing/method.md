@@ -2,23 +2,22 @@
 
 ## Key Contribution
 
-The paper interprets radiance-field rendering as a probabilistic process and computes differentiable higher-order moments of rendered quantities directly from the same compositing weights used for standard rendering. The second central moment, or variance, is used as a per-pixel uncertainty estimate for color, depth, and semantic outputs without training an extra uncertainty model.
+The paper ("These Magic Moments", 2503.14665) reads the radiance-field rendering equation as the expectation of a random variable: a ray terminates on a particle with probability density sigma(r(s)) T(s), and the rendered colour/depth/semantic feature is the expected feature of that particle. The same termination probabilities therefore give every higher moment of the rendered quantity, and the variance Var[rho] = E[rho^2] - E[rho]^2 (Eq. 4) is a per-pixel uncertainty that needs no extra training, no ensembles and no post-processing.
 
 ## Approach
 
-For a rendered feature value `rho` along a ray, the standard rendering equation is treated as the expected value of a random variable whose collision density is determined by radiance-field opacity or density. The paper computes raw moments by replacing each sample or splat feature value with `rho^j` while keeping the same transmittance and alpha-compositing weights. Variance is then computed as:
+- **NeRF-style volume rendering (Eq. 5-6):** with samples t_i along a ray, alpha_i = 1 - exp(-sigma_i delta_i), T_i = prod_{k<i} (1 - alpha_k) and w_i = T_i alpha_i, E[rho^j] = sum_i w_i rho_i^j.
+- **3D Gaussian splatting (Eq. 7-9):** Gaussians are projected, sorted by depth and alpha-composited; with per-pixel opacities alpha_i(x, d), w_i = alpha_i prod_{k<i}(1 - alpha_k) and E[rho^j] = sum_i w_i rho_i^j, with rho_i the Gaussian's colour, depth or semantic feature.
+- **Variance** from the first two raw moments; for vector features this implementation uses the total variance (sum over channels).
+- **Next-best-view (Sec. 4.2):** render the colour variance of every candidate view and pick the one with the highest mean variance (the paper's best variant, "Ours (Color Var.)").
 
-```text
-Var[rho] = E[rho^2] - E[rho]^2
-```
+## Implementation in this gym
 
-For NeRF-style volumetric rendering, the moments are accumulated over sampled points along each ray using the usual transmittance weights. For 3D Gaussian Splatting, the moments are accumulated over depth-ordered projected Gaussians using the usual alpha-compositing weights. Because the computation shares the differentiable rendering pipeline, it does not require Monte Carlo ensembles, post-hoc parameter uncertainty, or a separately trained uncertainty head.
-
-The reproduction target is a scaled controlled volumetric radiance-field benchmark that preserves this moment-rendering algorithm. The implementation should render expected color/depth and second moments from the same per-ray weights, derive pixel-wise variance, correlate variance with held-out rendering error, and use aggregated candidate-view variance for next-best-view selection.
+`method/moments.py` (registered as `scripts/methods/ours_moments.sh` through `method/predict.py`). It uses the stored model's own sample/projection code from `data/scene_model.py` and accumulates the raw moments with the compositing weights. Because the benchmark's renderer composites a background (white colour, far-plane depth, zero semantic vector) with the leftover transmittance T_final, the background enters the moments as one more termination outcome: E[rho^j] = sum_i w_i rho_i^j + T_final rho_bg^j. This keeps E[rho] equal to the standard render, as the paper's derivation requires.
 
 ## Main Claims
 
-- **Primary claim:** rendered variance from radiance-field moments is strongly correlated with actual color and depth rendering error.
-- **Primary downstream claim:** using rendered variance as a next-best-view selection criterion improves final reconstruction quality compared with uninformed or weaker uncertainty criteria.
-- **Secondary claim:** the same moment computation generalizes across rendered quantities such as color, depth, and semantics.
-- **Efficiency claim:** the uncertainty computation avoids additional training and expensive post-processing, although this workspace does not score wall-clock runtime directly.
+- Rendered variance correlates strongly with colour and depth rendering error (Tables 1-2), for both NeRF and 3DGS models.
+- The same computation generalises to semantic features, with weaker correlation because of noisy, view-dependent labels (Table 3).
+- Colour-variance NBV selection gives better reconstructions than random or Fisher-information selection (Table 4).
+- It is orders of magnitude faster than ensembles, Bayes' Rays, FisherRF or CF-NeRF (not scored here).
