@@ -1,306 +1,382 @@
 {
   "_opacity_entropy": {
     "test": {
-      "proxy": -0.12465073000000033,
+      "proxy": -1.1336980099999998,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.844603,
-          "spearman": 0.984484,
-          "kendall": 0.9291
+          "pearson": 0.474722,
+          "spearman": 0.049962,
+          "kendall": 0.067774
         },
         "depth_error_correlation": {
-          "pearson": 0.853668,
-          "spearman": 0.979239,
-          "kendall": 0.889274
+          "pearson": 0.644497,
+          "spearman": 0.51896,
+          "kendall": 0.427929
         },
         "splat_color_error_correlation": {
-          "pearson": 0.615068,
-          "spearman": 0.891457,
-          "kendall": 0.765026
+          "pearson": -0.332595,
+          "spearman": -0.112592,
+          "kendall": -0.027923
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.77049,
-          "spearman": 0.940688,
-          "kendall": 0.832004
+          "pearson": 0.429007,
+          "spearman": 0.65276,
+          "kendall": 0.550532
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.279201,
-          "spearman": 0.275217,
-          "kendall": 0.188148
+          "pearson": -0.104549,
+          "spearman": -0.004003,
+          "kendall": 0.000169
         },
         "nbv_selection": {
-          "psnr": 14.231504,
-          "nbv_quality": 0.80768
+          "psnr": 15.926803,
+          "nbv_quality": 0.118398
         }
       },
-      "proxy_object": -0.17506329133891646,
-      "proxy_se": 0.00604961363740884
+      "proxy_other_region": -1.0984312696710383,
+      "proxy_se": 0.04173535073055649
     },
     "train": {
-      "proxy": -0.10867076499999985,
+      "proxy": -1.1973187950000002,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.842972,
-          "spearman": 0.986726,
-          "kendall": 0.930735
+          "pearson": 0.472137,
+          "spearman": 0.030996,
+          "kendall": 0.052899
         },
         "depth_error_correlation": {
-          "pearson": 0.844203,
-          "spearman": 0.978462,
-          "kendall": 0.887557
+          "pearson": 0.633099,
+          "spearman": 0.529753,
+          "kendall": 0.436689
         },
         "splat_color_error_correlation": {
-          "pearson": 0.616601,
-          "spearman": 0.891865,
-          "kendall": 0.764924
+          "pearson": -0.382268,
+          "spearman": -0.154785,
+          "kendall": -0.064403
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.766691,
-          "spearman": 0.941997,
-          "kendall": 0.833922
+          "pearson": 0.359018,
+          "spearman": 0.569657,
+          "kendall": 0.468928
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.289871,
-          "spearman": 0.287996,
-          "kendall": 0.197071
+          "pearson": -0.14803,
+          "spearman": -0.031312,
+          "kendall": -0.017569
         },
         "nbv_selection": {
-          "psnr": 13.943384,
-          "nbv_quality": 0.631571
+          "psnr": 15.667062,
+          "nbv_quality": 0.15832
         }
       },
-      "proxy_object": -0.16112596418488875,
-      "proxy_se": 0.00929339039549305
+      "proxy_other_region": -1.163820382187394,
+      "proxy_se": 0.06055478313796685
     }
   },
   "_random": {
     "test": {
-      "proxy": -1.6186927750000002,
+      "proxy": -1.3248167499999994,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": -0.004449,
-          "spearman": -0.00396,
-          "kendall": -0.002633
+          "pearson": 0.000978,
+          "spearman": 0.002947,
+          "kendall": 0.001936
         },
         "depth_error_correlation": {
-          "pearson": 0.001563,
-          "spearman": 0.000516,
-          "kendall": 0.000321
+          "pearson": -0.003863,
+          "spearman": -0.002868,
+          "kendall": -0.001948
         },
         "splat_color_error_correlation": {
-          "pearson": -0.002235,
-          "spearman": 2.2e-05,
-          "kendall": 1e-06
+          "pearson": -0.001524,
+          "spearman": -0.0008,
+          "kendall": -0.000542
         },
         "splat_depth_error_correlation": {
-          "pearson": -0.000952,
-          "spearman": -0.000129,
-          "kendall": -8.7e-05
+          "pearson": 0.000662,
+          "spearman": 0.000143,
+          "kendall": 0.000102
         },
         "splat_semantic_error_correlation": {
-          "pearson": -1e-05,
-          "spearman": -0.00016,
-          "kendall": -9.7e-05
+          "pearson": 0.001495,
+          "spearman": 0.001746,
+          "kendall": 0.001163
         },
         "nbv_selection": {
-          "psnr": 14.190663,
-          "nbv_quality": 0.542448
+          "psnr": 16.548767,
+          "nbv_quality": 0.487947
         }
       },
-      "proxy_object": -1.5569960278335866,
-      "proxy_se": 0.02045018049295706
+      "proxy_other_region": -1.4266304341804499,
+      "proxy_se": 0.053516219947948904
     },
     "train": {
-      "proxy": -1.5912830149999995,
+      "proxy": -1.3602124850000004,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": -0.001449,
-          "spearman": -0.002174,
-          "kendall": -0.001417
+          "pearson": 0.001315,
+          "spearman": -0.000497,
+          "kendall": -0.000261
         },
         "depth_error_correlation": {
-          "pearson": -0.002122,
-          "spearman": -0.004875,
-          "kendall": -0.003283
+          "pearson": -0.001044,
+          "spearman": -0.00048,
+          "kendall": -0.000357
         },
         "splat_color_error_correlation": {
-          "pearson": -0.001667,
-          "spearman": -0.001729,
-          "kendall": -0.001213
+          "pearson": -0.001191,
+          "spearman": 0.000158,
+          "kendall": 0.000104
         },
         "splat_depth_error_correlation": {
-          "pearson": -0.001482,
-          "spearman": -0.002381,
-          "kendall": -0.00162
+          "pearson": -0.000412,
+          "spearman": -0.001304,
+          "kendall": -0.000879
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.000571,
-          "spearman": 0.000629,
-          "kendall": 0.000409
+          "pearson": 0.001667,
+          "spearman": 0.0,
+          "kendall": 7e-06
         },
         "nbv_selection": {
-          "psnr": 13.912626,
-          "nbv_quality": 0.487569
+          "psnr": 16.174988,
+          "nbv_quality": 0.38681
         }
       },
-      "proxy_object": -1.5257686801135792,
-      "proxy_se": 0.02899290115317822
+      "proxy_other_region": -1.467066563750135,
+      "proxy_se": 0.07715612362542353
     }
   },
   "_render_gradient": {
     "test": {
-      "proxy": -0.40029744000000034,
+      "proxy": -0.1751448349999994,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.481117,
-          "spearman": 0.66993,
-          "kendall": 0.488425
+          "pearson": 0.571098,
+          "spearman": 0.704135,
+          "kendall": 0.517074
         },
         "depth_error_correlation": {
-          "pearson": 0.339504,
-          "spearman": 0.535155,
-          "kendall": 0.37936
+          "pearson": 0.565068,
+          "spearman": 0.525923,
+          "kendall": 0.368616
         },
         "splat_color_error_correlation": {
-          "pearson": 0.735073,
-          "spearman": 0.92676,
-          "kendall": 0.778925
+          "pearson": 0.682841,
+          "spearman": 0.862308,
+          "kendall": 0.685451
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.65546,
-          "spearman": 0.835308,
-          "kendall": 0.667915
+          "pearson": 0.312736,
+          "spearman": 0.432951,
+          "kendall": 0.307593
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.544224,
-          "spearman": 0.406301,
-          "kendall": 0.277755
+          "pearson": 0.325407,
+          "spearman": 0.242125,
+          "kendall": 0.163886
         },
         "nbv_selection": {
-          "psnr": 14.229292,
-          "nbv_quality": 0.816665
+          "psnr": 17.063089,
+          "nbv_quality": 0.752633
         }
       },
-      "proxy_object": -0.49423401543150985,
-      "proxy_se": 0.013888378278144202
+      "proxy_other_region": -0.1978176101079068,
+      "proxy_se": 0.02850844297232638
     },
     "train": {
-      "proxy": -0.38185038499999974,
+      "proxy": -0.20756019499999984,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.475478,
-          "spearman": 0.664895,
-          "kendall": 0.481038
+          "pearson": 0.557303,
+          "spearman": 0.696958,
+          "kendall": 0.51108
         },
         "depth_error_correlation": {
-          "pearson": 0.338043,
-          "spearman": 0.525676,
-          "kendall": 0.370191
+          "pearson": 0.544198,
+          "spearman": 0.515209,
+          "kendall": 0.359402
         },
         "splat_color_error_correlation": {
-          "pearson": 0.729456,
-          "spearman": 0.929368,
-          "kendall": 0.783745
+          "pearson": 0.651142,
+          "spearman": 0.87031,
+          "kendall": 0.693158
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.647836,
-          "spearman": 0.836722,
-          "kendall": 0.669319
+          "pearson": 0.301698,
+          "spearman": 0.440182,
+          "kendall": 0.312597
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.557068,
-          "spearman": 0.420561,
-          "kendall": 0.287917
+          "pearson": 0.333675,
+          "spearman": 0.249528,
+          "kendall": 0.168877
         },
         "nbv_selection": {
-          "psnr": 13.940003,
-          "nbv_quality": 0.703147
+          "psnr": 16.700171,
+          "nbv_quality": 0.785461
         }
       },
-      "proxy_object": -0.47526306720600814,
-      "proxy_se": 0.012818318746162316
+      "proxy_other_region": -0.22836604858024548,
+      "proxy_se": 0.0505218734454345
     }
   },
   "bf_mc16": {
     "test": {
-      "proxy": -0.25307866,
+      "proxy": -0.19220202,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.822214,
-          "spearman": 0.847006,
-          "kendall": 0.66372
+          "pearson": 0.611936,
+          "spearman": 0.606936,
+          "kendall": 0.444496
         },
         "depth_error_correlation": {
-          "pearson": 0.603348,
-          "spearman": 0.689989,
-          "kendall": 0.498622
+          "pearson": 0.58826,
+          "spearman": 0.516463,
+          "kendall": 0.365135
         },
         "splat_color_error_correlation": {
-          "pearson": 0.739537,
-          "spearman": 0.894718,
-          "kendall": 0.743733
+          "pearson": 0.708462,
+          "spearman": 0.763874,
+          "kendall": 0.583082
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.646274,
-          "spearman": 0.83026,
-          "kendall": 0.652914
+          "pearson": 0.438779,
+          "spearman": 0.590208,
+          "kendall": 0.421622
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.522492,
-          "spearman": 0.414517,
-          "kendall": 0.295396
+          "pearson": 0.124119,
+          "spearman": 0.152054,
+          "kendall": 0.101847
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -0.2816235762737355,
-      "proxy_se": 0.0024631883746018424
+      "proxy_other_region": -0.3124102993928439,
+      "proxy_se": 0.002480505313419339
     },
     "train": {
-      "proxy": -0.249944625,
+      "proxy": -0.17797909999999995,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.822273,
-          "spearman": 0.850941,
-          "kendall": 0.667234
+          "pearson": 0.613129,
+          "spearman": 0.600054,
+          "kendall": 0.440648
         },
         "depth_error_correlation": {
-          "pearson": 0.59837,
-          "spearman": 0.689896,
-          "kendall": 0.497894
+          "pearson": 0.578208,
+          "spearman": 0.50137,
+          "kendall": 0.353917
         },
         "splat_color_error_correlation": {
-          "pearson": 0.738427,
-          "spearman": 0.896734,
-          "kendall": 0.748531
+          "pearson": 0.702652,
+          "spearman": 0.767179,
+          "kendall": 0.586192
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.647226,
-          "spearman": 0.833977,
-          "kendall": 0.658599
+          "pearson": 0.392685,
+          "spearman": 0.540854,
+          "kendall": 0.385181
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.525734,
-          "spearman": 0.42461,
-          "kendall": 0.302831
+          "pearson": 0.123632,
+          "spearman": 0.161281,
+          "kendall": 0.108046
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": -0.2789149951003523,
-      "proxy_se": 0.0023821189389782627
+      "proxy_other_region": -0.2963862482567723,
+      "proxy_se": 0.002900332221643686
+    }
+  },
+  "bf_mc256": {
+    "test": {
+      "proxy": -0.03164277000000003,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.660869,
+          "spearman": 0.581194,
+          "kendall": 0.422104
+        },
+        "depth_error_correlation": {
+          "pearson": 0.674177,
+          "spearman": 0.592986,
+          "kendall": 0.433092
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.749317,
+          "spearman": 0.929145,
+          "kendall": 0.784349
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.528353,
+          "spearman": 0.704811,
+          "kendall": 0.565531
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.19639,
+          "spearman": 0.220299,
+          "kendall": 0.14861
+        },
+        "nbv_selection": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        }
+      },
+      "proxy_other_region": -0.14000831056462595,
+      "proxy_se": 0.0005107777223017089
+    },
+    "train": {
+      "proxy": -0.02976672000000001,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.662603,
+          "spearman": 0.557908,
+          "kendall": 0.402702
+        },
+        "depth_error_correlation": {
+          "pearson": 0.658605,
+          "spearman": 0.58577,
+          "kendall": 0.428537
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.742605,
+          "spearman": 0.928629,
+          "kendall": 0.782423
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.465845,
+          "spearman": 0.633528,
+          "kendall": 0.50093
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.195984,
+          "spearman": 0.227051,
+          "kendall": 0.153251
+        },
+        "nbv_selection": {
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
+        }
+      },
+      "proxy_other_region": -0.1351486974165246,
+      "proxy_se": 0.0005720563518697425
     }
   },
   "ours_moments": {
@@ -309,36 +385,36 @@
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.904168,
-          "spearman": 0.984148,
-          "kendall": 0.925611
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         },
         "depth_error_correlation": {
-          "pearson": 0.846928,
-          "spearman": 0.968543,
-          "kendall": 0.861118
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         },
         "splat_color_error_correlation": {
-          "pearson": 0.791796,
-          "spearman": 0.973506,
-          "kendall": 0.884109
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.741499,
-          "spearman": 0.928582,
-          "kendall": 0.807363
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.549362,
-          "spearman": 0.420279,
-          "kendall": 0.291201
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": 0.0,
+      "proxy_other_region": 0.0,
       "proxy_se": 0.0
     },
     "train": {
@@ -346,346 +422,650 @@
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.906211,
-          "spearman": 0.986519,
-          "kendall": 0.927212
+          "pearson": 0.666208,
+          "spearman": 0.565856,
+          "kendall": 0.423833
         },
         "depth_error_correlation": {
-          "pearson": 0.842272,
-          "spearman": 0.968772,
-          "kendall": 0.862083
+          "pearson": 0.665351,
+          "spearman": 0.601855,
+          "kendall": 0.468988
         },
         "splat_color_error_correlation": {
-          "pearson": 0.78916,
-          "spearman": 0.973302,
-          "kendall": 0.884747
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.73658,
-          "spearman": 0.928955,
-          "kendall": 0.809205
+          "pearson": 0.471773,
+          "spearman": 0.641581,
+          "kendall": 0.518435
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.550576,
-          "spearman": 0.430614,
-          "kendall": 0.298532
+          "pearson": 0.207251,
+          "spearman": 0.23767,
+          "kendall": 0.160871
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": 0.0,
+      "proxy_other_region": 0.0,
       "proxy_se": 0.0
     }
   },
   "r_acc": {
     "test": {
-      "proxy": -0.0569885650000003,
+      "proxy": -0.5965464999999993,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.893605,
-          "spearman": 0.983665,
-          "kendall": 0.925924
+          "pearson": 0.138328,
+          "spearman": 0.414244,
+          "kendall": 0.304838
         },
         "depth_error_correlation": {
-          "pearson": 0.916099,
-          "spearman": 0.979476,
-          "kendall": 0.890809
+          "pearson": -0.000581,
+          "spearman": -0.077168,
+          "kendall": 0.003248
         },
         "splat_color_error_correlation": {
-          "pearson": 0.701346,
-          "spearman": 0.957949,
-          "kendall": 0.849286
+          "pearson": 0.435315,
+          "spearman": 0.779176,
+          "kendall": 0.585621
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.621,
-          "spearman": 0.905017,
-          "kendall": 0.800265
+          "pearson": 0.305115,
+          "spearman": 0.284831,
+          "kendall": 0.394112
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.538994,
-          "spearman": 0.408243,
-          "kendall": 0.282126
+          "pearson": 0.292213,
+          "spearman": 0.271462,
+          "kendall": 0.185585
         },
         "nbv_selection": {
-          "psnr": 14.235209,
-          "nbv_quality": 0.708885
+          "psnr": 16.988237,
+          "nbv_quality": 0.742644
         }
       },
-      "proxy_object": -0.07354321204375697,
-      "proxy_se": 0.008417303409127596
+      "proxy_other_region": -0.32030686390229623,
+      "proxy_se": 0.04152126923359719
     },
     "train": {
-      "proxy": -0.04719012999999986,
+      "proxy": -0.5530055399999998,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.895592,
-          "spearman": 0.985937,
-          "kendall": 0.927452
+          "pearson": 0.131473,
+          "spearman": 0.414992,
+          "kendall": 0.302148
         },
         "depth_error_correlation": {
-          "pearson": 0.901207,
-          "spearman": 0.977771,
-          "kendall": 0.88737
+          "pearson": -0.011508,
+          "spearman": -0.104236,
+          "kendall": -0.014989
         },
         "splat_color_error_correlation": {
-          "pearson": 0.691232,
-          "spearman": 0.957135,
-          "kendall": 0.847865
+          "pearson": 0.443464,
+          "spearman": 0.748296,
+          "kendall": 0.557998
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.604795,
-          "spearman": 0.900974,
-          "kendall": 0.795639
+          "pearson": 0.363345,
+          "spearman": 0.308586,
+          "kendall": 0.401992
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.544803,
-          "spearman": 0.417792,
-          "kendall": 0.288777
+          "pearson": 0.308231,
+          "spearman": 0.286042,
+          "kendall": 0.196302
         },
         "nbv_selection": {
-          "psnr": 13.926871,
-          "nbv_quality": 0.59035
+          "psnr": 16.902684,
+          "nbv_quality": 0.859033
         }
       },
-      "proxy_object": -0.06726197731019512,
-      "proxy_se": 0.007983636983839183
+      "proxy_other_region": -0.2760582600642983,
+      "proxy_se": 0.03017664724840339
+    }
+  },
+  "r_center": {
+    "test": {
+      "proxy": -0.64845136,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.112637,
+          "spearman": 0.341425,
+          "kendall": 0.235093
+        },
+        "depth_error_correlation": {
+          "pearson": -0.030853,
+          "spearman": 0.018125,
+          "kendall": 0.016515
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.420833,
+          "spearman": 0.819502,
+          "kendall": 0.623041
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.141898,
+          "spearman": 0.125833,
+          "kendall": 0.13608
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.288235,
+          "spearman": 0.255897,
+          "kendall": 0.174438
+        },
+        "nbv_selection": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        }
+      },
+      "proxy_other_region": -0.45433773099589825,
+      "proxy_se": 0.009411440214008063
+    },
+    "train": {
+      "proxy": -0.6155147899999999,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.1131,
+          "spearman": 0.342613,
+          "kendall": 0.235676
+        },
+        "depth_error_correlation": {
+          "pearson": -0.058768,
+          "spearman": -0.011537,
+          "kendall": -0.004168
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.451817,
+          "spearman": 0.815814,
+          "kendall": 0.620037
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.134437,
+          "spearman": 0.130912,
+          "kendall": 0.129358
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.302555,
+          "spearman": 0.262531,
+          "kendall": 0.178904
+        },
+        "nbv_selection": {
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
+        }
+      },
+      "proxy_other_region": -0.4196929075303765,
+      "proxy_se": 0.011169699503870258
     }
   },
   "r_farthest_nbv": {
     "test": {
-      "proxy": 0.00010809999999993324,
+      "proxy": 0.005779400000000612,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.904168,
-          "spearman": 0.984148,
-          "kendall": 0.925611
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         },
         "depth_error_correlation": {
-          "pearson": 0.846928,
-          "spearman": 0.968543,
-          "kendall": 0.861118
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         },
         "splat_color_error_correlation": {
-          "pearson": 0.791796,
-          "spearman": 0.973506,
-          "kendall": 0.884109
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.741499,
-          "spearman": 0.928582,
-          "kendall": 0.807363
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.549362,
-          "spearman": 0.420279,
-          "kendall": 0.291201
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         },
         "nbv_selection": {
-          "psnr": 14.241647,
-          "nbv_quality": 0.844984
+          "psnr": 17.117035,
+          "nbv_quality": 0.748975
         }
       },
-      "proxy_object": 0.00010813333848861239,
-      "proxy_se": 0.009103400228034747
+      "proxy_other_region": 0.005779337802335092,
+      "proxy_se": 0.04054020129605585
     },
     "train": {
-      "proxy": 0.024648195000000078,
+      "proxy": -0.13868740500000018,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.906211,
-          "spearman": 0.986519,
-          "kendall": 0.927212
+          "pearson": 0.666208,
+          "spearman": 0.565856,
+          "kendall": 0.423833
         },
         "depth_error_correlation": {
-          "pearson": 0.842272,
-          "spearman": 0.968772,
-          "kendall": 0.862082
+          "pearson": 0.665351,
+          "spearman": 0.601854,
+          "kendall": 0.468988
         },
         "splat_color_error_correlation": {
-          "pearson": 0.78916,
-          "spearman": 0.973302,
-          "kendall": 0.884747
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.73658,
-          "spearman": 0.928955,
-          "kendall": 0.809205
+          "pearson": 0.471773,
+          "spearman": 0.641581,
+          "kendall": 0.518435
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.550576,
-          "spearman": 0.430614,
-          "kendall": 0.298532
+          "pearson": 0.207251,
+          "spearman": 0.23767,
+          "kendall": 0.160871
         },
         "nbv_selection": {
-          "psnr": 13.947336,
-          "nbv_quality": 0.775385
+          "psnr": 16.400768,
+          "nbv_quality": 0.589337
         }
       },
-      "proxy_object": 0.02464837188151179,
-      "proxy_se": 0.015591802188961392
+      "proxy_other_region": -0.13868711472597894,
+      "proxy_se": 0.04804127214906131
     }
   },
   "r_gradient": {
     "test": {
-      "proxy": -0.39510264000000006,
+      "proxy": -0.17050083500000002,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.481117,
-          "spearman": 0.66993,
-          "kendall": 0.488425
+          "pearson": 0.571098,
+          "spearman": 0.704135,
+          "kendall": 0.517074
         },
         "depth_error_correlation": {
-          "pearson": 0.339504,
-          "spearman": 0.535155,
-          "kendall": 0.37936
+          "pearson": 0.565068,
+          "spearman": 0.525923,
+          "kendall": 0.368616
         },
         "splat_color_error_correlation": {
-          "pearson": 0.735073,
-          "spearman": 0.92676,
-          "kendall": 0.778925
+          "pearson": 0.682841,
+          "spearman": 0.862308,
+          "kendall": 0.685451
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.65546,
-          "spearman": 0.835308,
-          "kendall": 0.667915
+          "pearson": 0.312736,
+          "spearman": 0.432951,
+          "kendall": 0.307593
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.544224,
-          "spearman": 0.406301,
-          "kendall": 0.277755
+          "pearson": 0.325407,
+          "spearman": 0.242125,
+          "kendall": 0.163886
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -0.4890392448522266,
-      "proxy_se": 0.005300666128399636
+      "proxy_other_region": -0.1931736988285697,
+      "proxy_se": 0.005582883232661524
     },
     "train": {
-      "proxy": -0.397808285,
+      "proxy": -0.148365895,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.475478,
-          "spearman": 0.664895,
-          "kendall": 0.481038
+          "pearson": 0.557303,
+          "spearman": 0.696958,
+          "kendall": 0.51108
         },
         "depth_error_correlation": {
-          "pearson": 0.338043,
-          "spearman": 0.525676,
-          "kendall": 0.370191
+          "pearson": 0.544198,
+          "spearman": 0.515209,
+          "kendall": 0.359402
         },
         "splat_color_error_correlation": {
-          "pearson": 0.729456,
-          "spearman": 0.929368,
-          "kendall": 0.783745
+          "pearson": 0.651142,
+          "spearman": 0.87031,
+          "kendall": 0.693158
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.647836,
-          "spearman": 0.836722,
-          "kendall": 0.669319
+          "pearson": 0.301698,
+          "spearman": 0.440182,
+          "kendall": 0.312597
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.557068,
-          "spearman": 0.420561,
-          "kendall": 0.287917
+          "pearson": 0.333675,
+          "spearman": 0.249528,
+          "kendall": 0.168877
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": -0.49122096037566887,
-      "proxy_se": 0.006834028454484991
+      "proxy_other_region": -0.16917184028180135,
+      "proxy_se": 0.006802547682234113
     }
   },
   "r_index": {
     "test": {
-      "proxy": -1.6431597300000003,
+      "proxy": -1.2227300150000002,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": -0.036841,
-          "spearman": -0.083417,
-          "kendall": -0.051262
+          "pearson": -0.061473,
+          "spearman": -0.108447,
+          "kendall": -0.072875
         },
         "depth_error_correlation": {
-          "pearson": -0.036101,
-          "spearman": -0.102042,
-          "kendall": -0.060777
+          "pearson": 0.005412,
+          "spearman": -0.009756,
+          "kendall": -0.005808
         },
         "splat_color_error_correlation": {
-          "pearson": -0.021907,
-          "spearman": -0.028393,
-          "kendall": -0.024323
+          "pearson": -0.00544,
+          "spearman": 0.046347,
+          "kendall": 0.028308
         },
         "splat_depth_error_correlation": {
-          "pearson": -0.018417,
-          "spearman": -0.023917,
-          "kendall": -0.020315
+          "pearson": 0.025573,
+          "spearman": 0.016585,
+          "kendall": 0.017287
         },
         "splat_semantic_error_correlation": {
-          "pearson": -0.004996,
-          "spearman": -0.016511,
-          "kendall": -0.009183
+          "pearson": -0.096608,
+          "spearman": -0.109662,
+          "kendall": -0.073307
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -1.5364968420028378,
-      "proxy_se": 0.009599853113712212
+      "proxy_other_region": -1.3451129525175425,
+      "proxy_se": 0.010351130557222631
     },
     "train": {
-      "proxy": -1.6437384549999998,
+      "proxy": -1.15609125,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": -0.044816,
-          "spearman": -0.09083,
-          "kendall": -0.058442
+          "pearson": -0.05727,
+          "spearman": -0.08571,
+          "kendall": -0.056905
         },
         "depth_error_correlation": {
-          "pearson": -0.042042,
-          "spearman": -0.107881,
-          "kendall": -0.06719
+          "pearson": 0.013174,
+          "spearman": 0.00751,
+          "kendall": 0.005275
         },
         "splat_color_error_correlation": {
-          "pearson": -0.02804,
-          "spearman": -0.012633,
-          "kendall": -0.016
+          "pearson": -0.011186,
+          "spearman": 0.050696,
+          "kendall": 0.027715
         },
         "splat_depth_error_correlation": {
-          "pearson": -0.024216,
-          "spearman": -0.008611,
-          "kendall": -0.012395
+          "pearson": 0.103673,
+          "spearman": 0.076981,
+          "kendall": 0.058223
         },
         "splat_semantic_error_correlation": {
-          "pearson": -0.010141,
-          "spearman": -0.006731,
-          "kendall": -0.004507
+          "pearson": -0.091269,
+          "spearman": -0.101179,
+          "kendall": -0.067059
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": -1.5940089964166373,
-      "proxy_se": 0.012871798162924568
+      "proxy_other_region": -1.303944962415162,
+      "proxy_se": 0.014354849172878693
+    }
+  },
+  "r_opacity_entropy_neg": {
+    "test": {
+      "proxy": -1.542201,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": -0.474722,
+          "spearman": -0.050033,
+          "kendall": -0.067818
+        },
+        "depth_error_correlation": {
+          "pearson": -0.644497,
+          "spearman": -0.519006,
+          "kendall": -0.427965
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.332595,
+          "spearman": 0.112589,
+          "kendall": 0.027922
+        },
+        "splat_depth_error_correlation": {
+          "pearson": -0.429007,
+          "spearman": -0.65276,
+          "kendall": -0.550533
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.104549,
+          "spearman": 0.004002,
+          "kendall": -0.00017
+        },
+        "nbv_selection": {
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
+        }
+      },
+      "proxy_other_region": -1.782176343615806,
+      "proxy_se": 0.012967040385596722
+    },
+    "train": {
+      "proxy": -1.4424414799999996,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": -0.472137,
+          "spearman": -0.031003,
+          "kendall": -0.052903
+        },
+        "depth_error_correlation": {
+          "pearson": -0.633099,
+          "spearman": -0.529756,
+          "kendall": -0.436692
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.382268,
+          "spearman": 0.154784,
+          "kendall": 0.064402
+        },
+        "splat_depth_error_correlation": {
+          "pearson": -0.359018,
+          "spearman": -0.569657,
+          "kendall": -0.468928
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.14803,
+          "spearman": 0.031311,
+          "kendall": 0.017569
+        },
+        "nbv_selection": {
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
+        }
+      },
+      "proxy_other_region": -1.690560632020391,
+      "proxy_se": 0.01571591991845271
+    }
+  },
+  "r_random_nbv": {
+    "test": {
+      "proxy": -0.10373749999999982,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
+        },
+        "depth_error_correlation": {
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
+        },
+        "nbv_selection": {
+          "psnr": 16.674138,
+          "nbv_quality": 0.5396
+        }
+      },
+      "proxy_other_region": -0.10373750305684068,
+      "proxy_se": 0.03707905615530161
+    },
+    "train": {
+      "proxy": -0.17413580500000034,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.666208,
+          "spearman": 0.565856,
+          "kendall": 0.423833
+        },
+        "depth_error_correlation": {
+          "pearson": 0.665351,
+          "spearman": 0.601854,
+          "kendall": 0.468988
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.471773,
+          "spearman": 0.641581,
+          "kendall": 0.518435
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.207251,
+          "spearman": 0.23767,
+          "kendall": 0.160871
+        },
+        "nbv_selection": {
+          "psnr": 16.267127,
+          "nbv_quality": 0.502135
+        }
+      },
+      "proxy_other_region": -0.17413569614013213,
+      "proxy_se": 0.060868767826807633
+    }
+  },
+  "r_term_entropy": {
+    "test": {
+      "proxy": -0.4747996799999993,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.302298,
+          "spearman": 0.608512,
+          "kendall": 0.456222
+        },
+        "depth_error_correlation": {
+          "pearson": 0.235794,
+          "spearman": 0.353225,
+          "kendall": 0.275766
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.371147,
+          "spearman": 0.742358,
+          "kendall": 0.554938
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.479935,
+          "spearman": 0.442434,
+          "kendall": 0.419439
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.303901,
+          "spearman": 0.281866,
+          "kendall": 0.191985
+        },
+        "nbv_selection": {
+          "psnr": 16.709783,
+          "nbv_quality": 0.616301
+        }
+      },
+      "proxy_other_region": -0.3268867841101768,
+      "proxy_se": 0.05288029774143881
+    },
+    "train": {
+      "proxy": -0.4489446750000003,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.293534,
+          "spearman": 0.610971,
+          "kendall": 0.45754
+        },
+        "depth_error_correlation": {
+          "pearson": 0.211909,
+          "spearman": 0.324473,
+          "kendall": 0.255052
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.362502,
+          "spearman": 0.712531,
+          "kendall": 0.527211
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.488176,
+          "spearman": 0.457865,
+          "kendall": 0.414683
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.301397,
+          "spearman": 0.287529,
+          "kendall": 0.195863
+        },
+        "nbv_selection": {
+          "psnr": 16.634914,
+          "nbv_quality": 0.721994
+        }
+      },
+      "proxy_other_region": -0.2988714764903698,
+      "proxy_se": 0.04771255368661311
     }
   },
   "s_constant": {
     "test": {
-      "proxy": -1.6177812000000003,
+      "proxy": -1.3181777399999999,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
@@ -714,15 +1094,15 @@
           "kendall": 0.0
         },
         "nbv_selection": {
-          "psnr": 14.191151,
-          "nbv_quality": 0.532823
+          "psnr": 16.579227,
+          "nbv_quality": 0.487783
         }
       },
-      "proxy_object": -1.555435672828594,
-      "proxy_se": 0.010413424254615923
+      "proxy_other_region": -1.4202256815346448,
+      "proxy_se": 0.028876388890658442
     },
     "train": {
-      "proxy": -1.5852088750000002,
+      "proxy": -1.3438828349999998,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
@@ -751,12 +1131,12 @@
           "kendall": 0.0
         },
         "nbv_selection": {
-          "psnr": 13.918152,
-          "nbv_quality": 0.505123
+          "psnr": 16.208381,
+          "nbv_quality": 0.478295
         }
       },
-      "proxy_object": -1.521271368977921,
-      "proxy_se": 0.011449583376481198
+      "proxy_other_region": -1.4507925281484881,
+      "proxy_se": 0.036931150120368475
     }
   },
   "s_data_gt": {
@@ -765,40 +1145,40 @@
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.904168,
-          "spearman": 0.984148,
-          "kendall": 0.925611
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         },
         "depth_error_correlation": {
-          "pearson": 0.846928,
-          "spearman": 0.968543,
-          "kendall": 0.861118
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         },
         "splat_color_error_correlation": {
-          "pearson": 0.791796,
-          "spearman": 0.973506,
-          "kendall": 0.884109
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.741499,
-          "spearman": 0.928582,
-          "kendall": 0.807363
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.549362,
-          "spearman": 0.420279,
-          "kendall": 0.291201
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -3.8480202485535736e-09,
-      "proxy_se": 2.6814496261141816e-09
+      "proxy_other_region": -6.397598031060435e-09,
+      "proxy_se": 3.724315606770848e-09
     },
     "train": {
-      "proxy": 0.343005825,
+      "proxy": 0.7643860650000001,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
@@ -827,17 +1207,17 @@
           "kendall": 1.0
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": 0.4069433535762405,
-      "proxy_se": 0.004130542902201409
+      "proxy_other_region": 0.6574761841974588,
+      "proxy_se": 0.007407916050567856
     }
   },
   "s_nan": {
     "test": {
-      "proxy": -3.6058329,
+      "proxy": -3.45903284,
       "status": "failed: scene_000.npz: non-finite color_uncertainty",
       "metrics": {
         "color_error_correlation": {
@@ -866,13 +1246,13 @@
           "kendall": -1.0
         },
         "nbv_selection": {
-          "psnr": 14.117304,
+          "psnr": 15.718843,
           "nbv_quality": 0.0
         }
       }
     },
     "train": {
-      "proxy": -3.568683175,
+      "proxy": -3.484875935,
       "status": "failed: scene_000.npz: non-finite view_scores",
       "metrics": {
         "color_error_correlation": {
@@ -901,7 +1281,7 @@
           "kendall": -1.0
         },
         "nbv_selection": {
-          "psnr": 13.853342,
+          "psnr": 15.342563,
           "nbv_quality": 0.0
         }
       }
@@ -913,378 +1293,530 @@
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.904168,
-          "spearman": 0.984148,
-          "kendall": 0.925611
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         },
         "depth_error_correlation": {
-          "pearson": 0.846928,
-          "spearman": 0.968543,
-          "kendall": 0.861118
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         },
         "splat_color_error_correlation": {
-          "pearson": 0.791796,
-          "spearman": 0.973506,
-          "kendall": 0.884109
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.741499,
-          "spearman": 0.928582,
-          "kendall": 0.807363
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.549362,
-          "spearman": 0.420279,
-          "kendall": 0.291201
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -3.8480202485535736e-09,
-      "proxy_se": 2.6814496261141816e-09
+      "proxy_other_region": -6.397598031060435e-09,
+      "proxy_se": 3.724315606770848e-09
     },
     "train": {
       "proxy": -1.0500000000301934e-07,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.906211,
-          "spearman": 0.986519,
-          "kendall": 0.927212
+          "pearson": 0.666208,
+          "spearman": 0.565856,
+          "kendall": 0.423833
         },
         "depth_error_correlation": {
-          "pearson": 0.842272,
-          "spearman": 0.968772,
-          "kendall": 0.862082
+          "pearson": 0.665351,
+          "spearman": 0.601854,
+          "kendall": 0.468988
         },
         "splat_color_error_correlation": {
-          "pearson": 0.78916,
-          "spearman": 0.973302,
-          "kendall": 0.884747
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.73658,
-          "spearman": 0.928955,
-          "kendall": 0.809205
+          "pearson": 0.471773,
+          "spearman": 0.641581,
+          "kendall": 0.518435
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.550576,
-          "spearman": 0.430614,
-          "kendall": 0.298532
+          "pearson": 0.207251,
+          "spearman": 0.23767,
+          "kendall": 0.160871
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": -6.8849099860157635e-09,
-      "proxy_se": 3.0095555775549747e-09
+      "proxy_other_region": -6.502701277999457e-09,
+      "proxy_se": 4.949842998266503e-09
     }
   },
   "v_calib": {
     "test": {
-      "proxy": 0.0038605399999999436,
+      "proxy": -0.04575433000000004,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.913798,
-          "spearman": 0.951517,
-          "kendall": 0.821836
+          "pearson": 0.682885,
+          "spearman": 0.786246,
+          "kendall": 0.621456
         },
         "depth_error_correlation": {
-          "pearson": 0.925616,
-          "spearman": 0.964675,
-          "kendall": 0.85304
+          "pearson": 0.717195,
+          "spearman": 0.756991,
+          "kendall": 0.600962
         },
         "splat_color_error_correlation": {
-          "pearson": 0.805082,
-          "spearman": 0.956085,
-          "kendall": 0.848696
+          "pearson": 0.753237,
+          "spearman": 0.470205,
+          "kendall": 0.319517
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.821797,
-          "spearman": 0.921643,
-          "kendall": 0.788716
+          "pearson": 0.688468,
+          "spearman": 0.738667,
+          "kendall": 0.601878
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.587161,
-          "spearman": 0.411849,
-          "kendall": 0.285005
+          "pearson": 0.354098,
+          "spearman": 0.323926,
+          "kendall": 0.221337
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": 0.04717340826157286,
-      "proxy_se": 0.0021794751559626306
+      "proxy_other_region": -0.05789998425036552,
+      "proxy_se": 0.006552578493618436
     },
     "train": {
-      "proxy": 0.005212709999999982,
+      "proxy": -0.014910335000000025,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.920271,
-          "spearman": 0.958407,
-          "kendall": 0.831334
+          "pearson": 0.684728,
+          "spearman": 0.783029,
+          "kendall": 0.617094
         },
         "depth_error_correlation": {
-          "pearson": 0.918315,
-          "spearman": 0.966371,
-          "kendall": 0.855851
+          "pearson": 0.697886,
+          "spearman": 0.73939,
+          "kendall": 0.586548
         },
         "splat_color_error_correlation": {
-          "pearson": 0.801916,
-          "spearman": 0.954626,
-          "kendall": 0.847684
+          "pearson": 0.746624,
+          "spearman": 0.493034,
+          "kendall": 0.339966
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.81046,
-          "spearman": 0.917887,
-          "kendall": 0.784991
+          "pearson": 0.664511,
+          "spearman": 0.723848,
+          "kendall": 0.580251
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.59476,
-          "spearman": 0.433145,
-          "kendall": 0.301604
+          "pearson": 0.375515,
+          "spearman": 0.343665,
+          "kendall": 0.2347
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": 0.048002880570437056,
-      "proxy_se": 0.0025110547465029835
+      "proxy_other_region": -0.027384597046689944,
+      "proxy_se": 0.007460426484554058
+    }
+  },
+  "v_cond": {
+    "test": {
+      "proxy": -0.6913223699999997,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.166615,
+          "spearman": 0.102794,
+          "kendall": 0.070588
+        },
+        "depth_error_correlation": {
+          "pearson": -0.179858,
+          "spearman": 0.136051,
+          "kendall": 0.069889
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.744629,
+          "spearman": 0.894454,
+          "kendall": 0.731738
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.133935,
+          "spearman": 0.306036,
+          "kendall": 0.206672
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": -0.126093,
+          "spearman": -0.096355,
+          "kendall": -0.064884
+        },
+        "nbv_selection": {
+          "psnr": 16.838445,
+          "nbv_quality": 0.651783
+        }
+      },
+      "proxy_other_region": -0.8232805264086771,
+      "proxy_se": 0.0361585293124737
+    },
+    "train": {
+      "proxy": -0.6651209950000002,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.135509,
+          "spearman": 0.056661,
+          "kendall": 0.041626
+        },
+        "depth_error_correlation": {
+          "pearson": -0.173572,
+          "spearman": 0.146472,
+          "kendall": 0.075459
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.738777,
+          "spearman": 0.896066,
+          "kendall": 0.73321
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.053358,
+          "spearman": 0.195081,
+          "kendall": 0.131361
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": -0.123109,
+          "spearman": -0.08965,
+          "kendall": -0.060828
+        },
+        "nbv_selection": {
+          "psnr": 16.847223,
+          "nbv_quality": 0.816562
+        }
+      },
+      "proxy_other_region": -0.7918387096146593,
+      "proxy_se": 0.026948821410185824
     }
   },
   "v_std": {
     "test": {
-      "proxy": -0.01725255000000001,
+      "proxy": -0.016655400000000008,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.866216,
-          "spearman": 0.984148,
-          "kendall": 0.925611
+          "pearson": 0.65584,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         },
         "depth_error_correlation": {
-          "pearson": 0.80536,
-          "spearman": 0.968543,
-          "kendall": 0.861118
+          "pearson": 0.637799,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         },
         "splat_color_error_correlation": {
-          "pearson": 0.775687,
-          "spearman": 0.973506,
-          "kendall": 0.884109
+          "pearson": 0.719242,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.728909,
-          "spearman": 0.928582,
-          "kendall": 0.807363
+          "pearson": 0.529123,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.555274,
-          "spearman": 0.420279,
-          "kendall": 0.291201
+          "pearson": 0.212395,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
-      "proxy_object": -0.007586723333055047,
-      "proxy_se": 0.0007952991068358654
+      "proxy_other_region": -0.01767088491606889,
+      "proxy_se": 0.000892706503353344
     },
     "train": {
-      "proxy": -0.017092004999999993,
+      "proxy": -0.012349955000000011,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.865954,
-          "spearman": 0.986519,
-          "kendall": 0.927212
+          "pearson": 0.658833,
+          "spearman": 0.565856,
+          "kendall": 0.423833
         },
         "depth_error_correlation": {
-          "pearson": 0.800136,
-          "spearman": 0.968772,
-          "kendall": 0.862082
+          "pearson": 0.622896,
+          "spearman": 0.601854,
+          "kendall": 0.468988
         },
         "splat_color_error_correlation": {
-          "pearson": 0.773903,
-          "spearman": 0.973302,
-          "kendall": 0.884747
+          "pearson": 0.725321,
+          "spearman": 0.955815,
+          "kendall": 0.82726
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.72572,
-          "spearman": 0.928955,
-          "kendall": 0.809205
+          "pearson": 0.469937,
+          "spearman": 0.641581,
+          "kendall": 0.518435
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.557679,
-          "spearman": 0.430614,
-          "kendall": 0.298532
+          "pearson": 0.210904,
+          "spearman": 0.23767,
+          "kendall": 0.160871
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       },
-      "proxy_object": -0.007615036674565872,
-      "proxy_se": 0.0008626817921471876
+      "proxy_other_region": -0.013366942244500201,
+      "proxy_se": 0.0011242944416385507
     }
   },
   "w_coarse": {
     "test": {
-      "proxy": -0.01885202000000018,
+      "proxy": -0.25123646499999985,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.903358,
-          "spearman": 0.982138,
-          "kendall": 0.909028
+          "pearson": 0.427796,
+          "spearman": 0.424035,
+          "kendall": 0.313821
         },
         "depth_error_correlation": {
-          "pearson": 0.844425,
-          "spearman": 0.965549,
-          "kendall": 0.85059
+          "pearson": 0.487305,
+          "spearman": 0.523645,
+          "kendall": 0.392433
         },
         "splat_color_error_correlation": {
-          "pearson": 0.77789,
-          "spearman": 0.970648,
-          "kendall": 0.876964
+          "pearson": 0.750888,
+          "spearman": 0.665353,
+          "kendall": 0.503157
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.735309,
-          "spearman": 0.924292,
-          "kendall": 0.800947
+          "pearson": 0.597857,
+          "spearman": 0.735523,
+          "kendall": 0.586622
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.529148,
-          "spearman": 0.417858,
-          "kendall": 0.28922
+          "pearson": 0.062327,
+          "spearman": 0.065362,
+          "kendall": 0.045257
         },
         "nbv_selection": {
-          "psnr": 14.240337,
-          "nbv_quality": 0.792785
+          "psnr": 17.058687,
+          "nbv_quality": 0.742083
         }
       },
-      "proxy_object": -0.02297015519781166,
-      "proxy_se": 0.0051275566985289804
+      "proxy_other_region": -0.20349307654788806,
+      "proxy_se": 0.0063963100617022
     },
     "train": {
-      "proxy": -0.013647134999999973,
+      "proxy": -0.24054515000000015,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.905284,
-          "spearman": 0.984433,
-          "kendall": 0.910691
+          "pearson": 0.426761,
+          "spearman": 0.409257,
+          "kendall": 0.301833
         },
         "depth_error_correlation": {
-          "pearson": 0.839693,
-          "spearman": 0.965929,
-          "kendall": 0.851881
+          "pearson": 0.476122,
+          "spearman": 0.523122,
+          "kendall": 0.392026
         },
         "splat_color_error_correlation": {
-          "pearson": 0.77544,
-          "spearman": 0.970534,
-          "kendall": 0.877567
+          "pearson": 0.730968,
+          "spearman": 0.667286,
+          "kendall": 0.502889
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.730159,
-          "spearman": 0.924702,
-          "kendall": 0.802809
+          "pearson": 0.541055,
+          "spearman": 0.675736,
+          "kendall": 0.531762
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.529008,
-          "spearman": 0.427575,
-          "kendall": 0.296017
+          "pearson": 0.079155,
+          "spearman": 0.080387,
+          "kendall": 0.055137
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.938761,
+          "nbv_quality": 0.860334
         }
       },
-      "proxy_object": -0.017958264382527827,
-      "proxy_se": 0.00033290211661774676
+      "proxy_other_region": -0.1957080729717626,
+      "proxy_se": 0.006227715879366434
+    }
+  },
+  "w_noise": {
+    "test": {
+      "proxy": -0.4187413599999997,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.401315,
+          "spearman": 0.48981,
+          "kendall": 0.342334
+        },
+        "depth_error_correlation": {
+          "pearson": 0.399987,
+          "spearman": 0.522457,
+          "kendall": 0.366623
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.441738,
+          "spearman": 0.90604,
+          "kendall": 0.738205
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.198375,
+          "spearman": 0.451583,
+          "kendall": 0.314982
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.066885,
+          "spearman": 0.118631,
+          "kendall": 0.079312
+        },
+        "nbv_selection": {
+          "psnr": 16.845876,
+          "nbv_quality": 0.649936
+        }
+      },
+      "proxy_other_region": -0.534634484273961,
+      "proxy_se": 0.03879036892970152
+    },
+    "train": {
+      "proxy": -0.463487635,
+      "status": "ok",
+      "metrics": {
+        "color_error_correlation": {
+          "pearson": 0.401528,
+          "spearman": 0.467135,
+          "kendall": 0.325025
+        },
+        "depth_error_correlation": {
+          "pearson": 0.393146,
+          "spearman": 0.520002,
+          "kendall": 0.365038
+        },
+        "splat_color_error_correlation": {
+          "pearson": 0.430614,
+          "spearman": 0.910193,
+          "kendall": 0.743706
+        },
+        "splat_depth_error_correlation": {
+          "pearson": 0.176793,
+          "spearman": 0.408693,
+          "kendall": 0.283778
+        },
+        "splat_semantic_error_correlation": {
+          "pearson": 0.070776,
+          "spearman": 0.126705,
+          "kendall": 0.084806
+        },
+        "nbv_selection": {
+          "psnr": 16.468712,
+          "nbv_quality": 0.626538
+        }
+      },
+      "proxy_other_region": -0.5779874909207136,
+      "proxy_se": 0.06421972367135635
     }
   },
   "w_notrans": {
     "test": {
-      "proxy": -0.013487520000000046,
+      "proxy": -0.06138662999999994,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.900175,
-          "spearman": 0.985064,
-          "kendall": 0.929641
+          "pearson": 0.623948,
+          "spearman": 0.633164,
+          "kendall": 0.482688
         },
         "depth_error_correlation": {
-          "pearson": 0.808778,
-          "spearman": 0.960498,
-          "kendall": 0.844355
+          "pearson": 0.618952,
+          "spearman": 0.482988,
+          "kendall": 0.376359
         },
         "splat_color_error_correlation": {
-          "pearson": 0.800027,
-          "spearman": 0.975232,
-          "kendall": 0.887964
+          "pearson": 0.75234,
+          "spearman": 0.955219,
+          "kendall": 0.824471
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.707618,
-          "spearman": 0.916755,
-          "kendall": 0.789943
+          "pearson": 0.414766,
+          "spearman": 0.616389,
+          "kendall": 0.496616
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.548539,
-          "spearman": 0.421278,
-          "kendall": 0.291922
+          "pearson": 0.162005,
+          "spearman": 0.192363,
+          "kendall": 0.129979
         },
         "nbv_selection": {
-          "psnr": 14.240944,
-          "nbv_quality": 0.845309
+          "psnr": 17.153833,
+          "nbv_quality": 0.794417
         }
       },
-      "proxy_object": -0.01771277137244848,
-      "proxy_se": 0.0006646124742502191
+      "proxy_other_region": -0.004967632452367018,
+      "proxy_se": 0.022906818569638585
     },
     "train": {
-      "proxy": -0.011465889999999973,
+      "proxy": -0.05791823999999982,
       "status": "ok",
       "metrics": {
         "color_error_correlation": {
-          "pearson": 0.902238,
-          "spearman": 0.987749,
-          "kendall": 0.932144
+          "pearson": 0.637099,
+          "spearman": 0.622391,
+          "kendall": 0.472674
         },
         "depth_error_correlation": {
-          "pearson": 0.807138,
-          "spearman": 0.961777,
-          "kendall": 0.846788
+          "pearson": 0.610108,
+          "spearman": 0.479372,
+          "kendall": 0.373445
         },
         "splat_color_error_correlation": {
-          "pearson": 0.798301,
-          "spearman": 0.974851,
-          "kendall": 0.888202
+          "pearson": 0.776012,
+          "spearman": 0.953845,
+          "kendall": 0.822702
         },
         "splat_depth_error_correlation": {
-          "pearson": 0.706541,
-          "spearman": 0.918862,
-          "kendall": 0.793334
+          "pearson": 0.348143,
+          "spearman": 0.540699,
+          "kendall": 0.429675
         },
         "splat_semantic_error_correlation": {
-          "pearson": 0.550784,
-          "spearman": 0.431808,
-          "kendall": 0.299394
+          "pearson": 0.160238,
+          "spearman": 0.196984,
+          "kendall": 0.133043
         },
         "nbv_selection": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.97933,
+          "nbv_quality": 0.898605
         }
       },
-      "proxy_object": -0.015208311609546983,
-      "proxy_se": 0.0009496822660111672
+      "proxy_other_region": -0.005322673076340373,
+      "proxy_se": 0.012468942506703367
     }
   }
 }

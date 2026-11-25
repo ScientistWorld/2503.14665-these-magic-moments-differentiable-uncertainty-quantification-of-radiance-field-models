@@ -1,14 +1,14 @@
 {
   "slice": "train",
-  "region": "full",
+  "region": "object",
   "experiments": {
     "color_error_correlation": {
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.906211,
-          "spearman": 0.986519,
-          "kendall": 0.927212
+          "pearson": 0.666208,
+          "spearman": 0.565856,
+          "kendall": 0.423833
         }
       }
     },
@@ -16,9 +16,9 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.842272,
-          "spearman": 0.968772,
-          "kendall": 0.862083
+          "pearson": 0.665351,
+          "spearman": 0.601855,
+          "kendall": 0.468988
         }
       }
     },
@@ -26,9 +26,9 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.78916,
-          "spearman": 0.973302,
-          "kendall": 0.884747
+          "pearson": 0.745182,
+          "spearman": 0.955815,
+          "kendall": 0.82726
         }
       }
     },
@@ -36,9 +36,9 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.73658,
-          "spearman": 0.928955,
-          "kendall": 0.809205
+          "pearson": 0.471773,
+          "spearman": 0.641581,
+          "kendall": 0.518435
         }
       }
     },
@@ -46,9 +46,9 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "pearson": 0.550576,
-          "spearman": 0.430614,
-          "kendall": 0.298532
+          "pearson": 0.207251,
+          "spearman": 0.23767,
+          "kendall": 0.160871
         }
       }
     },
@@ -56,8 +56,8 @@
       "slice": "train",
       "results": {
         "ours_moments": {
-          "psnr": 13.928277,
-          "nbv_quality": 0.56702
+          "psnr": 16.952313,
+          "nbv_quality": 0.87312
         }
       }
     }
