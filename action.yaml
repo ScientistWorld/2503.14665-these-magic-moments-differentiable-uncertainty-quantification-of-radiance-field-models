@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resumable final check round (semantic scored on GT foreground): variants/rules/shortcuts through train slice and hidden test in two groups, reference reproduction, validate"
+notes: "Hardened: benchmark rebuilt on trained voxel/3DGS radiance fields with a hidden test that runs each method on held-out scenes kept in eval/test (GT built in memory, evaluator renders the model, failures get worst values); reference reproduced (P 0.66/0.68 voxel, 0.75/0.54/0.22 3DGS, NBV 17.09 vs 16.58 dB random); better variant +0.103±0.006; all red-team shortcuts closed. See HARDENING.md."
