@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Round-2 hardening check (v_select / v_calib through train slice and hidden test), reference reproduction from committed scenes, validate.py"
+notes: "Resumable final check round (semantic scored on GT foreground): variants/rules/shortcuts through train slice and hidden test in two groups, reference reproduction, validate"
