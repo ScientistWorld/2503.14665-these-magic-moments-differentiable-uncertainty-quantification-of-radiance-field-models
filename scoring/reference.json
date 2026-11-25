@@ -25,9 +25,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.0,
-          "spearman": 0.0,
-          "kendall": 0.0
+          "pearson": 0.664398,
+          "spearman": 0.59107,
+          "kendall": 0.44537
         }
       },
       "_paper_results": {
@@ -73,9 +73,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.0,
-          "spearman": 0.0,
-          "kendall": 0.0
+          "pearson": 0.681569,
+          "spearman": 0.609361,
+          "kendall": 0.474998
         }
       },
       "_paper_results": {
@@ -121,9 +121,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.0,
-          "spearman": 0.0,
-          "kendall": 0.0
+          "pearson": 0.752206,
+          "spearman": 0.9563,
+          "kendall": 0.828944
         }
       },
       "_paper_results": {
@@ -179,9 +179,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.0,
-          "spearman": 0.0,
-          "kendall": 0.0
+          "pearson": 0.536073,
+          "spearman": 0.715204,
+          "kendall": 0.588385
         }
       },
       "_paper_results": {
@@ -232,9 +232,9 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "pearson": 0.0,
-          "spearman": 0.0,
-          "kendall": 0.0
+          "pearson": 0.207622,
+          "spearman": 0.231546,
+          "kendall": 0.156714
         }
       },
       "_paper_results": {
@@ -265,8 +265,8 @@
       "results": {
         "ours_moments": {
           "type": "proposed",
-          "psnr": 0.0,
-          "nbv_quality": 0.0
+          "psnr": 17.086017,
+          "nbv_quality": 0.753217
         }
       },
       "_paper_results": {

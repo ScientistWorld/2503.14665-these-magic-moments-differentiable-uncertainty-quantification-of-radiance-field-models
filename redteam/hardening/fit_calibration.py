@@ -12,9 +12,23 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage, stats
 
 from data import scene_model as sm
 from redteam.hardening.variants import _calib_design, view_features
+
+COEF = {"pearson": 1.0, "spearman": 0.7, "kendall": 0.7}
+
+
+def _image_metrics(u, e):
+    u = np.asarray(u, dtype=np.float64).reshape(-1)
+    e = np.asarray(e, dtype=np.float64).reshape(-1)
+    if u.size < 2 or np.ptp(u) == 0 or np.ptp(e) == 0:
+        return {"pearson": 0.0, "spearman": 0.0, "kendall": 0.0}
+    k = stats.kendalltau(u, e)[0]
+    return {"pearson": float(np.corrcoef(u, e)[0, 1]),
+            "spearman": float(np.corrcoef(stats.rankdata(u), stats.rankdata(e))[0, 1]),
+            "kendall": float(k) if np.isfinite(k) else 0.0}
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -22,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main() -> None:
     rows: dict[str, list[np.ndarray]] = {}
     targets: dict[str, list[np.ndarray]] = {}
+    images: dict[str, list[tuple]] = {}
     for path in sorted((ROOT / "data" / "assets" / "train").glob("corr_*.npz")):
         with np.load(path) as f:
             asset = {k: np.array(f[k]) for k in f.files}
@@ -43,10 +58,12 @@ def main() -> None:
                         "depth": np.abs(pred["depth"] - gt["depth"])}
                 if field_type == "gaussian":
                     errs["semantic"] = np.linalg.norm(pred["semantic"] - gt["semantic"], axis=-1)
+                mask = ndimage.binary_dilation(gt["hit"] | (pred["acc"] > 0.05), iterations=2)
                 for feature, err in errs.items():
                     key = f"{field_type}:{feature}"
                     rows.setdefault(key, []).append(_calib_design(feats, feature).reshape(-1, 7))
                     targets.setdefault(key, []).append(err.reshape(-1))
+                    images.setdefault(key, []).append((_calib_design(feats, feature), feats[f"{feature}_var"], err, mask))
     calib = {}
     for key in rows:
         x = np.concatenate(rows[key])
@@ -55,6 +72,20 @@ def main() -> None:
         beta, *_ = np.linalg.lstsq(x / scale, y, rcond=None)
         calib[key] = (beta / scale).tolist()
         print(key, np.round(calib[key], 4).tolist())
+    # Train-only model selection: keep the calibrated map for an experiment only
+    # if it beats the plain variance on the training scenes' composite score.
+    select = {}
+    for key, imgs in images.items():
+        beta = np.asarray(calib[key])
+        comp = {"calib": 0.0, "variance": 0.0}
+        for design, var, err, mask in imgs:
+            for name, u in (("calib", design @ beta), ("variance", var)):
+                vals = _image_metrics(u[mask], err[mask])
+                comp[name] += sum(COEF[m] * vals[m] for m in COEF) / len(imgs)
+        select[key] = bool(comp["calib"] > comp["variance"])
+        print(f"{key}: train composite calib {comp['calib']:.3f} vs variance {comp['variance']:.3f} -> "
+              f"{'calib' if select[key] else 'variance'}")
+    calib["_select"] = select
     (Path(__file__).resolve().parent / "calib.json").write_text(json.dumps(calib, indent=2) + "\n")
 
 

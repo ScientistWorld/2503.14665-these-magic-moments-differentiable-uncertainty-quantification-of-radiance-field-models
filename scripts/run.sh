@@ -1,16 +1,14 @@
 #!/bin/bash
-# Job script: build the benchmark scenes (resumable; reuses committed assets),
-# run the hardening checks, then reproduce the reference end to end.
+# Job script: round-2 hardening check (train-selected calibration variant
+# through the train slice and hidden test), then reproduce the reference end
+# to end (committed scenes are reused) and validate.
 set -e
 set -o pipefail
 cd /home/user
 mkdir -p tmp/logs redteam/hardening/results
-python -c "import torch, numpy, scipy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'numpy', numpy.__version__, 'scipy', scipy.__version__)"
 date +%T
-bash scripts/build_data.sh 2>&1 | tee -a redteam/hardening/results/build.log
-date +%T
-bash redteam/hardening/run_checks.sh
+TAG=_round2 REPLAY=0 BASELINES=0 VARIANTS="v_calib v_select" bash redteam/hardening/run_checks.sh
 date +%T
 bash scripts/reproduce.sh
 date +%T
-python validate.py --post-design --compare || true
+python validate.py --post-design --compare

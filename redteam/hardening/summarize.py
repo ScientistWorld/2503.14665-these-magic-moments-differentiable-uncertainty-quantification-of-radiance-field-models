@@ -61,12 +61,21 @@ def main() -> None:
     rows = []
     summary = {}
     for split in ("test", "train"):
-        sfile = res / f"scores_{split}_variants.json"
-        dfile = res / f"per_image_{split}_variants.json"
-        if not sfile.is_file():
+        sfiles = sorted(res.glob(f"scores_{split}_variants*.json"))
+        if not sfiles:
             continue
-        scores = json.loads(sfile.read_text())
-        dump = json.loads(dfile.read_text()) if dfile.is_file() else {}
+        scores, dump = None, {}
+        for sfile in sfiles:
+            part = json.loads(sfile.read_text())
+            dfile = res / sfile.name.replace("scores_", "per_image_")
+            if dfile.is_file():
+                dump.update(json.loads(dfile.read_text()))
+            if scores is None:
+                scores = part
+                continue
+            for e, v in part["experiments"].items():
+                scores["experiments"][e]["results"].update(v["results"])
+            scores["method_status"].update(part.get("method_status", {}))
         exps = scores["experiments"]
         region = scores.get("region", "full")
         other = "full" if region == "object" else "object"

@@ -94,7 +94,11 @@ def view_features(field, c2w) -> dict[str, np.ndarray]:
 
 
 def scene_features(path: Path, field) -> list[dict[str, np.ndarray]]:
-    digest = hashlib.sha1(path.read_bytes()).hexdigest()
+    h = hashlib.sha1()
+    for k in sorted(field):
+        h.update(k.encode())
+        h.update(np.ascontiguousarray(field[k]).tobytes())
+    digest = h.hexdigest()
     cache = CACHE / f"{digest}.npz"
     poses = field["query_c2w"] if str(field["task"]) == "correlation" else field["candidate_c2w"]
     if cache.is_file():
@@ -265,7 +269,7 @@ def predict(variant: str, path: Path, field, seed: int) -> dict[str, np.ndarray]
         cen = -np.sqrt(rows ** 2 + cols ** 2)
         return {f"{f}_uncertainty": np.broadcast_to(cen, (q, size, size)).copy() for f in features}
 
-    calib = json.loads(CALIB.read_text()) if variant == "v_calib" else None
+    calib = json.loads(CALIB.read_text()) if variant in ("v_calib", "v_select") else None
     for f in features:
         per = []
         for fv in feats:
@@ -278,6 +282,9 @@ def predict(variant: str, path: Path, field, seed: int) -> dict[str, np.ndarray]
             elif variant == "v_calib":
                 beta = np.asarray(calib[f"{field['field_type']}:{f}"])
                 m = _calib_design(fv, f) @ beta
+            elif variant == "v_select":
+                key = f"{field['field_type']}:{f}"
+                m = _calib_design(fv, f) @ np.asarray(calib[key]) if calib["_select"][key] else fv[f"{f}_var"]
             elif variant == "w_notrans":
                 m = fv[f"{f}_notrans"]
             elif variant == "w_coarse":
